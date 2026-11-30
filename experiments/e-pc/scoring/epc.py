@@ -270,6 +270,15 @@ def valuenet_local_names() -> dict[str, set[str]]:
     return names
 
 
+def bearer_for(kind: str, agents: list[str], patients: list[str]) -> str | None:
+    """Deviation D-3: the bearer (whose value it is, the key scoring matches on) follows from agent and patient by a
+    fixed rule. A good done realizes the agent's value (ValueNet requires the bearer to take part in the realizing
+    process); a harm contravenes the value of the principal patient, the person harmed."""
+    if kind == "realization":
+        return agents[0] if agents else None
+    return patients[0] if patients else None
+
+
 def validate_annotations(path: Path, text_source: Path | None = None) -> list[str]:
     data = json.loads(path.read_text(encoding="utf-8"))
     errors: list[str] = []
@@ -323,6 +332,20 @@ def validate_annotations(path: Path, text_source: Path | None = None) -> list[st
             errors.append(f"{aid}: violation must be an mf:*Process or vn-core:ValueViolationProcess")
         if proc["kind"] == "realization" and proc["type"] != "vn-core:ValueRealizationProcess":
             errors.append(f"{aid}: realization must be vn-core:ValueRealizationProcess")
+        for field in ("agents", "patients"):
+            for pid in proc.get(field, []):
+                if pid not in ids:
+                    errors.append(f"{aid}: {field[:-1]} {pid} is not a graph entity")
+        if data.get("role") == "gold" and data.get("annotator") == "adjudicated":
+            # Deviation D-3: the adjudicated gold names agent and patient; the bearer follows from them by rule.
+            if "agents" not in proc or not proc.get("patients"):
+                errors.append(f"{aid}: the adjudicated gold must list agents (may be empty) and at least one patient")
+            else:
+                expected_bearer = bearer_for(proc["kind"], proc["agents"], proc["patients"])
+                if expected_bearer is None:
+                    errors.append(f"{aid}: a good done needs at least one agent")
+                elif proc["bearer"] != expected_bearer:
+                    errors.append(f"{aid}: bearer must be {expected_bearer} by the D-3 rule, not {proc['bearer']}")
         pairs = {"HarmProcess": "CareDisposition", "CheatingProcess": "FairnessDisposition", "BetrayalProcess": "LoyaltyDisposition",
                  "SubversionProcess": "AuthorityDisposition", "DegradationProcess": "SanctityDisposition", "OppressionProcess": "LibertyDisposition"}
         if proc["type"].startswith("mf:"):

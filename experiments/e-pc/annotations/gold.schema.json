@@ -70,6 +70,8 @@
               "disposition_type": {"type": "string", "pattern": "^(mf|schwartz|folk|vn-core):[A-Za-z]+$"},
               "bearer": {"type": "string", "description": "graph entity id of the bearer of the disposition"},
               "participants": {"type": "array", "items": {"type": "string"}},
+              "agents": {"type": "array", "items": {"type": "string"}, "description": "graph entity ids of whoever acts, or fails to act (cco:ont00001833 has agent); empty when no one has acted yet. Required in the adjudicated gold (deviation D-3)."},
+              "patients": {"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "graph entity ids of whoever is affected (cco:ont00001834 affects), the principal one first. Required in the adjudicated gold (deviation D-3)."},
               "label": {"type": "string", "minLength": 1},
               "class_fit": {"enum": ["exact", "closest", "gap"]},
               "gold_id": {"type": "string", "description": "rater files only: the gold annotation this output span matches"},

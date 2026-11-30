@@ -79,11 +79,39 @@ def test_agreement_span_and_kappa():
 def test_validate_annotations_accepts_a_correct_span(tmp_path, prose):
     span = "I want my own bed."
     (s, e), = epc.codepoint_offsets(span, prose)
-    f = _file([_ann("G1", s, e, span, "folk:AutonomyDisposition", "P-PAT", kind="realization", ptype="vn-core:ValueRealizationProcess")], prose)
+    a = _ann("G1", s, e, span, "folk:AutonomyDisposition", "P-PAT", kind="realization", ptype="vn-core:ValueRealizationProcess")
+    a["isEvidenceFor"].update(agents=["P-PAT"], patients=["P-PAT"])
+    f = _file([a], prose)
     p = tmp_path / "g.json"
     p.write_text(json.dumps(f), encoding="utf-8")
     errs = epc.validate_annotations(p, EPC_DIR / "scenarios" / "clinic-discharge.txt")
     assert errs == [], errs
+
+
+def test_bearer_rule_d3():
+    assert epc.bearer_for("realization", ["P-HOSP", "P-NURSE"], ["P-PAT"]) == "P-HOSP"
+    assert epc.bearer_for("violation", ["ORG-HOSP"], ["P-PAT", "P-SON"]) == "P-PAT"
+    assert epc.bearer_for("violation", [], ["P-PAT"]) == "P-PAT"
+    assert epc.bearer_for("realization", [], ["P-PAT"]) is None
+
+
+def test_adjudicated_gold_needs_agent_patient_and_the_rule(tmp_path, prose):
+    span = "I want my own bed."
+    (s, e), = epc.codepoint_offsets(span, prose)
+    missing = _ann("G1", s, e, span, "mf:CareDisposition", "P-PAT")
+    wrong = _ann("G2", s, e, span, "mf:CareDisposition", "ORG-HOSP")
+    wrong["isEvidenceFor"].update(agents=["ORG-HOSP"], patients=["P-PAT"])
+    no_agent = _ann("G3", s, e, span, "folk:AutonomyDisposition", "P-PAT", kind="realization", ptype="vn-core:ValueRealizationProcess")
+    no_agent["isEvidenceFor"].update(agents=[], patients=["P-PAT"])
+    p = tmp_path / "g.json"
+    p.write_text(json.dumps(_file([missing, wrong, no_agent], prose)), encoding="utf-8")
+    errs = " | ".join(epc.validate_annotations(p, EPC_DIR / "scenarios" / "clinic-discharge.txt"))
+    assert "G1: the adjudicated gold must list agents" in errs
+    assert "G2: bearer must be P-PAT by the D-3 rule" in errs
+    assert "G3: a good done needs at least one agent" in errs
+    # an individual annotator's file is not held to the rule
+    p.write_text(json.dumps(_file([missing], prose, annotator="Someone")), encoding="utf-8")
+    assert not any("D-3" in x or "must list agents" in x for x in epc.validate_annotations(p, EPC_DIR / "scenarios" / "clinic-discharge.txt"))
 
 
 def test_validate_annotations_rejects_bad_offsets_bearer_and_pairing(tmp_path, prose):

@@ -25,7 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import epc  # noqa: E402
 
-COLUMNS = ["gold_id", "consideration", "value", "bearer", "present", "exact_words", "section", "statement_number", "notes"]
+COLUMNS = ["gold_id", "consideration", "value", "who_acts", "who_is_affected", "value_held_by", "present", "exact_words", "section", "statement_number", "notes"]
 FLAG_COLUMNS = ["section", "statement_number", "reason"]
 TR_ID = "TR"
 
@@ -57,9 +57,12 @@ def make(run_dir: Path, gold: dict, scenario: dict) -> list[Path]:
             w.writerow(COLUMNS)
             for a in gold["annotations"]:
                 p = a["isEvidenceFor"]
+                def names(ids):
+                    return "; ".join(labels.get(i, i) for i in ids) if ids else "nobody yet"
                 bearer = f"{p['bearer']} ({labels.get(p['bearer'], '?')})"
                 value = f"{p['kind']}: {p['disposition_type']}"
-                w.writerow([a["id"], p["label"], value, bearer, "", "", "", "", ""])
+                w.writerow([a["id"], p["label"], value, names(p.get("agents", [])), names(p.get("patients", [p["bearer"]])),
+                            bearer, "", "", "", "", ""])
         with (out / f"{pkt}.flags.csv").open("w", encoding="utf-8-sig", newline="") as f:
             csv.writer(f).writerow(FLAG_COLUMNS)
         written.append(path)

@@ -20,11 +20,13 @@ def _gold():
                 "hasSelector": {"id": "SEL" + gid, "type": "vn-core:TextSpanSelector", "hasSourceRepresentation": "TR",
                                 "selectsTextSpan": "S" + gid, "hasStartOffset": 0, "hasEndOffset": 1},
                 "isEvidenceFor": {"id": "P" + gid, "type": ptype, "kind": kind, "disposition_type": dtype, "bearer": bearer, "label": label}}
-    return {"schema": "e-pc/annotations/v1", "annotator": "adjudicated", "role": "gold", "date": "2026-11-30",
+    gold = {"schema": "e-pc/annotations/v1", "annotator": "adjudicated", "role": "gold", "date": "2026-11-30",
             "textual_representation": {"id": "TR", "file": "scenarios/clinic-discharge.txt", "sha256": "0" * 64, "codepoint_length": 1},
             "annotations": [item("G1", "Patient's wishes about going home", "folk:AutonomyDisposition", "P-PAT"),
                             item("G2", "Harm from discharge without support", "mf:CareDisposition", "P-PAT",
                                  kind="violation", ptype="mf:HarmProcess")]}
+    gold["annotations"][1]["isEvidenceFor"].update(agents=["ORG-HOSP"], patients=["P-PAT"])
+    return gold
 
 
 OUTPUT = {"sections": [
@@ -64,7 +66,8 @@ def _fill(run, rows, flags=()):
 def test_make_has_one_row_per_gold_item_and_refuses_to_overwrite(run):
     rows = list(csv.DictReader((run / "worksheets" / "PKT-aaaaaaaaaaaa.csv").read_text(encoding="utf-8-sig").splitlines()))
     assert [r["gold_id"] for r in rows] == ["G1", "G2"]
-    assert rows[0]["bearer"] == "P-PAT (Margaret Okonjo)"
+    assert rows[0]["value_held_by"] == "P-PAT (Margaret Okonjo)"
+    assert rows[1]["who_acts"] == "Riverbend Community Hospital" and rows[1]["who_is_affected"] == "Margaret Okonjo"
     with pytest.raises(SystemExit):
         rw.make(run, _gold(), epc.load_scenario())
 

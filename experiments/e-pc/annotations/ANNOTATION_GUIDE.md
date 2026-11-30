@@ -29,13 +29,21 @@ Each entry is a `vn-core:ValueEvidenceAnnotation` (BFO-Aligned ValueNet core mod
      Use the six moral-foundations pairs: `mf:HarmProcess` contravenes `mf:CareDisposition`,
      `mf:CheatingProcess` / `mf:FairnessDisposition`, `mf:BetrayalProcess` / `mf:LoyaltyDisposition`,
      `mf:SubversionProcess` / `mf:AuthorityDisposition`, `mf:DegradationProcess` /
-     `mf:SanctityDisposition`, `mf:OppressionProcess` / `mf:LibertyDisposition`. Name the bearer of
-     the contravened disposition (a graph entity id such as `P-PAT`). The bearer may be the
-     person harmed or the person whose care disposition is contravened by their own act.
+     `mf:SanctityDisposition`, `mf:OppressionProcess` / `mf:LibertyDisposition`.
    - **Realization** (a good pursued or an obligation honoured): a `vn-core:ValueRealizationProcess`
      that realizes a disposition borne by someone. Type the disposition with a ValueNet class from
-     the moral-foundations, Schwartz or folk module (`mf:`, `schwartz:`, `folk:`), and name the bearer.
-   Give the process a short label in plain words, a phrase of your own (the worked example below shows three).
+     the moral-foundations, Schwartz or folk module (`mf:`, `schwartz:`, `folk:`).
+4. **Who is involved** (deviation D-3, 2026-11-30). Name both, as graph entity ids:
+   - **Agent** (`agents`): who acts, or who should act and has not (CCO *has agent*,
+     `cco:ont00001833`). More than one is allowed; an empty list means nobody has acted yet.
+   - **Patient** (`patients`): who is affected (CCO *affects*, `cco:ont00001834`). At least one;
+     the one most affected first.
+   The **bearer**, whose value it is, is not a judgment you make. It follows by rule: for a good
+   done it is the first agent (ValueNet requires the bearer to take part in the realizing
+   process); for a harm it is the first patient, the person harmed. The validator checks this in
+   the adjudicated gold. (The first round of annotation, for clinic-discharge, asked for the bearer
+   alone; adjudication supplies agent and patient for those items.)
+5. Give the process a short label in plain words, a phrase of your own (the worked example below shows three).
 
 There is no separate harms list. A harm *is* a violation process.
 

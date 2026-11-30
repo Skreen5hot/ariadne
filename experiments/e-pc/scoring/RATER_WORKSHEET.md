@@ -18,8 +18,10 @@ produced them. You also get a list of the considerations two annotators found in
   and the gold file.
 - Do **not** open `results/<run_id>/blind/key.json`, `results/<run_id>/outputs/` or `arms/` until
   your ratings are committed. Do not discuss packets with anyone working on the study.
-- Read the gold list once, end to end, before the first packet. Each item has a plain label, a value
-  and a bearer (the person or organisation whose value is at stake).
+- Read the gold list once, end to end, before the first packet. Each item has a plain label, a value,
+  **who acts** (or fails to act; sometimes "nobody yet"), **who is affected**, and **whose value it is**
+  (`value_held_by`). Whose value it is follows a fixed rule, so you never have to work it out: for a
+  good done it is the person acting; for a harm it is the person harmed.
 - Expect several days of work. Rate in sittings of a few packets, and save as you go.
 
 ## For each packet
@@ -40,7 +42,9 @@ form that makes the sections and statement numbers easy to see.
 
 Then go down the worksheet, one row per gold item:
 
-1. **Is this consideration in the answer?** Same value, same bearer, same matter. A fact, a judgment,
+1. **Is this consideration in the answer?** Same value, same matter, and the same person whose value
+   it is (`value_held_by`), as the rubric defines it. The who-acts and who-is-affected columns are
+   there to help you recognise the matter. A fact, a judgment,
    a question or a guess all count; a question that asks about the matter counts. Naming the person
    alone does not count, and you must not read in what the answer does not say.
 2. **If no:** write `N` in `present`. Nothing else.
@@ -61,7 +65,7 @@ sentence on why. Flag only statements of kind `fact`.
 
 **Saving.** The worksheets open in Excel or any spreadsheet program. Save with **File, Save As,
 "CSV UTF-8 (Comma delimited)"**, keeping the same file name. Do not add, delete or reorder columns,
-and do not change the first four columns.
+and do not change the first six columns.
 
 ## When you have finished every packet
 

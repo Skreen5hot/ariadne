@@ -46,3 +46,15 @@ a new run id), and this file records why the old one was abandoned.
 | `timing` | before any output was seen; before any annotation or run |
 | `affects` | Second-rater agreement (§3.2, §5) is reported as agreement between the human primary rater and a model, not as reliability between two human raters, and the report says so. The trigger for a full second rating (§10) is unchanged. No arm, scenario, gold or analysis changes. |
 | `run` | none |
+
+### D-3 (2026-11-30): the gold names agent and patient; the bearer follows from them by rule
+
+| Field | Value |
+| --- | --- |
+| `date` | 2026-11-30 |
+| `by` | Aaron Damiano |
+| `what` | The annotation guide (PREREG §3.2) asked annotators for one "bearer" per consideration, whose value it is, and allowed a harm's bearer to be either the person harmed or the person whose own act contravenes care. From adjudication on, every gold item also names its **agents** (who acts, or should act and has not; CCO *has agent*, `cco:ont00001833`) and its **patients** (who is affected; CCO *affects*, `cco:ont00001834`), and the bearer is no longer judged: for a good done it is the first agent, for a harm the first patient. `gold.schema.json` gains the two optional fields; `epc.py validate-annotations` requires them in the adjudicated gold and checks the rule (`epc.bearer_for`). The adjudication worksheet asks for Agent and Patient, and the rater worksheet shows who acts and who is affected. |
+| `why` | The single bearer field asked a third question ("whose value is it") that people do not naturally ask, and it was not explained. The two annotators answered it differently: one mostly named the person affected, the other mostly the person acting. A withdrawn participant was also confused by it. Most morally relevant events have both an agent and a patient; recording both loses nothing, and deriving the bearer by rule removes the inconsistency. |
+| `timing` | before any output was seen; after both annotators finished, before adjudication |
+| `affects` | The coverage match rule (PREREG §4.1: same value class and same bearer) and `epc.coverage` are unchanged; the bearer is now set consistently by rule rather than by judgment. The two annotators' files keep their original single-bearer form; agreement (§3.2) is reported on them as registered. The annotator tool (`annotations/tool/`) still asks for the bearer alone and would need updating before it is used for a new scenario; the guide's bakery worked example still shows a bearer column. RUBRIC.md is unchanged. |
+| `run` | none |

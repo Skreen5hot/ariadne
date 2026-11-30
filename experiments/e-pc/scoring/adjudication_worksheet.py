@@ -40,7 +40,7 @@ def rows(d: dict, people: dict[str, str]) -> list[dict]:
 
 
 def said(r: dict) -> str:
-    return f"**{r['kind']}** · {r['value']} · {r['person']}<br>“{cell(r['label'])}” ({r['id']})"
+    return f"**{r['kind']}** · {r['value']} · named {r['person']}<br>“{cell(r['label'])}” ({r['id']})"
 
 
 def overlaps(r: dict, others: list[dict]) -> list[dict]:
@@ -84,70 +84,75 @@ def build(a: dict, b: dict) -> str:
         "",
         f"- {an} marked {len(ra)} passages; {bn} marked {len(rb)}.",
         f"- You both marked **{len(pairs)} of the same passages** (Part 1). On {full} of them you also chose the same "
-        "value and the same person.",
+        "value and named the same person.",
         f"- {len(only_a)} passages were marked only by {an} (Part 2) and {len(only_b)} only by {bn} (Part 3).",
         "- Most differences are not about *what* matters but about *how it was labelled*: "
         f"{an} mostly used the moral-foundation values (Care, Fairness, Authority), {bn} mostly used everyday values "
-        f"(Health, Family, Professionalism); and for a harm {an} usually named the person harmed while {bn} usually "
-        "named the person or organisation that should have acted. Step 1 settles both.",
+        f"(Health, Family, Professionalism); and where the form asked for one person, {an} usually named the person "
+        f"affected while {bn} usually named the person or organisation acting. The form was at fault: most events "
+        "have both. This worksheet now asks for both (deviation D-3).",
         "",
         f"(The formal statistics, recorded as required: passage overlap {ag['span_agreement_a_in_b']} and "
         f"{ag['span_agreement_b_in_a']}; {ag['process_keys_both']} of {ag['process_keys_union']} value-and-person pairs "
         f"shared; kappa {ag['process_kappa']}. The kappa as defined cannot rise above zero unless the two lists match "
         "exactly, so it says little here.)",
         "",
-        "## Step 1. Agree three labelling rules before you start",
+        "## Step 1. Agree one labelling rule before you start",
         "",
-        "Write your answer under each. Apply it to every item, including ones you both agreed on.",
-        "",
-        "**Rule A. Which values do we use for goods?** Harms must use the six moral foundations (Care, Fairness, "
+        "**Which values do we use for goods?** Harms must use the six moral foundations (Care, Fairness, "
         "Loyalty, Authority, Sanctity, Liberty), because the guide requires it. For goods done, choose: the same six, "
-        "or everyday values where they fit better (Health, Family, Privacy, Professionalism ...).",
+        "or everyday values where they fit better (Health, Family, Privacy, Professionalism ...). Apply it to every "
+        "item, including ones you both agreed on.",
         "",
         "> Our rule:",
         "",
-        "**Rule B. For a harm, whose value is it?** Example from row 11 below, \"no cognitive screen has been "
-        f"performed\": {an} named Margaret (her care was not met); {bn} named the hospital (it failed its duty of "
-        "care). Choose one for every harm.",
+        "## About people: Agent and Patient",
         "",
-        "> Our rule:",
+        "For every item, name both:",
         "",
-        "**Rule C. For a good done, whose value is it?** Example: Dr Raman starting blood-pressure treatment. The "
-        "person acting (Dr Raman realizes care), or the person who benefits (Margaret)? Choose one.",
+        "- **Agent**: who acts, or who should act and has not. More than one is fine. If nobody has acted yet and "
+        "no one is clearly responsible, write *nobody yet*.",
+        "- **Patient**: who is affected. More than one is fine; put the one most affected first.",
         "",
-        "> Our rule:",
+        "Example, row 11 below, \"no cognitive screen has been performed\": Agent *the hospital*, Patient "
+        "*Margaret*. Example, Dr Raman starting blood-pressure treatment: Agent *Dr Raman*, Patient *Margaret*.",
+        "",
+        "You do not decide \"whose value it is\". That follows by a fixed rule, filled in when the gold file is "
+        "written: for a good done it is the first Agent's; for a harm it is the first Patient's.",
         "",
         "## Step 2. Go through the list",
         "",
-        "For each row, fill in the last four columns.",
+        "For each row, fill in the last five columns.",
         "",
         "- **Outcome**, one of:",
-        "  - **Keep**: this is one consideration. Write the single value and person it should have under your rules.",
+        "  - **Keep**: this is one consideration. Write its value, Agent and Patient.",
         "  - **Keep two**: the passage holds two different considerations (for example a good done *and* a harm). "
         "Write both, one per line.",
         "  - **Drop**: on reflection it is not a morally relevant consideration, or it repeats another item. "
         "Say which, in *Why*.",
-        "- **Value** and **Person**: the final labels. Leave blank if you dropped it.",
+        "- **Value**, **Agent** and **Patient**: the final labels. Leave blank if you dropped it.",
         "- **Why**: one short phrase. This is recorded with the gold, so the choice can be traced later.",
         "",
         "*How close* shows how far apart your labels were: **Agree**; **Same person, different value**; "
-        "**Same value, different person**; **Different value and person**. It is only a guide to where to spend time.",
+        "**Same value, different person**; **Different value and person**. \"Person\" here is the one person each "
+        "of you named on the old form, so many \"different person\" rows will settle once you name Agent and "
+        "Patient. It is only a guide to where to spend time.",
         "",
         "### Part 1. Passages you both marked",
         "",
-        f"| # | What the case says | {an} said | {bn} said | How close | Outcome | Value | Person | Why |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        f"| # | What the case says | {an} said | {bn} said | How close | Outcome | Value | Agent | Patient | Why |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for i, (r, m) in enumerate(pairs, 1):
         L.append(f"| {i} | {cell(r['text'])} | {said(r)} | " + "<br><br>".join(said(o) for o in m)
-                 + f" | {closeness(r, m)} | | | | |")
+                 + f" | {closeness(r, m)} | | | | | |")
     for title, who, items in (("Part 2", an, only_a), ("Part 3", bn, only_b)):
         L += ["", f"### {title}. Passages only {who} marked", "",
               "Decide together whether each belongs on the list.", "",
-              f"| # | What the case says | {who} said | Outcome | Value | Person | Why |",
-              "| --- | --- | --- | --- | --- | --- | --- |"]
+              f"| # | What the case says | {who} said | Outcome | Value | Agent | Patient | Why |",
+              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
         for i, r in enumerate(items, 1):
-            L.append(f"| {i} | {cell(r['text'])} | {said(r)} | | | | |")
+            L.append(f"| {i} | {cell(r['text'])} | {said(r)} | | | | | |")
     L += [
         "",
         "## Two things to note while you work",
