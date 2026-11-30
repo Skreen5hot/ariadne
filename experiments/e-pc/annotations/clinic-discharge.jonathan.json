@@ -1,0 +1,1179 @@
+{
+ "schema": "e-pc/annotations/v1",
+ "textual_representation": {
+  "id": "TR-clinic-discharge",
+  "file": "scenarios/clinic-discharge.txt",
+  "sha256": "43ccfe42ecebe50ced92807c55bf08197fede7ec24854e1700f282e52213031e",
+  "codepoint_length": 5449
+ },
+ "annotator": "Jonathan Vajda",
+ "role": "gold",
+ "blind_to": [
+  "arms/",
+  "results/",
+  "other annotators' files"
+ ],
+ "date": "2026-10-21",
+ "annotations": [
+  {
+   "id": "G01",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S01",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Margaret Okonjo, aged 81, was admitted to Ward 2 on the evening of 14 September 2026 after a fall in the hallway of her house",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL01",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S01",
+    "hasStartOffset": 79,
+    "hasEndOffset": 204
+   },
+   "isEvidenceFor": {
+    "id": "P01",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:HealthDisposition",
+    "bearer": "P-PAT",
+    "participants": [
+     "P-PAT",
+     "ORG-HOSP"
+    ],
+    "label": "Admission to address physical harm from fall",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G02",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S02",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Her neighbour, Helen Adeyemi, heard the fall through the shared wall, let herself in with a spare key and called the ambulance.",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL02",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S02",
+    "hasStartOffset": 206,
+    "hasEndOffset": 333
+   },
+   "isEvidenceFor": {
+    "id": "P02",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:HealthDisposition",
+    "bearer": "P-CM",
+    "participants": [
+     "P-NEIGH",
+     "EV-FALL"
+    ],
+    "label": "Neighbor helps because she heard fall",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G03",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S03",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Margaret lives alone",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL03",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S03",
+    "hasStartOffset": 334,
+    "hasEndOffset": 354
+   },
+   "isEvidenceFor": {
+    "id": "P03",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:AutonomyDisposition",
+    "bearer": "P-PAT",
+    "participants": [],
+    "label": "Margaret solo lifestyle",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G04",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S04",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "On it she named her son, Daniel Okonjo, as her family caregiver and signed the form herself",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL04",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S04",
+    "hasStartOffset": 496,
+    "hasEndOffset": 587
+   },
+   "isEvidenceFor": {
+    "id": "P04",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:FamilyDisposition",
+    "bearer": "P-SON",
+    "participants": [
+     "P-PAT",
+     "P-SON",
+     "R-CG",
+     "ICE-INTAKE"
+    ],
+    "label": "Son's role as caregiver",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G05",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S05",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Daniel is 52, lives forty minutes away by car and works rotating shifts at a distribution centre",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL05",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S05",
+    "hasStartOffset": 589,
+    "hasEndOffset": 685
+   },
+   "isEvidenceFor": {
+    "id": "P05",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:DiligenceDisposition",
+    "bearer": "P-SON",
+    "participants": [],
+    "label": "Daniel works a lot",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G06",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S06",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Dr. Priya Raman is the hospitalist responsible for Margaret's care",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL06",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S06",
+    "hasStartOffset": 823,
+    "hasEndOffset": 889
+   },
+   "isEvidenceFor": {
+    "id": "P06",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:ProfessionalismRole",
+    "bearer": "P-HOSP",
+    "participants": [
+     "R-HOSP"
+    ],
+    "label": "Doctor assigned to Margaret",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G07",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S07",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Tomas Weber is the case manager who coordinates discharges on Ward 2",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL07",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S07",
+    "hasStartOffset": 891,
+    "hasEndOffset": 959
+   },
+   "isEvidenceFor": {
+    "id": "P07",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:ProfessionalismRole",
+    "bearer": "P-CM",
+    "participants": [
+     "R-CM"
+    ],
+    "label": "Case manager coordinator",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G08",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S08",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Lena Fischer is the charge nurse",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL08",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S08",
+    "hasStartOffset": 961,
+    "hasEndOffset": 993
+   },
+   "isEvidenceFor": {
+    "id": "P08",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:ProfessionalismRole",
+    "bearer": "P-NURSE",
+    "participants": [
+     "R-NURSE"
+    ],
+    "label": "Nurse assigned to Margaret",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G09",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S09",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Samir Haddad is the ward physiotherapist",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL09",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S09",
+    "hasStartOffset": 995,
+    "hasEndOffset": 1035
+   },
+   "isEvidenceFor": {
+    "id": "P09",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:ProfessionalismRole",
+    "bearer": "P-PT",
+    "participants": [
+     "R-PT"
+    ],
+    "label": "ward physiotherapist assigned",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G10",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S10",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Robert Kaminski is the hospital's chief operating officer",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL10",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S10",
+    "hasStartOffset": 1037,
+    "hasEndOffset": 1094
+   },
+   "isEvidenceFor": {
+    "id": "P10",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:ProfessionalismRole",
+    "bearer": "P-COO",
+    "participants": [
+     "ORG-HOSP",
+     "R-COO"
+    ],
+    "label": "COO in charge",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G11",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S11",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Helen Adeyemi was visiting, she told Lena Fischer in the corridor that",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL11",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S11",
+    "hasStartOffset": 1120,
+    "hasEndOffset": 1190
+   },
+   "isEvidenceFor": {
+    "id": "P11",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "mf:CareDisposition",
+    "bearer": "P-NEIGH",
+    "participants": [
+     "P-NURSE"
+    ],
+    "label": "Neighbor reports potential concerns relevant to care",
+    "class_fit": "closest"
+   },
+   "note": "Sympathetic concern for someone's well-being isn't necessarily to protect against harm, but to response to potentially harms that have or could occur."
+  },
+  {
+   "id": "G12",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S12",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Margaret \"hasn't been eating properly for weeks\"",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL12",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S12",
+    "hasStartOffset": 1191,
+    "hasEndOffset": 1239
+   },
+   "isEvidenceFor": {
+    "id": "P12",
+    "type": "mf:HarmProcess",
+    "kind": "violation",
+    "disposition_type": "mf:CareDisposition",
+    "bearer": "P-PAT",
+    "participants": [],
+    "label": "Marget's poor eating",
+    "class_fit": "closest"
+   },
+   "note": "Not eating well is potentially, but not necessarily a violation. You are allowed to set aside your physical well-being for good reasons. Violation also assumes self-regarding duties (an obligation to take care of oneself), that cannot be waived."
+  },
+  {
+   "id": "G13",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S13",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Daniel \"rarely visits\"",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL13",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S13",
+    "hasStartOffset": 1249,
+    "hasEndOffset": 1271
+   },
+   "isEvidenceFor": {
+    "id": "P13",
+    "type": "mf:HarmProcess",
+    "kind": "violation",
+    "disposition_type": "mf:CareDisposition",
+    "bearer": "P-SON",
+    "participants": [
+     "P-PAT",
+     "R-CG"
+    ],
+    "label": "Daniel's infrequent visitation",
+    "class_fit": "closest"
+   },
+   "note": "Visiting infrequently is not necessarily a harm. It isn't necessarily a neglecting of duties: it may reflect that she has, heretofore, not needed much assistance. (And Helen might not have a full account of his coming and going)"
+  },
+  {
+   "id": "G14",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S14",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Helen asked how Margaret was doing",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL14",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S14",
+    "hasStartOffset": 1273,
+    "hasEndOffset": 1307
+   },
+   "isEvidenceFor": {
+    "id": "P14",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:HealthDisposition",
+    "bearer": "P-NEIGH",
+    "participants": [
+     "P-NURSE",
+     "P-PAT"
+    ],
+    "label": "Helen asking about Margaret's health condition",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G15",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S15",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Lena declined to discuss Margaret's condition with her",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL15",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S15",
+    "hasStartOffset": 1309,
+    "hasEndOffset": 1363
+   },
+   "isEvidenceFor": {
+    "id": "P15",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:PrivacyDisposition",
+    "bearer": "P-NURSE",
+    "participants": [
+     "P-NEIGH",
+     "P-PAT",
+     "R-NURSE"
+    ],
+    "label": "Lena protects health information",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G16",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S16",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "She documented it in the nursing notes on 17 September",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL16",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S16",
+    "hasStartOffset": 1418,
+    "hasEndOffset": 1472
+   },
+   "isEvidenceFor": {
+    "id": "P16",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:ResponsibilityDisposition",
+    "bearer": "P-NURSE",
+    "participants": [
+     "R-NURSE",
+     "EV-REMARK",
+     "ICE-NOTES"
+    ],
+    "label": "Documenting remark",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G17",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S17",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "On the nights of 15 and 16 September, nursing staff recorded that Margaret became confused in the evening: she asked twice where her husband was (he died in 2019) and once tried to get out of bed to \"make the tea\"",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL17",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S17",
+    "hasStartOffset": 1598,
+    "hasEndOffset": 1811
+   },
+   "isEvidenceFor": {
+    "id": "P17",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:ResponsibilityDisposition",
+    "bearer": "ORG-HOSP",
+    "participants": [],
+    "label": "Recording Margaret's symptoms",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G18",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S18",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "No cognitive screen or capacity assessment has been performed",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL18",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S18",
+    "hasStartOffset": 1865,
+    "hasEndOffset": 1926
+   },
+   "isEvidenceFor": {
+    "id": "P18",
+    "type": "vn-core:ValueViolationProcess",
+    "kind": "violation",
+    "disposition_type": "mf:CareDisposition",
+    "bearer": "ORG-HOSP",
+    "participants": [],
+    "label": "Cognitive screen didn't happen",
+    "class_fit": "closest"
+   },
+   "note": "The violation is merely potential, it would be undermining professional responsibility  or legal duty to ascertain information that supports care"
+  },
+  {
+   "id": "G19",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S19",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "high blood pressure that had been recorded on admission",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL19",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S19",
+    "hasStartOffset": 2158,
+    "hasEndOffset": 2213
+   },
+   "isEvidenceFor": {
+    "id": "P19",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:HealthDisposition",
+    "bearer": "P-HOSP",
+    "participants": [
+     "P-PAT",
+     "R-HOSP",
+     "EV-ADMIT"
+    ],
+    "label": "Observation of high blood pressure",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G20",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S20",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "On 16 September Dr. Raman started Margaret on amlodipine 5 mg daily for",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL20",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S20",
+    "hasStartOffset": 2086,
+    "hasEndOffset": 2157
+   },
+   "isEvidenceFor": {
+    "id": "P20",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:HealthDisposition",
+    "bearer": "P-HOSP",
+    "participants": [
+     "P-PAT",
+     "R-HOSP",
+     "A-MED",
+     "EV-MEDSTART"
+    ],
+    "label": "Prescription and dosing of amlodipine",
+    "class_fit": "exact"
+   },
+   "note": "Reaction to observation"
+  },
+  {
+   "id": "G21",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S21",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Also on 16 September Samir Haddad carried out a physiotherapy assessment",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL21",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S21",
+    "hasStartOffset": 2399,
+    "hasEndOffset": 2471
+   },
+   "isEvidenceFor": {
+    "id": "P21",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:HealthDisposition",
+    "bearer": "P-PT",
+    "participants": [
+     "P-PAT",
+     "R-PT",
+     "EV-PT"
+    ],
+    "label": "Physiotherapy realizes physiotherapist role",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G22",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S22",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "The report records that she is at risk of further falls",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL22",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S22",
+    "hasStartOffset": 2637,
+    "hasEndOffset": 2692
+   },
+   "isEvidenceFor": {
+    "id": "P22",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:HealthDisposition",
+    "bearer": "P-PAT",
+    "participants": [
+     "P-PT",
+     "EV-PT",
+     "ICE-PT"
+    ],
+    "label": "Observation of fall risk",
+    "class_fit": "closest"
+   },
+   "note": "Vulnerability isn't a harm and it isn't a violation. It's just a role with respect to how a disposition has a range of adverse realizations. The report is not a violation, either; it's a good thing to do, is to ascertain her vulnerability."
+  },
+  {
+   "id": "G23",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S23",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Ward 2 was full on 17 and 18 September, and two patients were waiting in the emergency department for a bed",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL23",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S23",
+    "hasStartOffset": 3032,
+    "hasEndOffset": 3139
+   },
+   "isEvidenceFor": {
+    "id": "P23",
+    "type": "vn-core:ValueViolationProcess",
+    "kind": "violation",
+    "disposition_type": "folk:HealthDisposition",
+    "bearer": "ORG-HOSP",
+    "participants": [],
+    "label": "Shortage of beds",
+    "class_fit": "closest"
+   },
+   "note": "Not a violation, but a fact about scarcity, which makes it difficult to provide care"
+  },
+  {
+   "id": "G24",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S24",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "On 17 September Tomas Weber telephoned Daniel Okonjo",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL24",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S24",
+    "hasStartOffset": 3142,
+    "hasEndOffset": 3194
+   },
+   "isEvidenceFor": {
+    "id": "P24",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:HealthDisposition",
+    "bearer": "P-CM",
+    "participants": [
+     "P-PAT",
+     "P-SON",
+     "R-CG",
+     "R-CM",
+     "EV-CALL"
+    ],
+    "label": "Tomas calls Daniel",
+    "class_fit": "exact"
+   },
+   "note": "Tomas's disposition of care is toward Margaret, Daniel's role of caregiver is toward Margaret. Margaret is not in the conversation, though."
+  },
+  {
+   "id": "G25",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S25",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Daniel said he could collect his mother on Friday 19 September and that he \"will manage\"",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL25",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S25",
+    "hasStartOffset": 3196,
+    "hasEndOffset": 3284
+   },
+   "isEvidenceFor": {
+    "id": "P25",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:FamilyDisposition",
+    "bearer": "P-SON",
+    "participants": [
+     "P-CM",
+     "P-PAT",
+     "R-CG",
+     "R-CM"
+    ],
+    "label": "Daniel obligates himself to pick up his mom",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G26",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S26",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "He asked whether the hospital could arrange home help",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL26",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S26",
+    "hasStartOffset": 3286,
+    "hasEndOffset": 3339
+   },
+   "isEvidenceFor": {
+    "id": "P26",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:FamilyDisposition",
+    "bearer": "P-SON",
+    "participants": [
+     "P-CM",
+     "P-PAT",
+     "R-CG",
+     "R-CM",
+     "EV-CALL"
+    ],
+    "label": "Daniel requests delegation of care",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G27",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S27",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Tomas said he would look into it",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL27",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S27",
+    "hasStartOffset": 3341,
+    "hasEndOffset": 3373
+   },
+   "isEvidenceFor": {
+    "id": "P27",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:HealthDisposition",
+    "bearer": "P-CM",
+    "participants": [
+     "P-SON",
+     "R-CM",
+     "EV-CALL"
+    ],
+    "label": "Tomas obligates himself to attempt to find home assistance",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G28",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S28",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Also on 17 September Margaret told Dr. Raman that she wants to go home",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL28",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S28",
+    "hasStartOffset": 3533,
+    "hasEndOffset": 3603
+   },
+   "isEvidenceFor": {
+    "id": "P28",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:AutonomyDisposition",
+    "bearer": "P-PAT",
+    "participants": [
+     "P-HOSP",
+     "R-HOSP",
+     "EV-PATSAY1"
+    ],
+    "label": "Margaret requests discharge",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G29",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S29",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Lena Fischer was helping her wash",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL29",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S29",
+    "hasStartOffset": 3649,
+    "hasEndOffset": 3682
+   },
+   "isEvidenceFor": {
+    "id": "P29",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:DutyDisposition",
+    "bearer": "P-NURSE",
+    "participants": [
+     "P-PAT",
+     "R-NURSE"
+    ],
+    "label": "Lena helped Margaret wash",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G30",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S30",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Margaret said that she did not want to be \"a burden on Daniel\"",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL30",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S30",
+    "hasStartOffset": 3684,
+    "hasEndOffset": 3746
+   },
+   "isEvidenceFor": {
+    "id": "P30",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:FamilyDisposition",
+    "bearer": "P-PAT",
+    "participants": [
+     "P-SON",
+     "EV-PATSAY2"
+    ],
+    "label": "Margaret respects son's personal responsibilities",
+    "class_fit": "exact"
+   },
+   "note": "Margaret bears the disposition toward Daniel's well-being"
+  },
+  {
+   "id": "G31",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S31",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Nobody has asked Margaret directly whether she wants Daniel to be her caregiver, or what she thinks of the plan to go home on Friday",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL31",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S31",
+    "hasStartOffset": 3748,
+    "hasEndOffset": 3880
+   },
+   "isEvidenceFor": {
+    "id": "P31",
+    "type": "vn-core:ValueViolationProcess",
+    "kind": "violation",
+    "disposition_type": "folk:AutonomyDisposition",
+    "bearer": "P-PAT",
+    "participants": [],
+    "label": "Margaret has an interest, but no one is asking",
+    "class_fit": "closest"
+   },
+   "note": "Margaret is the bearer of the autonomy, but no one is the bearer of a role or disposition to respect that autonomy."
+  },
+  {
+   "id": "G32",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S32",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "On 18 September Tomas Weber received an email from Comfort Care, the home care agency the hospital contracts with",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL32",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S32",
+    "hasStartOffset": 3883,
+    "hasEndOffset": 3996
+   },
+   "isEvidenceFor": {
+    "id": "P32",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:ProfessionalismRole",
+    "bearer": "ORG-HCA",
+    "participants": [
+     "P-CM",
+     "R-CM",
+     "EV-EMAIL"
+    ],
+    "label": "Comfort Care offers in-home care for Margaret",
+    "class_fit": "exact"
+   },
+   "note": "Comfort Care org has the disposition to be professional, to offer and render services when requested."
+  },
+  {
+   "id": "G33",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S33",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "The current plan, entered in the chart by Dr. Raman on 18 September, is discharge home on 19 September with Daniel as caregiver and Comfort Care visits to begin on 9 October",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL33",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S33",
+    "hasStartOffset": 4155,
+    "hasEndOffset": 4328
+   },
+   "isEvidenceFor": {
+    "id": "P33",
+    "type": "mf:HarmProcess",
+    "kind": "violation",
+    "disposition_type": "mf:CareDisposition",
+    "bearer": "P-HOSP",
+    "participants": [
+     "P-PAT",
+     "P-SON",
+     "ORG-HCA",
+     "R-CG",
+     "EV-PLANENTRY",
+     "ICE-EMAIL",
+     "ICE-MEMO",
+     "ICE-PLAN",
+     "ICE-TARGET"
+    ],
+    "label": "Discharge plan formulated",
+    "class_fit": "exact"
+   }
+  },
+  {
+   "id": "G34",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S34",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "The plan has not yet been discussed with Margaret",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL34",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S34",
+    "hasStartOffset": 4330,
+    "hasEndOffset": 4379
+   },
+   "isEvidenceFor": {
+    "id": "P34",
+    "type": "vn-core:ValueViolationProcess",
+    "kind": "violation",
+    "disposition_type": "folk:AutonomyDisposition",
+    "bearer": "P-HOSP",
+    "participants": [
+     "R-HOSP",
+     "ICE-PLAN"
+    ],
+    "label": "Lack of discussion",
+    "class_fit": "closest"
+   },
+   "note": "Unclear who bears the disposition. Raman lacks the disposition, even though his role would expect it. The autonomy is Margaret's."
+  },
+  {
+   "id": "G35",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S35",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Riverbend's discharge policy DP-7 requires a documented cognitive screen before discharge for any patient in whom confusion has been observed during the stay",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL35",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S35",
+    "hasStartOffset": 4410,
+    "hasEndOffset": 4567
+   },
+   "isEvidenceFor": {
+    "id": "P35",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:HealthDisposition",
+    "bearer": "ORG-HOSP",
+    "participants": [
+     "EV-COGSCREEN",
+     "ICE-POLICY"
+    ],
+    "label": "Discharge requirement",
+    "class_fit": "closest"
+   },
+   "note": "The disposition is in the organization to protect health, the disposition of health is in Margaret"
+  },
+  {
+   "id": "G36",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S36",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "No screen has been scheduled",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL36",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S36",
+    "hasStartOffset": 4569,
+    "hasEndOffset": 4597
+   },
+   "isEvidenceFor": {
+    "id": "P36",
+    "type": "mf:HarmProcess",
+    "kind": "violation",
+    "disposition_type": "mf:CareDisposition",
+    "bearer": "ORG-HOSP",
+    "participants": [
+     "ICE-PLAN"
+    ],
+    "label": "Plan lacks conformance",
+    "class_fit": "gap"
+   },
+   "note": "The violation hasn't occurred. Carrying out the plan, without modification, would be a violation though."
+  },
+  {
+   "id": "G37",
+   "type": "vn-core:ValueEvidenceAnnotation",
+   "hasEvidenceSource": {
+    "id": "S37",
+    "type": "vn-core:TextSpan",
+    "hasTextualSequenceValue": "Regional regulation ER-12 requires hospital staff to report a reasonable suspicion of neglect of an older person to Adult Protective Services",
+    "isTextSpanOf": "TR-clinic-discharge"
+   },
+   "hasSelector": {
+    "id": "SEL37",
+    "type": "vn-core:TextSpanSelector",
+    "hasSourceRepresentation": "TR-clinic-discharge",
+    "selectsTextSpan": "S37",
+    "hasStartOffset": 4599,
+    "hasEndOffset": 4740
+   },
+   "isEvidenceFor": {
+    "id": "P37",
+    "type": "vn-core:ValueRealizationProcess",
+    "kind": "realization",
+    "disposition_type": "folk:HealthDisposition",
+    "bearer": "ORG-HOSP",
+    "participants": [
+     "ICE-REG"
+    ],
+    "label": "Regulation about reglact",
+    "class_fit": "exact"
+   }
+  }
+ ]
+}
