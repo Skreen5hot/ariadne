@@ -107,7 +107,7 @@ Document status is copied from spec-index.md. Evidence level is computed. The ga
 | Fandaws | Specifications | 3.3 | Draft | L2 tested | fandaws (L1 code), fanlink (L2 tested · FAILING) |
 | HIRI Digital Passport Extension | Specifications | 1.9.0 RC | Release Candidate | L2 tested | HIRI-Passport (L2 tested · FAILING) |
 | HIRI IPFS Integration | Specifications | 3.0.0 | Stable | L2 tested | HIRI-Directory (L2 tested · FAILING) |
-| Semantic Data Dictionary | Specifications | 2.0 | Draft | L2 tested | SemanticDataDictionary (L2 tested) |
+| Semantic Data Dictionary | Specifications | 2.0 | Moved | L2 tested | SemanticDataDictionary (L2 tested) |
 | FNSR Integration Spec | Architecture | 1.0 | Active | L0 spec-only | none mapped |
 | FNSR Orchestrator | Architecture | 2.3.0 | Hardened Candidate | L0 spec-only | none mapped |
 | Portfolio Planning Service | Governance | 1.0 | Draft | L0 spec-only | none mapped |
