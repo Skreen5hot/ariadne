@@ -127,7 +127,7 @@ No specification answers these. Most can be filled by the owner named here witho
 
 ## Registering the specifications
 
-Change Set CS-002 registers 13 more specifications and adds the ariadne and edge-project-store repositories. It is **proposed, and waits for Aaron’s approval**. It changes no specification and ratifies none.
+Change Set CS-002 registers 13 more specifications and adds the ariadne and edge-project-store repositories. It is **in force: Aaron approved it on January 1, 2027**. It changes no specification and ratifies none.
 
 - **Registered:** BIBSS v1.7, NSC-GEN v0.5.1, NSC’s identity decision, SDD’s decisions, PROJECTION v0.2 (a proposal that governs nothing), Graph Pattern Standard v0.3, ERS-RS-CORE v0.2.0, SHML v3.3, PRA-01, PDM-01, RPM-01, the EPS contract and the document that holds Appendix A.
 - **Appendix A cannot be applied as it stands.** It reuses requirement numbers that v0.2.0 gives other meanings. Our entity resolution draft 0.3.0 already renumbers it.
