@@ -1,0 +1,20 @@
+SemanticDataDictionary, aa7b6f9639a0868b8404152174f3fe1e9cddb55e, clean clones, 2027-01-01, node v22.24.0, Playwright 1.63.0 from outside the checkout.
+Run because the recorded inventory digest changes. The revision does not move.
+
+exit 0  node tools/run-witnesses.mjs        644 pass
+exit 0  node src/test/witnesses.mjs         281/281
+exit 0  node src/test/schemas.mjs           PASS
+exit 0  node tools/registry-check.mjs       ok
+exit 0  node tools/witness-check.mjs        ok
+exit 0  node tools/oracle-check.mjs         ok
+exit 0  node tools/citations.mjs            ok
+exit 0  node tools/vendor-check.mjs         ok
+exit 0  node src/test/project-mode.mjs      46/46
+exit 0  node src/test/site.mjs              165/165
+exit 0  node harness/h-o2.mjs               3 checks pass
+exit 0  node tools/build-site.mjs           built
+exit 0  node harness/h-o1.mjs               144 checks pass
+exit 0  node harness/h-o3.mjs               25 checks pass
+
+First attempts that did not count: h-o1 and h-o3 could not start without Playwright. h-o1 was then stopped by a 280 second
+limit. h-o3 failed 3 checks on a shallow clone that lacked the tags it needs. Both pass with no limit reached and a full clone.

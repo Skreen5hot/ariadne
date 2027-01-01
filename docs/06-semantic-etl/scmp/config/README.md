@@ -2,6 +2,8 @@
 
 2026-12-31. SCMP-01 v0.4.0, Mode 1. **In force since 2026-12-31**, when Aaron approved H1. The file `CURRENT` names the accepted Manifest by its digest.
 
+**Current configuration: CS-002**, accepted 2027-01-01, Manifest `2e5373580199`. It registers 13 more specifications, pins ariadne and edge-project-store, and corrects the inventory digest of SemanticDataDictionary. See [changes/CS-002](changes/CS-002/README.md). The sections below describe the first configuration (CS-000) and CS-001.
+
 ## 1. What H1 approved
 
 Approval request (full SHA-256), file `changes/CS-000/approval-request.json`:

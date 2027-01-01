@@ -1,0 +1,4728 @@
+{
+  "@context": {
+    "@vocab": "https://w3id.org/semantic-etl/scmp#"
+  },
+  "@id": "urn:semantic-etl:change:CS-002",
+  "@type": "ChangeSet",
+  "baseConfiguration": "sha256:894f2289689e2393a806bf9e330509bf3727a981525aa3c72c734ccc0ba147be",
+  "intent": "Register the specifications that take part in the pipeline, so that a change to any of them is seen and checked. No specification is changed and none is ratified by this. It adds five exceptions for dependencies that are known to be out of date or unreviewed. It also corrects an error in the accepted Manifest: the inventory digest of SemanticDataDictionary.",
+  "affectedArtifacts": [
+    "urn:semantic-etl:bibss-spec",
+    "urn:semantic-etl:nsc-gen-spec",
+    "urn:semantic-etl:nsc-identity-decision",
+    "urn:semantic-etl:sdd-decisions",
+    "urn:semantic-etl:sdd-projection-proposal",
+    "urn:semantic-etl:graph-pattern-standard",
+    "urn:semantic-etl:entity-resolution-spec",
+    "urn:semantic-etl:shml-spec",
+    "urn:semantic-etl:pra-01",
+    "urn:semantic-etl:pdm-01",
+    "urn:semantic-etl:rpm-01",
+    "urn:semantic-etl:entity-resolution-appendix-a",
+    "urn:semantic-etl:eps-contract"
+  ],
+  "candidateManifest": {
+    "location": "candidate-manifest.jsonld",
+    "digest": "sha256:2e5373580199fec2832ef053a91c2978ceb015669b23ffe3f0aeab091de9069c"
+  },
+  "proposedModifications": {
+    "repositories": "ariadne and edge-project-store are added, each pinned to its current commit. No pinned revision moves.",
+    "correction": "The accepted inventory digest of SemanticDataDictionary was computed from a checkout that held an ignored dist/ folder built by its page test. The five dist/ paths listed below as removed were never in the repository. The new digest is that of a clean clone of the same revision. No artifact digest changes."
+  },
+  "changedPaths": [
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "dist/.nojekyll",
+      "change": "removed",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "dist/context/sdd-v1.jsonld",
+      "change": "removed",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "dist/context/sdd-v2.jsonld",
+      "change": "removed",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "dist/context/sdd-v3.jsonld",
+      "change": "removed",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "dist/index.html",
+      "change": "removed",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": ".claude/settings.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": ".claude/settings.local.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": ".gitattributes",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": ".gitignore",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "LICENSE",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "README.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "archive/retrospectives/2026-05-substrate-phase-1.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "archive/retrospectives/2026-05-substrate-v2.6.0-to-v2.8.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "archive/retrospectives/2026-05-substrate-v2.9.0-to-v3.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "archive/specs/MAREP-v2.2/MAREP_INTEGRATION_SPEC.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "archive/specs/MAREP-v2.2/MAREP_v2.2.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "archive/specs/MAREP-v2.2/README.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/00-foundation/FNSR-Master-Guide.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/00-foundation/Portfolio Planning.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/00-foundation/ariadne-readme.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/00-foundation/coherence-review.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/00-foundation/delivery-plan.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/00-foundation/drift-record.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/00-foundation/spec-index.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/00-foundation/tension-log.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/00-foundation/the-plot.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/01-philosophy/.gitkeep",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/01-philosophy/Beyond_the_Categorical_Imperative_v1.3.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/01-philosophy/FNSR-Justification.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/01-philosophy/Response-to-Magnifica-Humanitas.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/01-philosophy/accountability.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/01-philosophy/archon-framework.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/01-philosophy/fnsr-load-bearing-vacancy-v0_4.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/01-philosophy/fruits-of-the-spirit.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/01-philosophy/integral-ethics-v2.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/01-philosophy/integral-ethics.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/01-philosophy/judge-not-v1.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/01-philosophy/line-in-the-sand.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/01-philosophy/no-saviors.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/01-philosophy/synthetic-moral-agency.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-architecture/.gitkeep",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-architecture/FNSR Will Observatory and Commitment Architecture.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-architecture/FNSR-Complete-Architecture-v2.1.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-architecture/FNSR-Integration-Specification-v1.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-architecture/Falseliable Spec Method",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-architecture/The-Witness-Architecture-v1.1.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-architecture/Universal-Reasoned-Agency-Test.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-architecture/concepts-synchronizations-pattern.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-architecture/fnsr-conceptual-design-document-v1.0-rc1.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-architecture/fnsr-w-execution-plan-v0.1.0.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-architecture/fnsr-w-service-spec-briefs-build-sequenced-v0.1.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-architecture/tagteam-architecture-overview.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-architecture/world_models_v2.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/README.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C1a-finnis-1980.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C1b-ryff-1989.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C1c-vanderweele-2017.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C1d-vanderweele-2025.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C1e-ryan-deci-2001.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C1f-keyes-2002.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C2a-kant-1785.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C2b-nozick-1974.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C2c-aquinas-st-1a2ae-q94.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C4-1-ross-1930.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C4-2-berlin-1958.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C4-3-raz-1986.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C4-4-chang-1997.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C4-5-williams-1965.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C4a-schwartz-1992.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C5a-arrow-1951.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C5b-keeney-raiffa-1976.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C6-arrow-fisher-1974.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C7-parasuraman-2010.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/C8-finnis-1980.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/E1a-chugh-2007.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/E1b-tenbrunsel-2004.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/E1c-simons-1999.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/E1x-gino-2009.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/E2-tversky-1981.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/E3-lord-1984.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/E4a-mitchell-1989.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/E4b-klein-2007.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/E5-heuer-1999.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/E6a-kross-2012.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/E6b-grossmann-2020.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/E7a-tetlock-2005.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/E7b-mellers-2014.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/E8-eyal-2018.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/F1a-grenon-smith-2004.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/F1b-bittner-smith-2003.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/F1c-aquinas-st-1a-q12.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/F2a-hong-page-2004.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/F2b-thompson-2014.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/F2c-lorenz-2011.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/F2x-herzog-hertwig-2009.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/H-P6-no-source.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V01a-ryan-deci-2001.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V01b-keyes-2002.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V04-diener-biswas-diener-2002.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V05-diener-1999.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V06a-waldinger-schulz-2023.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V06b-baumeister-leary-1995.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V07-deci-ryan-2000.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V08-ardelt-2003.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V08x-ardelt-1997.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V09-peterson-seligman-2004.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V09x-park-2004.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V10-steger-2012.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V10x-hill-turiano-2014.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V11a-ryan-deci-2000.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V11b-wood-2008.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V12a-koenig-2012.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V12b-hood-2001.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V12bx-griffiths-2006.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V13-sirgy-wu-2009.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V13x-gropel-kuhl-2009.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V14-oishi-diener-2001.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V14x-fulmer-2010.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V15-rusbult-1998.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V16-wilson-dunn-2004.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V16x-harrington-loffredo-2011.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V17-cialdini-goldstein-2004.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V17x-lerner-tetlock-1999.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V18-patall-2008.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V18x-inglehart-2008.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V19-soenens-vansteenkiste-2010.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/citations/V19x-bradshaw-2025.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/contested.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/evidence-delta.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/register.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/register.yaml",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/v1-errata.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/valuenet/CITATION.cff",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/valuenet/LICENSE",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/valuenet/SHA256SUMS",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/valuenet/THIRD_PARTY_NOTICES.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/valuenet/valuenet-core-shapes.ttl",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/valuenet/valuenet-core.ttl",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/valuenet/valuenet-folk.ttl",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/valuenet/valuenet-mappings.ttl",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/valuenet/valuenet-moral-foundations.ttl",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/02-evidence/valuenet/valuenet-schwartz-values.ttl",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/.gitkeep",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/AES-Technical-Specification-v2.1.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/APQC-SFS-Execution-Spec-v2.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/APS-Specification-v1.1.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/AVC-Specification-v2.1.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/BAM-Behavioral-Alignment-Monitor-v1.1.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/BIBSS-V1.3-SPEC.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/CPS-Containment-Protocol-Service-v1.4.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/CSS-Specification-v2.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/CTS-Commitment-Tracking-Service-v1.2.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/DES-Specification-v2.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/DSFC-v1.2-Specification.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/ERS-RS-CORE_v0.1.0-draft.2.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:entity-resolution-appendix-a"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/ERS-RS-CORE_v0.2.0.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:entity-resolution-spec"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/FNSR-Adverse-Defense-Specification-v2.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/FNSR-Emancipation-Protocol-v2.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/FNSR-Governance-Specification-v2.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/FNSR-OPS-SPEC-v0.6.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/FNSR-Orchestrator-Specification-v2.3.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/FNSR-Performance-Specification-v2.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/FSR-Federated-Semantic-Registry-v0.2.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/Fandaws_v3.3_Specification.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/Graph Pattern Standardv0.3.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:graph-pattern-standard"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/HIRI-Digital-Passport-Extension-v1_9_0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/HIRI-IPFS-Integration-Spec-v3.0.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/HIRI-Privacy-Confidentiality-Extension-v1.4.1-FINAL.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/HIRI-Protocol-Spec-v3.1.1.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/HQL-SPEC-v1.2.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/IRIS-v1.2-Final.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/IS-Interpretability-Service-v1.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/Integral_Ethics_Agent.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/MDRE-Technical-Specification-v1.3 (1).md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/NIS-Specification-v2.1.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/OERS-Specificaiton.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/PDM-01-Predicate-Declaration-Model.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:pdm-01"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/PFCF-v2.1-Specification.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/PPS-Technical-Specification-v1.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/PRA-01-Principle-of-Relational-Accessibility.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:pra-01"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/RPM-01-Relational-Projection-Methodology.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:rpm-01"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/SFS-v2.2-Specification.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/SHML-v3.2.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/SHML-v3_3.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:shml-spec"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/SHML_Compiler_v0_3_0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/SIS-Specification-v2.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/SMS-Specification-v2.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/SPCN_v2.3_Specification.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/SPL-Specification-v1.3.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/SoMS-Social-Modeling-Service-v1.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/WEAVER-SDK-SPEC-v1.1.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/archived/ECCPS_FRD_v2.1.1.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/archived/middle-layer-shml-v3.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/archon-functional-requirements.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/causal-os-kernel-v1.6.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/eccps-specification.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/ecve-v4.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/epistemic-vocabulary-mapping.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/fandaws-hiri-ipfs-v0.3.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/fandaws-type-agent-v2.3.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/fandaws_context_v0.2.1.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/fnsr-schema-updated-event.shacl.ttl",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/images/chart-2cb111821c28c775.png",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/ontological-constraint-engine-spec-v1.3.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/opa-v1.2.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/sas-v2.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/sas-v2.1-addendum.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/semantic-data-dictionary.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/semantic-data-platform_v1.1.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/semantic-publication Integration Profile v0.1.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/snp-v1.3.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/tagteam-ROADMAP.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/w2fuel-adapters-01-v1.1.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/w2fuel-core-01-v1.3.1.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/03-specifications/w2fuel-tiered-ci.yml",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/04-governance/.gitkeep",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/04-governance/Spec-Driven-Discovery.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/04-governance/architecture.mmd",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/04-governance/drift_report.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/04-governance/missing_services.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/04-governance/service_inventory.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/HANDOFF.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/README.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/audit.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/AgenticDev.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/ApplicationRequirementOntology.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/BIBS.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/BIBS2.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/BIBSS3.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/BPO-Template-Port.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/BeyondTokens.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/Business-and-Agent-Capabilities-Ontology.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/BusinessProcessOntology.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/EntityResolutionService.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/FNSRBridgeOntology.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/FNSR_ChainVerifier.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/Fandaws-Sentinel.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/FunctionRunner.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/GNOMON.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/Graph-Discovery-Engine.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/GraphForge.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/GraphWrite.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/HIRI-Conversation-Protocol.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/HIRI-Directory.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/HIRI-Passport.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/HIRI-Review-and-Signoff.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/HIRI.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/IRI_Linter.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/Integral-Ethics-Engine.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/IntegratedAgent.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/LexiconCuratorEngine.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/Lodestar.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/Mermaid-OWL.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/OWL-FOL-Bidirectional-Translator.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/OntoRalph.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/Ontology-Template.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/Ontology-of-Freedom.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/Percept-Formation-Pipeline.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/R2RML-Workbench.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/Relationship-Presentation-Compiler.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/Sanitization-and-Ingestion-Service.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/SchemaAlignment.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/SchemaService.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/SemantiCore.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/SemanticDataDictionary.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/SemanticFunctionSchema.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/SemanticNormalization.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/SemanticSketch.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/Specification-Refinement-System.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/TagTeam.js.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/ValueNet.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/ariadne.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/assay.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/chartcraft.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/concretize.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/fandaws.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/fanlink.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/kgModeler.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/mermaid.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/term_relations.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/worldview-realization-model.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/wrm-e2-independent-library-test.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/evidence/zenith-graph.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/05-evidence-audit/inventory.yaml",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/communications/Architect-HIRI-Reallocation.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/communications/Barry-Smith-Critique-Response.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/communications/TagTeam-Fandaws-Integration-Guidance.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/DEVIATIONS.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/PREREG.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/PREREG.ratified",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/README.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/annotations/ANNOTATION_GUIDE.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/annotations/PALETTE.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/annotations/clinic-discharge.aaron.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/annotations/clinic-discharge.adjudication-worksheet.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/annotations/clinic-discharge.jonathan.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/annotations/gold.schema.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/annotations/tool/DEMO_annotator.html",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/annotations/tool/annotator.html",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/annotations/tool/annotator.template.html",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/annotations/tool/build_annotator.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/arms/A-baseline.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/arms/B-six-operations.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/arms/C-placebo.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/arms/OUTPUT_CONTRACT.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/config.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/results/README.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/scenarios/clinic-discharge.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/scenarios/clinic-discharge.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/scenarios/predicates.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/scoring/RATER_WORKSHEET.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/scoring/RUBRIC.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/scoring/adjudication_worksheet.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/scoring/analyze.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/scoring/epc.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/scoring/rater_worksheet.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "experiments/e-pc/scoring/run_arms.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tests/audit/test_evidence_audit.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tests/e-pc/conftest.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tests/e-pc/epc_helpers.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tests/e-pc/fixtures/smoke-case.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tests/e-pc/test_annotator_tool.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tests/e-pc/test_arm_length_parity.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tests/e-pc/test_gold_blind.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tests/e-pc/test_no_fact_addition.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tests/e-pc/test_prereg_frozen.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tests/e-pc/test_rater_worksheet.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tests/e-pc/test_scoring_functions.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tests/evidence/conftest.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tests/evidence/evidence_helpers.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tests/evidence/test_citation_records.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tests/evidence/test_register_schema.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tools/collect_evidence.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tools/evidence_audit.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tools/render_audit.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tools/render_register.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "tools/sync_inventory.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": ".gitattributes",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "LICENSE",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "MILESTONES.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "PROPOSAL.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "README.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "bin/eps.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "browser/access.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "browser/eps-browser-tests.html",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "browser/eps-project.html",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "browser/handle-store.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "browser/project-page.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "browser/templates/project.html",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "browser/templates/tests.html",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "browser/test-page.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "browser/view.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "communications/README.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "communications/sdd/README.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "communications/sdd/incoming/2026-11-06-m3-proposal-corrected.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "communications/sdd/incoming/2026-11-06-m3-proposal.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "communications/sdd/incoming/2026-12-05-hand-supplied-normalized.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "communications/sdd/incoming/2026-12-05-sdd-v1-2-0-released.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "communications/sdd/outgoing/2026-11-06-m3-proposal-request.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "communications/sdd/outgoing/2026-11-07-m3-decisions.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "communications/sdd/outgoing/2026-12-06-hand-supplied-normalized-answer.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "context/eps-v2.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "demo/m1-demo.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-01-empty-project/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-01-empty-project/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-02-chain-ok/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-02-chain-ok/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-02-chain-ok/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-02-chain-ok/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-02-chain-ok/project/normalized/revisions/rev-20261101T091001Z-bb2cef430ac4dfbd6fc0b4755db3ee59813d833464e5fdc66b658614552458cc.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-02-chain-ok/project/sdd/revisions/rev-20261101T100001Z-6e49d12b29c84398f17593c8eb6d6d415784bf887d84a738a48bdea4145ef92d.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-02-chain-ok/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-02-chain-ok/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-02-chain-ok/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-02-chain-ok/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-03-source-added/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-03-source-added/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-03-source-added/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-03-source-added/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-03-source-added/project/normalized/revisions/rev-20261101T091001Z-1195024308c0619e5c088f102c53d9f1d1322f0f6e80a430dfad49bdd3f13f98.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-03-source-added/project/sdd/revisions/rev-20261101T100001Z-8f85015570024bf647e2db7ae681e2e3e7e140f70de7f2ef4ae026d62193ccdf.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-03-source-added/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-03-source-added/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-03-source-added/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-03-source-added/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-03-source-added/project/source/schema-20261101T110000Z-d7240c3d.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-03-source-added/project/source/schema-20261101T110000Z-d7240c3d.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-04-source-removed/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-04-source-removed/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-04-source-removed/project/normalized/normalized-20261101T091000Z-fcb8d199.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-04-source-removed/project/normalized/normalized-20261101T091000Z-fcb8d199.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-04-source-removed/project/normalized/revisions/rev-20261101T091001Z-69b376b36d39961e257f878359483d32b273e72957e0a8dc952235aacffb1364.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-04-source-removed/project/sdd/revisions/rev-20261101T100001Z-c6d3ea14db8697ebaaddbab8c5ca1693ee81b6ba98f50e1027d1b9c43c08cd7f.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-04-source-removed/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-04-source-removed/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-04-source-removed/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-04-source-removed/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-05-source-altered/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-05-source-altered/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-05-source-altered/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-05-source-altered/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-05-source-altered/project/normalized/revisions/rev-20261101T091001Z-ab6ee31580a199bb14c939b15f79b2720ba69c87e53b2409850dfa69646f1ff5.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-05-source-altered/project/sdd/revisions/rev-20261101T100001Z-491bdce0118ac83a63d4530b2729d457024926b6310a76dee29e980657dd8cee.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-05-source-altered/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-05-source-altered/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-05-source-altered/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-05-source-altered/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-06-normalized-superseded/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-06-normalized-superseded/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-06-normalized-superseded/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-06-normalized-superseded/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-06-normalized-superseded/project/normalized/normalized-20261101T120000Z-7b20871f.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-06-normalized-superseded/project/normalized/normalized-20261101T120000Z-7b20871f.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-06-normalized-superseded/project/normalized/revisions/rev-20261101T091001Z-d7ad90bcdf5ca678219db2a20e33e4f040ccb17131e66f69a9cfc1fe5140d155.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-06-normalized-superseded/project/normalized/revisions/rev-20261101T120001Z-6a5ff86d6c703fa97ba04d1b407418311b3dc3bf3daa537b4f69ecf1c87c4b4f.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-06-normalized-superseded/project/sdd/revisions/rev-20261101T100001Z-c2814a50abed767a7a2117267382fbfd24e62896c11a340ef46c080681b365d4.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-06-normalized-superseded/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-06-normalized-superseded/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-06-normalized-superseded/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-06-normalized-superseded/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-07-sdd-from-source/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-07-sdd-from-source/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-07-sdd-from-source/project/sdd/revisions/rev-20261101T100001Z-3a3c287d10cbec524d632777bd106b7cae7e42659bfdce35a911ab9d75143a14.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-07-sdd-from-source/project/sdd/sdd-20261101T100000Z-931f35ae.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-07-sdd-from-source/project/sdd/sdd-20261101T100000Z-931f35ae.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-07-sdd-from-source/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-07-sdd-from-source/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-08-stage-conflict/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-08-stage-conflict/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-08-stage-conflict/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-08-stage-conflict/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-08-stage-conflict/project/normalized/revisions/rev-20261101T091001Z-a5dc853670d12de24872703be46b01f74f5d7e0eaa3db83ca20a7d389c562918.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-08-stage-conflict/project/sdd/revisions/rev-20261101T100001Z-52f6f6399d53c983fe9d32f929ddbb15a2f1ba8a7b7edd42a35dae0b073ecbcb.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-08-stage-conflict/project/sdd/revisions/rev-20261101T120001Z-1f24ab5c503ff64bdd64e73d981a74b6147e6fad75aaa2682ed6668999bff65e.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-08-stage-conflict/project/sdd/revisions/rev-20261101T120501Z-323aea886f10a43ba8b0b19cf6b402b30affa8998f63ecfb4cbd9542308795de.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-08-stage-conflict/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-08-stage-conflict/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-08-stage-conflict/project/sdd/sdd-20261101T120000Z-be952ebd.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-08-stage-conflict/project/sdd/sdd-20261101T120000Z-be952ebd.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-08-stage-conflict/project/sdd/sdd-20261101T120500Z-b1616a5c.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-08-stage-conflict/project/sdd/sdd-20261101T120500Z-b1616a5c.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-08-stage-conflict/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-08-stage-conflict/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-09-conflict-merged/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-09-conflict-merged/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-09-conflict-merged/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-09-conflict-merged/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-09-conflict-merged/project/normalized/revisions/rev-20261101T091001Z-6d721082918aba5c39f1242cf527ba435f0d671520bac6e670e81f8d212f9c60.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-09-conflict-merged/project/sdd/revisions/rev-20261101T100001Z-31f939fac2a02b153fd93a867768f24ab2a6fd3531aaace6d987f209b564ef60.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-09-conflict-merged/project/sdd/revisions/rev-20261101T120001Z-29617ab56b863b527339c85c03741c1cb1048dfbb20324db1d2ec0a665ff2ab0.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-09-conflict-merged/project/sdd/revisions/rev-20261101T120501Z-eda83d2fc28f6f525f78fde28d119c39bb95d9cddf8adda88b292e0b3aec6ee2.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-09-conflict-merged/project/sdd/revisions/rev-20261101T130000Z-2ca6f9416931db43d1f5419bc4e168a7c5ed0fd29e90fa24c6900c21b0f25700.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-09-conflict-merged/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-09-conflict-merged/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-09-conflict-merged/project/sdd/sdd-20261101T120000Z-be952ebd.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-09-conflict-merged/project/sdd/sdd-20261101T120000Z-be952ebd.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-09-conflict-merged/project/sdd/sdd-20261101T120500Z-b1616a5c.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-09-conflict-merged/project/sdd/sdd-20261101T120500Z-b1616a5c.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-09-conflict-merged/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-09-conflict-merged/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-10-interrupted-commit/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-10-interrupted-commit/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-10-interrupted-commit/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-10-interrupted-commit/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-10-interrupted-commit/project/normalized/revisions/rev-20261101T091001Z-b095e1a0c331243001aef7e1095762d6bda866face27d3bcbf63e27933382b5c.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-10-interrupted-commit/project/sdd/.eps-tmp-7d3f0a",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-10-interrupted-commit/project/sdd/revisions/rev-20261101T100001Z-db7075faaa972c1eda8beddf328810a0440d755ff46066ad47f0f3b4a3886e50.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-10-interrupted-commit/project/sdd/revisions/rev-20261101T120001Z-e0753804419df2b5cfdf49f5e23dd142dc66837c9656616d6193e058c81848ae.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-10-interrupted-commit/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-10-interrupted-commit/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-10-interrupted-commit/project/sdd/sdd-20261101T120000Z-ccc1e7e8.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-10-interrupted-commit/project/sdd/sdd-20261101T120000Z-ccc1e7e8.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-10-interrupted-commit/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-10-interrupted-commit/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-11-damaged-head/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-11-damaged-head/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-11-damaged-head/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-11-damaged-head/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-11-damaged-head/project/normalized/revisions/rev-20261101T091001Z-760d1cf3b64e7f105687eb7b65e7f0c1b6ec4ea74e37e032d7b3c15a60d7313d.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-11-damaged-head/project/sdd/revisions/rev-20261101T100001Z-5bb1f2c8fe8bc1bc58c2bc22929c8bcb8cd8eba0a5540ce2ee6b76cae2a12cc5.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-11-damaged-head/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-11-damaged-head/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-11-damaged-head/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-11-damaged-head/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-12-missing-parent/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-12-missing-parent/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-12-missing-parent/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-12-missing-parent/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-12-missing-parent/project/normalized/revisions/rev-20261101T091001Z-8b06ff89eec6c2198d9eb4b8830fd2a8c4ba4454d76e648087905b892b6ced95.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-12-missing-parent/project/sdd/revisions/rev-20261101T120001Z-126c042beb6517d87c9af904881216803b7c54661c2b2cbccecc4fa539a75eed.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-12-missing-parent/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-12-missing-parent/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-12-missing-parent/project/sdd/sdd-20261101T120000Z-ccc1e7e8.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-12-missing-parent/project/sdd/sdd-20261101T120000Z-ccc1e7e8.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-12-missing-parent/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-12-missing-parent/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-13-foreign-context/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-13-foreign-context/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-13-foreign-context/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-13-foreign-context/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-13-foreign-context/project/normalized/revisions/rev-20261101T091001Z-d70a1d8c2af3e526e3dd411ca23fa58f59dcdb6c989ca123414d87b5af42edd8.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-13-foreign-context/project/sdd/revisions/rev-20261101T100001Z-52ea5648123a6ddca84d9bd97987c9f9ff968190bd03a565f137eff09b89a2a7.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-13-foreign-context/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-13-foreign-context/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-13-foreign-context/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-13-foreign-context/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-14-foreign-files/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-14-foreign-files/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-14-foreign-files/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-14-foreign-files/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-14-foreign-files/project/normalized/revisions/rev-20261101T091001Z-bdf7ac2f32562c28b7e703cf4590968c70e9640d67e1986c9463030899fbfc1e.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-14-foreign-files/project/sdd/revisions/rev-20261101T100001Z-1cad7b89d2f55dfb4ed500a6e2268523f57c0d9fa939cb56f505ad97c5671c02-DESKTOP-1.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-14-foreign-files/project/sdd/revisions/rev-20261101T100001Z-1cad7b89d2f55dfb4ed500a6e2268523f57c0d9fa939cb56f505ad97c5671c02.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-14-foreign-files/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-14-foreign-files/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-14-foreign-files/project/source/notes.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-14-foreign-files/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-14-foreign-files/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-14-foreign-files/project/source/schema-20261101T150000Z-4aa35f7b.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-15-wrong-responsibility/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-15-wrong-responsibility/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-15-wrong-responsibility/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-15-wrong-responsibility/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-15-wrong-responsibility/project/normalized/revisions/rev-20261101T091001Z-12112cf7aa3b5993881101de5b6d915a3f60988e0c2bab87b620fc1438f92247.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-15-wrong-responsibility/project/sdd/revisions/rev-20261101T100001Z-db500463d3879910e346b372db4ed148d798c8f6bf0b2125078145ce6c69126f.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-15-wrong-responsibility/project/sdd/revisions/rev-20261101T120001Z-dbd5c09c12b7aed18361316550dbe7e9eea6900f8e670f65f128ccaf8f03ae54.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-15-wrong-responsibility/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-15-wrong-responsibility/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-15-wrong-responsibility/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-15-wrong-responsibility/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-16-work-input/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-16-work-input/project/diagrams/diagram-20261101T110000Z-f9732c35.mmd",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-16-work-input/project/diagrams/diagram-20261101T110000Z-f9732c35.mmd.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-16-work-input/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-16-work-input/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-16-work-input/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-16-work-input/project/normalized/revisions/rev-20261101T091001Z-18d3d7f9d2a7b3a13dab8dd69a24720a328dc5042918c6e59aee41b929888b83.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-16-work-input/project/sdd/revisions/rev-20261101T100001Z-472637ac48a592230c69cd430b25035e945705ecb7fbb25391000cf47da5f747.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-16-work-input/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-16-work-input/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-16-work-input/project/sdd/work/session.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-16-work-input/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-16-work-input/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-17-two-normalized-inputs/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-17-two-normalized-inputs/project/diagrams/diagram-20261101T110000Z-89caee25.mmd",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-17-two-normalized-inputs/project/diagrams/diagram-20261101T110000Z-89caee25.mmd.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-17-two-normalized-inputs/project/diagrams/revisions/rev-20261101T110001Z-cdb8129f60201c35b19c6f2c35ef738e118d3149922eff288a26916b1bcfde52.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-17-two-normalized-inputs/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-17-two-normalized-inputs/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-17-two-normalized-inputs/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-17-two-normalized-inputs/project/normalized/normalized-20261101T091500Z-419d9aeb.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-17-two-normalized-inputs/project/normalized/normalized-20261101T091500Z-419d9aeb.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-17-two-normalized-inputs/project/normalized/revisions/rev-20261101T092000Z-487cfabf4be3cf2df3e9a31439b137a33186d69868727dbd1e0ef5a3265c216b.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-17-two-normalized-inputs/project/sdd/revisions/rev-20261101T100001Z-b5578ddf6bcb5c3a6301c3e241490ec9f2f2c40ead134030749a054023e328b4.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-17-two-normalized-inputs/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-17-two-normalized-inputs/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-17-two-normalized-inputs/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-17-two-normalized-inputs/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-17-two-normalized-inputs/project/source/schema-20261101T090500Z-51312011.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-17-two-normalized-inputs/project/source/schema-20261101T090500Z-51312011.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-18-upstream-conflicted/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-18-upstream-conflicted/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-18-upstream-conflicted/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-18-upstream-conflicted/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-18-upstream-conflicted/project/normalized/normalized-20261101T120000Z-206155be.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-18-upstream-conflicted/project/normalized/normalized-20261101T120000Z-206155be.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-18-upstream-conflicted/project/normalized/normalized-20261101T120500Z-80fbe4fa.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-18-upstream-conflicted/project/normalized/normalized-20261101T120500Z-80fbe4fa.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-18-upstream-conflicted/project/normalized/revisions/rev-20261101T091001Z-dadd621d66055b47739d5859b048d462b3cc8e9bdbaef972cd7f9e8febb8a0e9.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-18-upstream-conflicted/project/normalized/revisions/rev-20261101T120001Z-8397296b4b3abcc1b6b9dac87bcdfa9b54d1537c68c2775c8bdc49c8da2024cc.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-18-upstream-conflicted/project/normalized/revisions/rev-20261101T120501Z-281d5bd53ee362944d37c4b35551a77c5cf05b5d24ac8de1aea3273d04aad388.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-18-upstream-conflicted/project/sdd/revisions/rev-20261101T100001Z-881a83e6f7e38a1d98e742769b73324f0100cf3e75d6b44d2b1421d9f63f47e7.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-18-upstream-conflicted/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-18-upstream-conflicted/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-18-upstream-conflicted/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-18-upstream-conflicted/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-19-sdd-rerun/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-19-sdd-rerun/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-19-sdd-rerun/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-19-sdd-rerun/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-19-sdd-rerun/project/normalized/normalized-20261101T120000Z-7b20871f.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-19-sdd-rerun/project/normalized/normalized-20261101T120000Z-7b20871f.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-19-sdd-rerun/project/normalized/revisions/rev-20261101T091001Z-1ac2a58ead59298de359273f662dc22ae0279566d09362f2b3e3c8737f73174b.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-19-sdd-rerun/project/normalized/revisions/rev-20261101T120001Z-cf17bac341de0837af2cccb100513f8683f11e197a1b88c483cf52f5a76a75cb.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-19-sdd-rerun/project/sdd/revisions/rev-20261101T100001Z-103e1afa7c224ca767befc6ec2b502d7e2cee8b2b916096df68fffd159c39d65.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-19-sdd-rerun/project/sdd/revisions/rev-20261101T130001Z-92396ec8207ac3a967d840bee619b42c1f167bb23153e3f5e7e285a6dc44fe32.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-19-sdd-rerun/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-19-sdd-rerun/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-19-sdd-rerun/project/sdd/sdd-20261101T130000Z-7d65e139.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-19-sdd-rerun/project/sdd/sdd-20261101T130000Z-7d65e139.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-19-sdd-rerun/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-19-sdd-rerun/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-20-same-stage-dependency/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-20-same-stage-dependency/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-20-same-stage-dependency/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-20-same-stage-dependency/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-20-same-stage-dependency/project/normalized/normalized-20261101T120000Z-7b20871f.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-20-same-stage-dependency/project/normalized/normalized-20261101T120000Z-7b20871f.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-20-same-stage-dependency/project/normalized/revisions/rev-20261101T091001Z-4c01a67370d185f8431f2a650c6565d6da44a835b8839c09ba398c2f61091cc6.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-20-same-stage-dependency/project/normalized/revisions/rev-20261101T120001Z-c94771094150300904d0da70ae00cd1289576c8d6aae3547fffb269cf0f91bec.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-20-same-stage-dependency/project/sdd/revisions/rev-20261101T100001Z-878d5e6fea127a7fa7b045a7034d614516615d9295aeec20bac96a55bee5caf8.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-20-same-stage-dependency/project/sdd/revisions/rev-20261101T130001Z-2c8f7f88815d28b93b3be30c41b729eddcfa20b48b0dce9fb9823198cb307324.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-20-same-stage-dependency/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-20-same-stage-dependency/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-20-same-stage-dependency/project/sdd/sdd-20261101T130000Z-af45bd41.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-20-same-stage-dependency/project/sdd/sdd-20261101T130000Z-af45bd41.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-20-same-stage-dependency/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-20-same-stage-dependency/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-21-history-altered/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-21-history-altered/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-21-history-altered/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-21-history-altered/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-21-history-altered/project/normalized/normalized-20261101T120000Z-7b20871f.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-21-history-altered/project/normalized/normalized-20261101T120000Z-7b20871f.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-21-history-altered/project/normalized/revisions/rev-20261101T091001Z-f599ff79181eb66f08794639b1c851878559065be3276e776e62c49d89f62d63.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-21-history-altered/project/normalized/revisions/rev-20261101T120001Z-ccdce04aad0e2f8f2e729c59be3a9da263cad308c53686e5a6ae96ccdf8d05f6.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-21-history-altered/project/sdd/revisions/rev-20261101T100001Z-9cd663fb0fdeb0eaa557819b44a6aa5e3f0bcdb64b666378285ce21d4b265b0b.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-21-history-altered/project/sdd/revisions/rev-20261101T130001Z-23a2025788dbbeb9731b647d1c9b42a1f7aab8372033310215989caceddcdfc2.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-21-history-altered/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-21-history-altered/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-21-history-altered/project/sdd/sdd-20261101T130000Z-7d65e139.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-21-history-altered/project/sdd/sdd-20261101T130000Z-7d65e139.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-21-history-altered/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-21-history-altered/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-22-extended-name/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-22-extended-name/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-22-extended-name/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-22-extended-name/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-22-extended-name/project/normalized/revisions/rev-20261101T091001Z-84629f38708208a2b5a8e87211347eff9192c36a072012e45ee395ff2e9659cf.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-22-extended-name/project/sdd/revisions/rev-20261101T100001Z-be1608120a044cb47744560ef8233fd999df797851595c5f38cb62112ebc4ee6.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-22-extended-name/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-22-extended-name/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-22-extended-name/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-22-extended-name/project/source/schema-20261101T090000Z-67daa4932a8fed87.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-22-extended-name/project/source/schema-20261101T090000Z-67daa4932a8fed87.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/project/diagrams/diagram-20261101T110000Z-c86d03f4.mmd",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/project/diagrams/diagram-20261101T110000Z-c86d03f4.mmd.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/project/diagrams/diagram-20261101T111000Z-7a55229c.mmd",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/project/diagrams/diagram-20261101T111000Z-7a55229c.mmd.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/project/diagrams/diagram-20261101T112000Z-155949a2.mmd",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/project/diagrams/diagram-20261101T112000Z-155949a2.mmd.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/project/diagrams/diagram-20261101T113000Z-0f10eb06.mmd",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/project/diagrams/diagram-20261101T113000Z-0f10eb06.mmd.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/project/normalized/revisions/rev-20261101T091001Z-89c5c7e4354459075ffe4d278cd4af14ab65aa3fff72dcfbf4d28efb5cf844e3.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/project/sdd/revisions/rev-20261101T100001Z-efc7f9390422d54b20668a654e764f0abc9cf9e3a36567ffce5e3bca3b35815c.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-23-unsafe-input-paths/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-24-dependency-cycle/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-24-dependency-cycle/project/diagrams/diagram-20261101T110000Z-86560f7b.mmd",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-24-dependency-cycle/project/diagrams/diagram-20261101T110000Z-86560f7b.mmd.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-24-dependency-cycle/project/diagrams/diagram-20261101T110500Z-32ff293c.mmd",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-24-dependency-cycle/project/diagrams/diagram-20261101T110500Z-32ff293c.mmd.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-24-dependency-cycle/project/diagrams/diagram-20261101T111000Z-e2e2b0b4.mmd",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-24-dependency-cycle/project/diagrams/diagram-20261101T111000Z-e2e2b0b4.mmd.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-24-dependency-cycle/project/diagrams/revisions/rev-20261101T112000Z-f33334c753f85679ccc776ecf4264785c91141264f4c06184bdef72103c3b064.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-24-dependency-cycle/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-24-dependency-cycle/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-24-dependency-cycle/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-24-dependency-cycle/project/normalized/revisions/rev-20261101T091001Z-89fd646dd00e9312dbae36ee4c410c27808d43b1cf2ad346dfa881887f839f3e.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-24-dependency-cycle/project/sdd/revisions/rev-20261101T100001Z-1577e46fdf156e750e7be556a20bc0d7f6425ee0a94e60570ac9c9a0eab56729.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-24-dependency-cycle/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-24-dependency-cycle/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-24-dependency-cycle/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-24-dependency-cycle/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-25-sync-name-collision/expected.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-25-sync-name-collision/project/edge-project.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-25-sync-name-collision/project/normalized/normalized-20261101T091000Z-4c173267.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-25-sync-name-collision/project/normalized/normalized-20261101T091000Z-4c173267.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-25-sync-name-collision/project/normalized/revisions/rev-20261101T091001Z-131819d30753a2e6b0fdb596466e88f98567c96c315a27234a5fde39cd16446a.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-25-sync-name-collision/project/sdd/revisions/rev-20261101T100001Z-720ae891164121464c2c55dfe31454aef6fa67feae641f5a32c275039204e198.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-25-sync-name-collision/project/sdd/revisions/rev-20261101T120001Z-95d6cd93db05f593a5e03e7db5eb06c8dc8ebb280ab6e886ea996f6db24d3e03.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-25-sync-name-collision/project/sdd/revisions/rev-20261101T120002Z-eeb29c749e776ad6b1bca1a62050f1f585c7c693d7cae43b2f081eb06d548cc4.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-25-sync-name-collision/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-25-sync-name-collision/project/sdd/sdd-20261101T100000Z-fa7eae25.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-25-sync-name-collision/project/sdd/sdd-20261101T120000Z-47619140-DESKTOP-B.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-25-sync-name-collision/project/sdd/sdd-20261101T120000Z-47619140.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-25-sync-name-collision/project/sdd/sdd-20261101T120000Z-47619140.jsonld.record-DESKTOP-B.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-25-sync-name-collision/project/sdd/sdd-20261101T120000Z-47619140.jsonld.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-25-sync-name-collision/project/source/schema-20261101T090000Z-67daa493.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/EX-25-sync-name-collision/project/source/schema-20261101T090000Z-67daa493.json.record.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "examples/README.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "package.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "proposals/2026-11-04-eps-v0.2.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "proposals/2026-12-06-hand-supplied-normalized.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "review/2026-11-04-sdd-feedback.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "review/README.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "review/fingerprint.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "review/rounds/2026-12-06-r1-sdd-comms.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "review/rounds/2026-12-06-r3-sdd-comms.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "review/rounds/2026-12-06-r4-sdd-comms.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "review/rounds/2026-12-06-r5-sdd-comms.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "schemas/artifact-record-v2.schema.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "schemas/edge-project-v2.schema.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "schemas/project-report-v2.schema.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "schemas/stage-revision-v2.schema.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "spec/edge-project-contract.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:eps-contract"
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "src/browser-backend.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "src/contract.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "src/index.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "src/jsonschema.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "src/memory-backend.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "src/node-backend.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "src/project.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "src/schemas.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "src/sha256.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "src/summary.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "test/browser-backend.test.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "test/children/crash-commit.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "test/children/race-create.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "test/conformance.test.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "test/contract.test.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "test/fake-fsa.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "test/helpers.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "test/node-backend.test.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "test/project.test.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "test/unreadable.test.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "tools/gen-examples.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "tools/gen-pages.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "tools/gen-schemas-module.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "tools/gen-schemas.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "tools/probe-fs.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "tools/serve-local.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "validation/M1-validation.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "validation/M2-validation.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "validation/m1-validate.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "validation/m2-validate.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "validation/run-m1-validation.cmd",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "edge-project-store",
+      "path": "validation/run-m2-validation.cmd",
+      "change": "added",
+      "artifact": null
+    }
+  ],
+  "manifestChanges": [
+    "/artifacts/urn:semantic-etl:bibss-spec/@id",
+    "/artifacts/urn:semantic-etl:bibss-spec/@type",
+    "/artifacts/urn:semantic-etl:bibss-spec/authority",
+    "/artifacts/urn:semantic-etl:bibss-spec/dependencyReview",
+    "/artifacts/urn:semantic-etl:bibss-spec/digest",
+    "/artifacts/urn:semantic-etl:bibss-spec/files/0",
+    "/artifacts/urn:semantic-etl:bibss-spec/format",
+    "/artifacts/urn:semantic-etl:bibss-spec/repository/@id",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/@id",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/@type",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/authority",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/dependencyReview",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/dependsOn/urn:semantic-etl:entity-resolution-spec/@id",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/dependsOn/urn:semantic-etl:entity-resolution-spec/relationship",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/dependsOn/urn:semantic-etl:entity-resolution-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/digest",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/files/0",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/format",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/repository/@id",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/@id",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/@type",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/authority",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/dependencyReview",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/digest",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/files/0",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/format",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/repository/@id",
+    "/artifacts/urn:semantic-etl:eps-contract/@id",
+    "/artifacts/urn:semantic-etl:eps-contract/@type",
+    "/artifacts/urn:semantic-etl:eps-contract/authority",
+    "/artifacts/urn:semantic-etl:eps-contract/dependencyReview",
+    "/artifacts/urn:semantic-etl:eps-contract/digest",
+    "/artifacts/urn:semantic-etl:eps-contract/files/0",
+    "/artifacts/urn:semantic-etl:eps-contract/format",
+    "/artifacts/urn:semantic-etl:eps-contract/repository/@id",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/@id",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/@type",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/authority",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/dependencyReview",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/dependsOn/urn:semantic-etl:eps-contract/@id",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/dependsOn/urn:semantic-etl:eps-contract/relationship",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/dependsOn/urn:semantic-etl:eps-contract/reviewedDigest",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/dependsOn/urn:semantic-etl:sdd-decisions/@id",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/dependsOn/urn:semantic-etl:sdd-decisions/relationship",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/dependsOn/urn:semantic-etl:sdd-decisions/reviewedDigest",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/dependsOn/urn:semantic-etl:sdd-spec/@id",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/dependsOn/urn:semantic-etl:sdd-spec/relationship",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/dependsOn/urn:semantic-etl:sdd-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/digest",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/files/0",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/format",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/repository/@id",
+    "/artifacts/urn:semantic-etl:nsc-gen-spec/@id",
+    "/artifacts/urn:semantic-etl:nsc-gen-spec/@type",
+    "/artifacts/urn:semantic-etl:nsc-gen-spec/authority",
+    "/artifacts/urn:semantic-etl:nsc-gen-spec/dependencyReview",
+    "/artifacts/urn:semantic-etl:nsc-gen-spec/dependsOn/urn:semantic-etl:bibss-spec/@id",
+    "/artifacts/urn:semantic-etl:nsc-gen-spec/dependsOn/urn:semantic-etl:bibss-spec/relationship",
+    "/artifacts/urn:semantic-etl:nsc-gen-spec/dependsOn/urn:semantic-etl:bibss-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:nsc-gen-spec/dependsOn/urn:semantic-etl:nsc-identity-decision/@id",
+    "/artifacts/urn:semantic-etl:nsc-gen-spec/dependsOn/urn:semantic-etl:nsc-identity-decision/relationship",
+    "/artifacts/urn:semantic-etl:nsc-gen-spec/dependsOn/urn:semantic-etl:nsc-identity-decision/reviewedDigest",
+    "/artifacts/urn:semantic-etl:nsc-gen-spec/dependsOn/urn:semantic-etl:nsc-spec/@id",
+    "/artifacts/urn:semantic-etl:nsc-gen-spec/dependsOn/urn:semantic-etl:nsc-spec/relationship",
+    "/artifacts/urn:semantic-etl:nsc-gen-spec/dependsOn/urn:semantic-etl:nsc-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:nsc-gen-spec/digest",
+    "/artifacts/urn:semantic-etl:nsc-gen-spec/files/0",
+    "/artifacts/urn:semantic-etl:nsc-gen-spec/format",
+    "/artifacts/urn:semantic-etl:nsc-gen-spec/repository/@id",
+    "/artifacts/urn:semantic-etl:nsc-identity-decision/@id",
+    "/artifacts/urn:semantic-etl:nsc-identity-decision/@type",
+    "/artifacts/urn:semantic-etl:nsc-identity-decision/authority",
+    "/artifacts/urn:semantic-etl:nsc-identity-decision/dependencyReview",
+    "/artifacts/urn:semantic-etl:nsc-identity-decision/dependsOn/urn:semantic-etl:nsc-spec/@id",
+    "/artifacts/urn:semantic-etl:nsc-identity-decision/dependsOn/urn:semantic-etl:nsc-spec/relationship",
+    "/artifacts/urn:semantic-etl:nsc-identity-decision/dependsOn/urn:semantic-etl:nsc-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:nsc-identity-decision/digest",
+    "/artifacts/urn:semantic-etl:nsc-identity-decision/files/0",
+    "/artifacts/urn:semantic-etl:nsc-identity-decision/format",
+    "/artifacts/urn:semantic-etl:nsc-identity-decision/repository/@id",
+    "/artifacts/urn:semantic-etl:pdm-01/@id",
+    "/artifacts/urn:semantic-etl:pdm-01/@type",
+    "/artifacts/urn:semantic-etl:pdm-01/authority",
+    "/artifacts/urn:semantic-etl:pdm-01/dependencyReview",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:pra-01/@id",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:pra-01/relationship",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:pra-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:rpm-01/@id",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:rpm-01/relationship",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:rpm-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pdm-01/digest",
+    "/artifacts/urn:semantic-etl:pdm-01/files/0",
+    "/artifacts/urn:semantic-etl:pdm-01/format",
+    "/artifacts/urn:semantic-etl:pdm-01/repository/@id",
+    "/artifacts/urn:semantic-etl:pra-01/@id",
+    "/artifacts/urn:semantic-etl:pra-01/@type",
+    "/artifacts/urn:semantic-etl:pra-01/authority",
+    "/artifacts/urn:semantic-etl:pra-01/dependencyReview",
+    "/artifacts/urn:semantic-etl:pra-01/digest",
+    "/artifacts/urn:semantic-etl:pra-01/files/0",
+    "/artifacts/urn:semantic-etl:pra-01/format",
+    "/artifacts/urn:semantic-etl:pra-01/repository/@id",
+    "/artifacts/urn:semantic-etl:rpm-01/@id",
+    "/artifacts/urn:semantic-etl:rpm-01/@type",
+    "/artifacts/urn:semantic-etl:rpm-01/authority",
+    "/artifacts/urn:semantic-etl:rpm-01/dependencyReview",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:pdm-01/@id",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:pdm-01/relationship",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:pdm-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:pra-01/@id",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:pra-01/relationship",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:pra-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:rpm-01/digest",
+    "/artifacts/urn:semantic-etl:rpm-01/files/0",
+    "/artifacts/urn:semantic-etl:rpm-01/format",
+    "/artifacts/urn:semantic-etl:rpm-01/repository/@id",
+    "/artifacts/urn:semantic-etl:sdd-decisions/@id",
+    "/artifacts/urn:semantic-etl:sdd-decisions/@type",
+    "/artifacts/urn:semantic-etl:sdd-decisions/authority",
+    "/artifacts/urn:semantic-etl:sdd-decisions/dependencyReview",
+    "/artifacts/urn:semantic-etl:sdd-decisions/digest",
+    "/artifacts/urn:semantic-etl:sdd-decisions/files/0",
+    "/artifacts/urn:semantic-etl:sdd-decisions/format",
+    "/artifacts/urn:semantic-etl:sdd-decisions/repository/@id",
+    "/artifacts/urn:semantic-etl:sdd-projection-proposal/@id",
+    "/artifacts/urn:semantic-etl:sdd-projection-proposal/@type",
+    "/artifacts/urn:semantic-etl:sdd-projection-proposal/authority",
+    "/artifacts/urn:semantic-etl:sdd-projection-proposal/dependencyReview",
+    "/artifacts/urn:semantic-etl:sdd-projection-proposal/dependsOn/urn:semantic-etl:nsc-spec/@id",
+    "/artifacts/urn:semantic-etl:sdd-projection-proposal/dependsOn/urn:semantic-etl:nsc-spec/relationship",
+    "/artifacts/urn:semantic-etl:sdd-projection-proposal/dependsOn/urn:semantic-etl:nsc-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:sdd-projection-proposal/dependsOn/urn:semantic-etl:sdd-spec/@id",
+    "/artifacts/urn:semantic-etl:sdd-projection-proposal/dependsOn/urn:semantic-etl:sdd-spec/relationship",
+    "/artifacts/urn:semantic-etl:sdd-projection-proposal/dependsOn/urn:semantic-etl:sdd-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:sdd-projection-proposal/digest",
+    "/artifacts/urn:semantic-etl:sdd-projection-proposal/files/0",
+    "/artifacts/urn:semantic-etl:sdd-projection-proposal/format",
+    "/artifacts/urn:semantic-etl:sdd-projection-proposal/repository/@id",
+    "/artifacts/urn:semantic-etl:shml-spec/@id",
+    "/artifacts/urn:semantic-etl:shml-spec/@type",
+    "/artifacts/urn:semantic-etl:shml-spec/authority",
+    "/artifacts/urn:semantic-etl:shml-spec/dependencyReview",
+    "/artifacts/urn:semantic-etl:shml-spec/digest",
+    "/artifacts/urn:semantic-etl:shml-spec/files/0",
+    "/artifacts/urn:semantic-etl:shml-spec/format",
+    "/artifacts/urn:semantic-etl:shml-spec/repository/@id",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/@id",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/approvingDecision/@id",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/check",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/dependent/@id",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/dependent/digest",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/dependsOn/@id",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/dependsOn/digest",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/expires",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/reason",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-decisions/@id",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-decisions/approvingDecision/@id",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-decisions/check",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-decisions/dependent/@id",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-decisions/dependent/digest",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-decisions/dependsOn/@id",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-decisions/dependsOn/digest",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-decisions/expires",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-decisions/reason",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-spec/@id",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-spec/approvingDecision/@id",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-spec/check",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-spec/dependent/@id",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-spec/dependent/digest",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-spec/dependsOn/@id",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-spec/dependsOn/digest",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-spec/expires",
+    "/exceptions/urn:semantic-etl:exception:gps-sdd-spec/reason",
+    "/exceptions/urn:semantic-etl:exception:nsc-identity-spec/@id",
+    "/exceptions/urn:semantic-etl:exception:nsc-identity-spec/approvingDecision/@id",
+    "/exceptions/urn:semantic-etl:exception:nsc-identity-spec/check",
+    "/exceptions/urn:semantic-etl:exception:nsc-identity-spec/dependent/@id",
+    "/exceptions/urn:semantic-etl:exception:nsc-identity-spec/dependent/digest",
+    "/exceptions/urn:semantic-etl:exception:nsc-identity-spec/dependsOn/@id",
+    "/exceptions/urn:semantic-etl:exception:nsc-identity-spec/dependsOn/digest",
+    "/exceptions/urn:semantic-etl:exception:nsc-identity-spec/expires",
+    "/exceptions/urn:semantic-etl:exception:nsc-identity-spec/reason",
+    "/exceptions/urn:semantic-etl:exception:projection-nsc-spec/@id",
+    "/exceptions/urn:semantic-etl:exception:projection-nsc-spec/approvingDecision/@id",
+    "/exceptions/urn:semantic-etl:exception:projection-nsc-spec/check",
+    "/exceptions/urn:semantic-etl:exception:projection-nsc-spec/dependent/@id",
+    "/exceptions/urn:semantic-etl:exception:projection-nsc-spec/dependent/digest",
+    "/exceptions/urn:semantic-etl:exception:projection-nsc-spec/dependsOn/@id",
+    "/exceptions/urn:semantic-etl:exception:projection-nsc-spec/dependsOn/digest",
+    "/exceptions/urn:semantic-etl:exception:projection-nsc-spec/expires",
+    "/exceptions/urn:semantic-etl:exception:projection-nsc-spec/reason",
+    "/incompleteDependencyInformation/1",
+    "/incompleteDependencyInformation/2",
+    "/incompleteDependencyInformation/3",
+    "/incompleteDependencyInformation/4",
+    "/incompleteDependencyInformation/5",
+    "/incompleteDependencyInformation/6",
+    "/incompleteDependencyInformation/7",
+    "/incompleteDependencyInformation/8",
+    "/repositories/urn:semantic-etl:repo:SemanticDataDictionary/inventoryDigest",
+    "/repositories/urn:semantic-etl:repo:ariadne/@id",
+    "/repositories/urn:semantic-etl:repo:ariadne/inventoryDigest",
+    "/repositories/urn:semantic-etl:repo:ariadne/location",
+    "/repositories/urn:semantic-etl:repo:ariadne/name",
+    "/repositories/urn:semantic-etl:repo:ariadne/revision",
+    "/repositories/urn:semantic-etl:repo:edge-project-store/@id",
+    "/repositories/urn:semantic-etl:repo:edge-project-store/inventoryDigest",
+    "/repositories/urn:semantic-etl:repo:edge-project-store/location",
+    "/repositories/urn:semantic-etl:repo:edge-project-store/name",
+    "/repositories/urn:semantic-etl:repo:edge-project-store/revision",
+    "/supersedes"
+  ],
+  "serviceSuite": {
+    "location": "service-suite.txt",
+    "outcome": "PASS"
+  },
+  "evidence": [
+    "The alignment map (https://claude.ai/artifact/MQLhNCZru6thVaSHwTxqQi), which gives the text and section behind each authority statement."
+  ],
+  "notRegistered": {
+    "outside this pipeline (agreed by Aaron, 2027-01-01)": [
+      "SNP v1.3",
+      "SAS v2.0 and v2.1",
+      "ECVE v4.0",
+      "FSR v0.2",
+      "SHML Compiler v0.3.0",
+      "SPW-PUB v0.1",
+      "Percept Formation Pipeline (DKNP, Binder, OCE)",
+      "R2RML Workbench"
+    ],
+    "superseded for this pipeline (agreed by Aaron, 2027-01-01)": [
+      "OERS v2.1.0",
+      "Semantic Data Platform v1.1",
+      "BIBSS v1.3 to v1.6",
+      "SHML v3.2"
+    ],
+    "not found": [
+      "SPW-ARCH v0.4.1",
+      "SDD-PUB-ARCH v0.4.4"
+    ]
+  },
+  "semanticEvaluation": {
+    "by": "LLM separate pass (Claude Opus 5.6)",
+    "outcome": "PASS",
+    "criteria": [
+      "Intent matches differences: PASS",
+      "Protected commitments unchanged: PASS",
+      "Noticeable behaviour stated: PASS",
+      "No undisclosed scope: PASS"
+    ],
+    "history": [
+      "First pass: FAIL on undisclosed scope, with seven findings. The Change Set was corrected.",
+      "Second pass, on candidate Manifest sha256:2e5373580199: PASS, with one wording finding on the approval request. That wording was then added to the request. The Manifest did not change after the second pass."
+    ],
+    "notChecked": [
+      "Statements attributed to Aaron, which the files cannot prove.",
+      "Long specifications were searched, not read in full."
+    ]
+  },
+  "validationResults": {
+    "location": "validation.txt",
+    "digest": "sha256:56185f1b83e0534652d2a0c99eb25ee60b820cd748cf282c2c7300f8c4fd25b9"
+  },
+  "disposition": {
+    "value": "Authorized",
+    "reasons": [
+      "Aaron approved the exact approval request (approval, below).",
+      "It was Reserved until then, because the Policy has no delegation rules."
+    ]
+  },
+  "recommendation": "Approve, as the approval request says.",
+  "status": "Accepted",
+  "approval": {
+    "approver": "Aaron Damiano",
+    "date": "2027-01-01T16:50:15Z",
+    "changeSet": "urn:semantic-etl:change:CS-002",
+    "approvalRequestDigest": "sha256:56862eafb68961c87b4901f19e3ddda8f6dbc0ad2fc09895c5632285f420778d",
+    "baseManifestDigest": "sha256:894f2289689e2393a806bf9e330509bf3727a981525aa3c72c734ccc0ba147be",
+    "method": "direct statement",
+    "proof": {
+      "channel": "Claude project chat for Semantic ETL",
+      "message": "cmsg_01SunxDFauAaTJExBcNKrrMdMRt7vFTRgYrXniLYvAkS3c",
+      "text": "I approve CS-002, request 56862eafb689"
+    }
+  },
+  "approvalRequest": {
+    "location": "approval-request.json",
+    "digest": "sha256:56862eafb68961c87b4901f19e3ddda8f6dbc0ad2fc09895c5632285f420778d"
+  }
+}

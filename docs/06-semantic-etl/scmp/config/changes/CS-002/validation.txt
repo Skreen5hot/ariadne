@@ -1,0 +1,85 @@
+PASS    identity | unique identifiers
+PASS    control-artifact-digest | urn:scmp:SCMP-01
+PASS    control-artifact-digest | urn:semantic-etl:constitution
+PASS    control-artifact-digest | urn:semantic-etl:policy
+PASS    control-artifact-digest | urn:semantic-etl:validator:scmp-check
+PASS    repository-revision | BIBS
+PASS    repository-inventory | BIBS
+PASS    repository-revision | nsc
+PASS    repository-inventory | nsc
+PASS    repository-revision | cism2nsc
+PASS    repository-inventory | cism2nsc
+PASS    repository-revision | SemanticDataDictionary
+PASS    repository-inventory | SemanticDataDictionary
+PASS    repository-revision | ariadne
+PASS    repository-inventory | ariadne
+PASS    repository-revision | edge-project-store
+PASS    repository-inventory | edge-project-store
+PASS    artifact-digest | nsc-spec
+PASS    artifact-digest | nsc-validator
+PASS    artifact-digest | bibs
+PASS    artifact-digest | nsc-gen
+PASS    artifact-digest | sdd-spec
+PASS    artifact-digest | sdd-operator-spec
+PASS    artifact-digest | sdd-replay-engines
+PASS    artifact-digest | sdd-test-generator
+PASS    artifact-digest | sdd
+PASS    artifact-digest | bibss-spec
+PASS    artifact-digest | nsc-gen-spec
+PASS    artifact-digest | nsc-identity-decision
+PASS    artifact-digest | sdd-decisions
+PASS    artifact-digest | sdd-projection-proposal
+PASS    artifact-digest | graph-pattern-standard
+PASS    artifact-digest | entity-resolution-spec
+PASS    artifact-digest | shml-spec
+PASS    artifact-digest | pra-01
+PASS    artifact-digest | pdm-01
+PASS    artifact-digest | rpm-01
+PASS    artifact-digest | entity-resolution-appendix-a
+PASS    artifact-digest | eps-contract
+PASS    dependency-currency | nsc-validator -> nsc-spec
+PASS    vendored-copy-digest | nsc-gen -> nsc-validator (copy at vendor/nsc-validator/)
+PASS    dependency-currency | nsc-gen -> nsc-validator (copy at vendor/nsc-validator/)
+PASS    vendored-copy-digest | nsc-gen -> bibs (copy at vendor/bibss/)
+PASS    dependency-currency | nsc-gen -> bibs (copy at vendor/bibss/)
+UNKNOWN dependency-currency | sdd-spec -> nsc-spec | exception exception:sdd-spec-nsc-spec
+UNKNOWN dependency-currency | sdd-spec -> nsc-validator | exception exception:sdd-spec-validator
+PASS    dependency-currency | sdd-operator-spec -> sdd-spec
+PASS    vendored-copy-digest | sdd-replay-engines -> nsc-validator (copy at vendor/sdd-v2.0.0-rc.2/vendor/nsc/)
+UNKNOWN dependency-currency | sdd-replay-engines -> nsc-validator (copy at vendor/sdd-v2.0.0-rc.2/vendor/nsc/) | exception exception:replay-engines
+PASS    vendored-copy-digest | sdd-replay-engines -> nsc-validator (copy at vendor/sdd-v2.0.0/vendor/nsc/)
+UNKNOWN dependency-currency | sdd-replay-engines -> nsc-validator (copy at vendor/sdd-v2.0.0/vendor/nsc/) | exception exception:replay-engines
+PASS    vendored-copy-digest | sdd-test-generator -> nsc-gen (copy at vendor/nsc-gen/)
+UNKNOWN dependency-currency | sdd-test-generator -> nsc-gen (copy at vendor/nsc-gen/) | exception exception:test-generator
+PASS    vendored-copy-digest | sdd-test-generator -> nsc-validator (copy at vendor/nsc-gen/vendor/nsc-validator/)
+UNKNOWN dependency-currency | sdd-test-generator -> nsc-validator (copy at vendor/nsc-gen/vendor/nsc-validator/) | exception exception:test-generator-validator
+PASS    dependency-currency | sdd -> sdd-spec
+PASS    dependency-currency | sdd -> sdd-operator-spec
+UNKNOWN dependency-currency | sdd -> nsc-spec | exception exception:sdd-nsc-spec
+PASS    vendored-copy-digest | sdd -> nsc-validator (copy at vendor/nsc/)
+UNKNOWN dependency-currency | sdd -> nsc-validator (copy at vendor/nsc/) | exception exception:sdd-validator
+PASS    dependency-currency | sdd -> sdd-replay-engines
+PASS    dependency-currency | nsc-gen-spec -> bibss-spec
+PASS    dependency-currency | nsc-gen-spec -> nsc-spec
+PASS    dependency-currency | nsc-gen-spec -> nsc-identity-decision
+UNKNOWN dependency-currency | nsc-identity-decision -> nsc-spec | exception exception:nsc-identity-spec
+PASS    dependency-currency | sdd-projection-proposal -> sdd-spec
+UNKNOWN dependency-currency | sdd-projection-proposal -> nsc-spec | exception exception:projection-nsc-spec
+UNKNOWN dependency-currency | graph-pattern-standard -> sdd-spec | exception exception:gps-sdd-spec
+UNKNOWN dependency-currency | graph-pattern-standard -> sdd-decisions | exception exception:gps-sdd-decisions
+PASS    dependency-currency | graph-pattern-standard -> eps-contract
+PASS    dependency-currency | pdm-01 -> pra-01
+PASS    dependency-currency | pdm-01 -> rpm-01
+PASS    dependency-currency | rpm-01 -> pra-01
+PASS    dependency-currency | rpm-01 -> pdm-01
+UNKNOWN dependency-currency | entity-resolution-appendix-a -> entity-resolution-spec | exception exception:ers-appendix-a
+PASS    protected-commitment | all registered
+PASS    protected-commitment | commitment:standalone-services
+PASS    protected-commitment | commitment:edge-canonical
+PASS    supersedes-base | manifest
+PASS    change-set-binding | base
+PASS    change-set-binding | candidate
+PASS    base-repository-inventory | SemanticDataDictionary
+PASS    complete-differences | 734 changed paths
+PASS    complete-differences | 211 changed Manifest values
+runtime node v22.24.0; 71 PASS, 13 UNKNOWN, 0 FAIL; acceptable
