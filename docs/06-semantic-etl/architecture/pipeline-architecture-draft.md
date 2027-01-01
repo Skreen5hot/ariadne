@@ -49,7 +49,7 @@ All three are general, open source tools. Each runs alone, and they may also be 
 
 - **Takes in:** the original file, its NSC, and any contracts it refers to.
 - **Puts out:** records with every observation, resolved and unresolved references, rejections with reasons, the counts NSC requires, and which fields had refused records or unresolved references. Every value keeps its location in the source.
-- **Rules:** NSC specification, section 13, and the [Executor specification, draft 2](executor-specification-draft-2.md). It has no code specific to a source.
+- **Rules:** NSC specification, section 13, and the [Executor specification, draft 3](executor-specification-draft-3.md). It has no code specific to a source.
 - **Leaves to others:** meaning. It never reads the SDD.
 
 ### Projector

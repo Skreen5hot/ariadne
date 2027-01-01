@@ -187,10 +187,10 @@ Each row names the attribute, kind and place, and the position for a list. A mis
 | Document | Change |
 | --- | --- |
 | NSC's answer of 29 December | NSC tells SDD that section 5 of it changed: `NSC-E02` keeps the match |
-| [Executor specification](../architecture/executor-specification-draft-2.md) | Its table "What NSC must settle" is answered here. It no longer refuses these cases, and it accepts only the written forms of N5 and N6 |
+| [Executor specification](../architecture/executor-specification-draft-3.md) | Draft 3 follows this revision. It no longer refuses these cases, and it accepts only the written forms of N5 and N6 |
 | [Projection standard](../architecture/projection-standard-draft-3.md) | Reports a value supplied by the contract (N20), and the unit of a value, and writes neither as the source's claim |
 | SDD | A place to map a unit, when CCO has a consistent way to state one |
-| NSC-GEN | No change is required |
+| NSC-GEN | Writes `lowercase` for a boolean CSV column. Otherwise `TRUE`, as spreadsheets export it, is a misfit under N5. See [the small edits](../alignment/small-edits.md) |
 
 ## Sources
 

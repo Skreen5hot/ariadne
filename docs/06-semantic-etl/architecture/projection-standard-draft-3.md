@@ -345,5 +345,5 @@ The scripts cover only this example and are not the services. They treat every c
 - Graph Pattern Standard v0.3: [`docs/03-specifications`](../../03-specifications/Graph%20Pattern%20Standardv0.3.md)
 - PROJECTION v0.2, and SDD specification v1.0 (rules R-S7, R-S8, R-S26, R-S35 to R-S42): [SemanticDataDictionary](https://github.com/Skreen5hot/SemanticDataDictionary)
 - NSC specification v0.4, sections 13.7 and 13.8: [nsc](https://github.com/Skreen5hot/nsc)
-- [Executor specification, draft 2](executor-specification-draft-2.md)
+- [Executor specification, draft 3](executor-specification-draft-3.md)
 - CCO 2.2 merged file, tag commit `0bc7d33`, read 1 January 2027

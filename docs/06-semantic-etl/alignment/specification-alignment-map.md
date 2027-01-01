@@ -70,6 +70,7 @@ These need edits to the specifications, not answers from Aaron. The last column 
 | Picking a winner among sources | OERS §4.3 picks one. NSC I-13: “A consumer MUST NOT select a winner”. SHML §8.6: “MUST NOT choose a value” | NSC and SHML agree, and OERS is replaced | None beyond the row above |
 | Who builds the property graph | SPW-PUB: semantic-publication “projects it into a property graph” | Aaron: this pipeline builds it from the RDF | SPW-PUB takes the property graph as input |
 | Query engine | SHML Compiler §2.1: SPARQL “fails the Spec Test”. RPM-01 prints SPARQL rules | Aaron: a SPARQL engine is allowed in the relational view. It must still run in a browser or Node.js | None. The two apply to different tools |
+| `TRUE` and `FALSE` from a spreadsheet | BIBSS §7.1.3 calls them boolean in any letter case. NSC’s form takes only lower case, and NSC-GEN adds no operation for it | NSC’s answer of 29 December: the contract lowercases them | NSC-GEN writes `lowercase` for a boolean CSV column |
 | Machine acceptance of mappings | Semantic Data Platform: “≥ 0.95, Auto-commit”. SDD ADR-004: the LLM proposes and a person accepts | SDD’s own specification governs SDD | Mark the platform document as superseded for this pipeline |
 | Shared servers and databases | Semantic Data Platform assumes event services and a triple store | The SCMP Constitution protects edge canonical and standalone services | Same as the row above |
 | Contract version | NSC-GEN writes 1.1 when a reference is declared. SDD R-S25 accepts only `1.0` | NSC governs the contract format | SDD accepts 1.1 |
@@ -146,7 +147,7 @@ Change Set CS-002 registers 13 more specifications and adds the ariadne and edge
 1. Merged projection standard. **Draft 3 is written.**
 2. NSC revision: operations at run time, unreadable values and units. **Draft 1 is written.**
 3. PRA, PDM, RPM, SHML and the entity resolution draft. **Aligned, in drafts.**
-4. Make the smaller edits to BIBSS, NSC-GEN, SDD, EPS and the delivery plan.
+4. Smaller edits to BIBSS, NSC-GEN, SDD, EPS and the delivery plan. **Written out in [small edits](small-edits.md)**, for each project to take in.
 
 The absence rule is already corrected in the entity resolution, PDM, RPM, projection, Executor and architecture drafts.
 

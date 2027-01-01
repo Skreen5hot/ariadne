@@ -1,5 +1,7 @@
 # Executor specification (draft 2)
 
+> Replaced by [draft 3](executor-specification-draft-3.md) on January 1, 2027. Kept as history.
+
 Dec 31, 2026 · Aaron Damiano
 
 The Executor applies a source contract (NSC) to an extract and reports exactly what the source says and where. It is general and open source, and it has no code for any particular source. NSC decides what a contract means. This document adds only what a program needs to run one.
