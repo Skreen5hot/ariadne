@@ -1,0 +1,15 @@
+{
+ "_contract": "projection-standard/draft-3",
+ "_generated_at": "2026-12-31T00:00:00Z",
+ "_evaluated_for": "2026-12-31",
+ "_derived_from": [
+  "https://example.org/semantic-etl/graph/c8f44068-e06b-5785-bb30-5a2123b25ab4"
+ ],
+ "_scope_bounded_to": [
+  {
+   "source": "invented",
+   "extract": "768e7d16e822ad29df0a31fb7e0aa537b3c7fb2a485e321af21366edc7fe0edd"
+  }
+ ],
+ "_excluded_scopes": []
+}

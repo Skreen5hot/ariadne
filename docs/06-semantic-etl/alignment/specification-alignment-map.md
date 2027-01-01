@@ -78,7 +78,7 @@ These need edits to the specifications, not answers from Aaron. The last column 
 | Text on an information entity | SHML C-05 uses `is tokenized by`. Graph Pattern Standard V-3 forbids it | The graph standard owns RDF patterns here, once ratified | Merged standard states the exception to SHML |
 | CCO release | SDD’s current pin, the Graph Pattern Standard and SHML use 2.0. PDM-01’s evidence uses 2.2, but from commit 662f3a6 and not the tagged release | SDD’s decision ARCH-003 of 29 December 2026: move to the tagged release 2.2 (commit 0bc7d33). The move is ruled but not made | Move SDD first, then the graph standard and SHML. Recheck PDM-01’s examples against the tagged release |
 
-Two further differences look compatible once worded carefully. SHML treats an assertion as an event, and PRA-01 treats the assertion record as an information entity, so one is the act and the other its record. SHML lets sources share a role, while PROJECTION gives each reference its own.
+The relationship specifications are compared rule by rule in [a separate alignment](relationship-layer-alignment.md): SHML, PRA-01, PDM-01, RPM-01, ERS and the projection standard. Its ten conflicts are settled, and one question is left for Aaron.
 
 ## Where the specifications agree
 
@@ -105,7 +105,7 @@ Here more than one document covers the same ground without a direct contradictio
 | Working out what a column means | SDD, SAS, FSR, Binder (Percept Formation Pipeline), R2RML Workbench | SDD is the only route into this pipeline. The others may suggest mappings to it |
 | Keeping claims apart from current edges | SHML v3.3, PRA-01 with PDM-01 and RPM-01 | SHML sets the pattern. PRA, PDM and RPM govern when an edge shows. Each should cite the other |
 | Turning RDF into something developers use | Part B of our merged draft, SPW-PUB, SHML Compiler v0.3.0 | Part B covers the property graph. The compiler covers compact JSON-LD views and stays outside for now |
-| The word “projection” | Graph Pattern Standard and PROJECTION (records to RDF), RPM-01 (RDF to derived relationships), SPW-PUB (RDF to property graph), SHML | Each document qualifies the word. A shared glossary fixes it once |
+| The word “projection” | Graph Pattern Standard and PROJECTION (records to RDF), RPM-01 (RDF to derived relationships), SPW-PUB (RDF to property graph), SHML | Each document qualifies the word. The [relationship layer alignment](relationship-layer-alignment.md) has the glossary |
 | Recording what was lost or changed | NSC run report, Graph Pattern Standard loss report, SHML loss model, EPS records | Each step reports its own losses. EPS holds the files and does not redefine them |
 
 ## Gaps
@@ -120,7 +120,7 @@ No specification answers these. Most can be filled by the owner named here witho
 | Whether an extract needs to be declared complete | Closed by Aaron’s ruling on absence. The PDM and RPM drafts no longer use the declaration | Nobody |
 | Earlier extracts must stay available to entity resolution | Aaron’s ruling needs them. PDM-01 draft 2 now says so, and EPS does not | EPS |
 | Units | NSC states none. Graph Pattern Standard X-2 is “blocked on an upstream defect” | NSC carries the unit, and SDD maps it |
-| From an accepted mapping to an exposed relationship | PDM-01 needs a declaration for every predicate, and SDD does not produce one | PDM-01, with SDD’s accepted relation as input |
+| From an accepted mapping to an exposed relationship | PDM-01 needs a declaration for every predicate, and SDD does not produce one | Closed in PDM-01 draft 2, §5.8: a person still writes the declaration, and without one the claim is kept and no edge shows |
 | `is affiliated with` | SDD and the graph standard allow it. PDM-01 §4.3 lists it as defective because it has no negative case | PDM-01 decides whether it can become an edge |
 | Folder stages for new outputs | EPS §3 has no stage for contract results, matches or current relationships | EPS |
 | Rules in SNP’s code that its text lacks | The code cites an “SNP v1.4 addendum” that I could not find | SNP, outside this pipeline |
@@ -143,14 +143,14 @@ Change Set CS-002 registers 13 more specifications and adds the ariadne and edge
 
 ## Order of work
 
-1. Bring the merged projection standard as one Change Set, since steps 6 to 9 depend on it.
-2. Bring the NSC revision: operations at run time, unreadable values and units.
-3. Align PRA, PDM, RPM and SHML, and bring the entity resolution draft.
+1. Merged projection standard. **Draft 3 is written.**
+2. NSC revision: operations at run time, unreadable values and units. **Draft 1 is written.**
+3. PRA, PDM, RPM, SHML and the entity resolution draft. **Aligned, in drafts.**
 4. Make the smaller edits to BIBSS, NSC-GEN, SDD, EPS and the delivery plan.
 
 The absence rule is already corrected in the entity resolution, PDM, RPM, projection, Executor and architecture drafts.
 
-The delivery plan of 30 October needs an amendment, because it freezes new specifications (R8) and only Aaron can amend it (R10). Six smaller decisions on the PRA, PDM and RPM drafts also remain open and are listed with those drafts.
+The delivery plan of 30 October needs an amendment, because it freezes new specifications (R8) and only Aaron can amend it (R10). Of the six decisions on the relational drafts, five are settled from the specifications and one is open. The drafts enter a Change Set once Aaron has reviewed them.
 
 ## Inventory
 

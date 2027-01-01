@@ -64,6 +64,7 @@ class A:
     status: str = "Recorded"        # Recorded | Accepted | Contested | Superseded | Rejected
     log: list = field(default_factory=list)
     extract: Extract = None
+    described: str = None           # for an object known only by description: its mapping and values (PDM-A24)
     def __post_init__(self):
         if self.extract:
             self.source = self.extract.source; self.observedAt = self.observedAt or self.extract.readAt
@@ -236,6 +237,9 @@ class Store:
             if self.decl[a.p].cardinality == "functional" and a.basis == "Asserted" and any(
                 b.basis == "Asserted" and b.source == a.source and self.key(b)[:2] == self.key(a)[:2] and self.key(b)[2] != self.key(a)[2] and b.observedAt > a.observedAt
                 and (b.effectiveFrom or b.observedAt) >= (a.effectiveFrom or a.observedAt) for b in live if b.status in ("Accepted", "Superseded")): a.status = "Superseded"
+        # a description the same source states again replaces its earlier self (PDM-A24)
+        for a in self.current():
+            if a.described and any(b.described == a.described and b.source == a.source and self.key(b)[:2] == self.key(a)[:2] and b.observedAt > a.observedAt for b in live if b.status in ("Accepted", "Superseded")): a.status = "Superseded"
         # contests
         for a in self.current():
             rule = next((r for r in self.decl[a.p].rules if r.id == a.rule), None)

@@ -34,7 +34,8 @@ def run():
             from decimal import Decimal
             vals = {Decimal(v) if t in (X+'decimal', X+'integer') else v for (v, t), *_ in xs}
             if len(vals) == 1: props[f] = sorted(v for (v, t), *_ in xs)[0]
-            else: conflicts.append(f)
+            else:  # B6 and SHML C-18: null, and every candidate with who said it and where
+                props[f] = None; conflicts.append(dict(field=f, reason='places in one reading disagree', candidates=sorted((dict(value=v, scope=g, asserted_by=man['sourceSystem'], via=s) for (v, t), s, r, g in xs), key=lambda c: (c['value'], c['via']))))
             ev += [dict(node=n, property=f, value=v, datatype=t[len(X):], valueNode=s, record=r, graph=g) for (v, t), s, r, g in xs]
         if conflicts: props['_conflicts'] = conflicts
         for f, xs in sorted(kept.get(n, {}).items()):  # B11: text that was not an accepted value is still shown, apart
@@ -46,8 +47,9 @@ def run():
     for i, (s, p, o, g) in enumerate(Q):
         if i in used or p in EDGE or (p == TYPE and s in node) or g == man['vocabulary']: continue
         k = 'record nodes' if s in about else 'role nodes' if O+'BFO_0000023' in typ.get(s, ()) or p == O+'BFO_0000196' else 'value nodes'; out[k] = out.get(k, 0) + 1
+    view = {'_contract': man['standard'], '_generated_at': man['readAt'], '_evaluated_for': man['readAt'][:10], '_derived_from': [man['graph']], '_scope_bounded_to': [dict(source=man['sourceSystem'], extract=man['extract'])], '_excluded_scopes': []}  # B14; the example's caller gives the reading time for both dates
     dump = lambda x: '[\n' + ',\n'.join(json.dumps(i, ensure_ascii=False) for i in x) + '\n]\n'
-    return {'nodes.json': dump(nodes), 'edges.json': dump(edges), 'evidence.json': dump(ev), 'left-out.json': json.dumps(out, indent=1) + '\n'}
+    return {'nodes.json': dump(nodes), 'edges.json': dump(edges), 'evidence.json': dump(ev), 'left-out.json': json.dumps(out, indent=1) + '\n', 'view.json': json.dumps(view, indent=1) + '\n'}
 if __name__ == '__main__':
     for n, t in run().items():
         if '--write' in sys.argv: (D/n).write_text(t)

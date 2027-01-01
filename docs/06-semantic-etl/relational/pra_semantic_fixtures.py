@@ -654,6 +654,20 @@ def _():
     st = Store([loc_decl()]); [st.add(A("l%d" % k, E("n%d" % i), E("located_in"), E("n%d" % j), source="asset_survey", observedAt=D("2026-10-01"))) for k, (i, j) in enumerate([(3, 4), (4, 2), (0, 3), (0, 1), (1, 0), (2, 0)])]; st.edges(NOW)
     cur = [a for a in st.A if a.basis == "Derived" and a.timing == "current"]; assert cur and not any(a is not b and (a.s, a.o) == (b.s, b.o) and set(b.supports) < set(a.supports) for a in cur for b in cur); return "%d derived assertions, none resting on a larger set than another for the same relation" % len(cur)
 
+# ---------- described things ----------
+def sites(*seen, **k):
+    dc = loc_decl(); dc.rules = (); dc.cardinality = k.get("card", "many"); st = Store([dc])
+    for i, (day, name) in enumerate(seen): st.add(A("x%d" % i, E("sensor_1"), E("located_in"), E("site_%d" % i), source="asset_survey", observedAt=D(day), described="sensor.site=" + name))
+    return st
+@test("T88", "Described things", "A description repeated in a later extract gives one edge, and both claims stay")
+def _():
+    st = sites(("2026-09-01", "North"), ("2026-10-01", "North"), ("2026-11-01", "North"))
+    late, early = st.edges(NOW), st.edges(D("2026-09-15")); assert late == {("sensor_1", "located_in", "site_2")} and early == {("sensor_1", "located_in", "site_0")} and len(st.A) == 3 and not any(a.effectiveTo for a in st.A) and st.edges(NOW) == late; return "3 claims, 1 edge, from the latest reading; the first reading's edge for September; no end date"
+
+@test("T89", "Described things", "A different description is not the same claim again")
+def _():
+    two = (("2026-10-01", "North"), ("2026-11-01", "South")); assert len(sites(*two).edges(NOW)) == 2 and sites(*two, card="functional").edges(NOW) == {("sensor_1", "located_in", "site_1")}; return "many allowed: both stay; one allowed: the later answer"
+
 # ---------- one answer per question ----------
 @test("T82", "Determinism", "Order of arrival and earlier evaluations never change a result")
 def _():

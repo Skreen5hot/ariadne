@@ -13,7 +13,7 @@ It covers grounding kinds, computational strategy, declaration fields, definitio
 **How to read it.** Each section is marked in one of two ways:
 
 - *Extracted* means the content is moved from Version 2.1 with no change of substance. The source section is named.
-- *Amended* means the content changes Version 2.1. Each amendment has an identifier, PDM-A1 to PDM-A22, and Section 7 gives the declaration or failing test that justifies it. PDM-A14 to PDM-A22 are new in draft 2. Those marked **Decision** in Section 7 choose a meaning and await the author.
+- *Amended* means the content changes Version 2.1. Each amendment has an identifier, PDM-A1 to PDM-A26, and Section 7 gives the declaration or failing test that justifies it. PDM-A14 to PDM-A26 are new in draft 2. Those marked **Decision** in Section 7 choose a meaning and await the author.
 
 The rule for amendment is the one adopted for the investigations: the model is extended only where a concrete declaration shows that it cannot express the semantics.
 
@@ -238,7 +238,7 @@ A defined or rule-defined declaration is valid when its tests pass: each positiv
 
 ## 5. Assertions and Time
 
-Every relational assertion is an addressable record with a status, explicit times and provenance that never changes.
+Every relational assertion is an addressable record with explicit times and provenance that never changes. Its status is worked out from the record and kept beside it.
 
 ### 5.1 Status, time and provenance
 
@@ -261,7 +261,7 @@ Every relational assertion is an addressable record with a status, explicit time
 | `observedAt` | When the source observed or reported the relation as holding. |
 | `recordedAt` | When the assertion entered the graph. |
 
-Subject, predicate, object, basis, source and extract or rule, supports, `effectiveFrom`, `observedAt`, `recordedAt` and declaration version are fixed when the assertion is recorded. Status and `effectiveTo` are lifecycle fields, and each change to them is logged. When the evidence for an ending event is corrected or retracted, `effectiveTo` follows it (T62). An assertion is evaluated under the declaration supplied to the evaluation; the version it cites records what it was made under. New evidence for the same relation produces a new assertion, so one edge may rest on several independent assertions.
+Subject, predicate, object, basis, source and extract or rule, supports, `effectiveFrom`, `observedAt`, `recordedAt` and declaration version are fixed when the assertion is recorded. Status, operational state and `effectiveTo` are results. They are written in the evaluation for a date, never on the assertion (PDM-A26, Section 5.9). When the evidence for an ending event is corrected or retracted, `effectiveTo` follows it (T62). An assertion is evaluated under the declaration supplied to the evaluation; the version it cites records what it was made under. New evidence for the same relation produces a new assertion, so one edge may rest on several independent assertions.
 
 `effectiveTo` is the first date on which the relation no longer holds. An end date recorded in advance takes effect on that date and not before (T60).
 
@@ -279,7 +279,11 @@ ex:a17 a pra:RelationalAssertion ;
     pra:source              ex:hr_system ;               # the system; was ex:hr_roster_2026_03
     pra:extract             ex:hr_roster_2026_03 ;       # the reading of it
     pra:observedAt          "2026-03-02"^^xsd:date ;
-    pra:recordedAt          "2026-03-05"^^xsd:date ;
+    pra:recordedAt          "2026-03-05"^^xsd:date .
+
+ex:ev_2026_03_05_a17 a pra:AssertionEvaluation ;         # a result, kept apart from the claim
+    pra:evaluates           ex:a17 ;
+    pra:evaluatedFor        "2026-03-05"^^xsd:date ;
     pra:status              pra:Accepted .
 ```
 
@@ -378,11 +382,56 @@ Sources name the same thing differently. Whether two claims are about the same r
 
 For a functional predicate, a source's later statement supersedes its earlier one when it names a different object, was observed later, and does not begin earlier. The superseded assertion receives no `effectiveTo`, because the source has not said when the change happened (T77). Two objects in one reading, or from two sources, are contested (T78, T14).
 
+**The same description stated again (PDM-A24).** Some things are only described, by values such as a site name, and have no identifier. The projection standard calls them `X` and gives them a new name in each extract. So March's "a site named North" and September's are two nodes, and nobody has said they are one site. When one source repeats, for the same subject and mapping, a described object with the same values, the later assertion supersedes the earlier one from the later reading onward. Such an object is recognized by its trace, which names an ordinary field and not a reference. Without this, every reading would add one more edge. Nothing is matched, and both claims stay (T88). A description with other values supersedes nothing here; for a functional predicate the rule above applies (T89).
+
 ### 5.7 What this document does not decide: types
 
 *Amended: PDM-A22.*
 
 This document gives relations a status and a currency. It gives none to types. "This node is an agent" is a claim made by a source through its accepted mapping. When a rule relies on a type, the type is part of the grounding structure and is admitted with it (RPM-01 Section 3.6). A type stated only by a source that is not accepted does not complete an accepted match (T55). Domain and range are conditions on the declaration. A missing type is missing information, not a violation, and nothing here infers a type from a domain or range.
+
+### 5.8 From RDF claims to assertions
+
+*Amended: PDM-A23 and PDM-A25. The drafts did not say where assertions come from.*
+
+Part A of the projection standard writes each source's claims as RDF. Every relation between two things in a claims graph, `S` *relation* `S′` or `S` *relation* `X`, is one assertion for each reading that gave it. The caller lists the graphs in use, each with its manifest and the time it was added. Where one extract was projected more than once, the list names the graph that counts. The others stay as history, because a corrected mapping is our change and not the source's.
+
+| Assertion field | Taken from |
+| --- | --- |
+| Identifier | UUID version 5, in the space of the projection standard's A13, of `["assertion", graph, manifest SHA-256, subject, predicate, object]` |
+| Subject, predicate, object | The statement, unchanged |
+| Basis | Asserted |
+| Source | `sourceSystem` in the manifest. One system has one name in all its contracts and extracts, since two names would count as two sources |
+| Extract | The extract digest in the manifest |
+| Supports | Every place that `trace.json` gives for the statement. Several places in one reading are one assertion |
+| `observedAt` | The reading time in the manifest, as its UTC date |
+| `recordedAt` | The time the caller gives for adding the graph. It is never read from a clock |
+| `effectiveFrom`, `effectiveTo` as stated | A field named by the declaration, as below. Otherwise unknown |
+| Declaration version | The declaration in use when the graph was added |
+
+Reading identical bytes again gives the same graph and a second manifest, so it gives a second assertion with a later `observedAt`. That is right: the source said it again.
+
+A relation with no operational declaration gives no edge (PDM-R2). It is reported, and the claim stays.
+
+**Times stated by a source (PDM-A25).** The projection writes a start date as a value about a thing, and nothing in it says that the date starts a relation. A declaration MAY name, for one contract, the field that states when a relation began or ended. The value is then read from the same record as the relation. Only an accepted value counts: text kept as written, such as "TBD", states no time. A date with a time and an offset is taken as its UTC date, and one without an offset as the date written. Without such a field the start is unknown, and the relation is current from its reading (PDM-A13).
+
+**What is not an assertion here.** Values have no admission rule. The property graph shows them as what a source says (projection standard, B5). Types are covered in Section 5.7.
+
+### 5.9 Claims, decisions and results are three records
+
+*Amended: PDM-A26.*
+
+| Record | Holds | Changes |
+| --- | --- | --- |
+| Assertion | What a source said, or a rule derived, with its fixed fields | Never |
+| Decision | Identifier, kind, target, reason, who made it and when. The kind is *retract*, *reject* or *supersede* | Never. It is withdrawn by a later decision that names it |
+| Evaluation | Status, operational state, `effectiveTo` and reasons, for one date and one set of inputs | Made again from the other two |
+
+- **Retract** says that a claim was wrong. It comes from the source or an authorized person. The assertion is then no longer used for any edge. Entity resolution reads the same retractions, because ERS stops counting a retracted claim too (its Section 4.5).
+- **Reject** says that a claim does not meet one predicate's admission policy. It says nothing about identity, so ERS still counts the claim.
+- A new mapping is neither. It gives a new graph (Section 5.8).
+
+This is the form SHML already requires: an assertion is never changed, and a retraction is a new record that points to it (C-11, C-12).
 
 ## 6. Requirements
 
@@ -404,10 +453,12 @@ SHALL marks a mandatory requirement, SHOULD a recommended one, and MAY a permitt
 | PDM-R12 | **Source and Extract.** An assertion from a source system SHALL name the source and the extract. Absence from a later extract SHALL NOT change a claim's status, currency or `effectiveTo`. No claim SHALL be removed, and its fixed fields SHALL NOT be altered, however it is resolved. | PDM-A14, PDM-A15 |
 | PDM-R13 | **Identity.** Corroboration and cardinality SHALL be judged through at most one named identity view. Two nodes that view has not determined SHALL NOT be reported as distinct. Assertions SHALL keep the nodes their sources used. | PDM-A18 |
 | PDM-R14 | **One Answer.** For given claims, extracts, grounding, declarations, identity view, decisions and evaluation date, the operational edges SHALL be the same whatever the order of arrival and whatever was evaluated before. | PDM-A21 |
+| PDM-R15 | **Traceable Intake.** Every asserted relation SHALL lead to one statement in one claims graph, and through its trace to a place in the source. `observedAt` SHALL be the reading time. A start or end SHALL be unknown unless a declared field states it. | PDM-A23, PDM-A25 |
+| PDM-R16 | **Separate Records.** Assertions, decisions and evaluations SHALL be separate records, and none of the first two SHALL be altered. | PDM-A26 |
 
 ## 7. Amendment Register
 
-Twenty-two changes separate this document from Version 2.1. The first eight came from the declaration investigations. The next five came from semantic verification, and the last nine from hardening in draft 2. Each names the declaration or failing test that motivated it.
+Twenty-six changes separate this document from Version 2.1. The first eight came from the declaration investigations. The next five came from semantic verification, and the last thirteen from hardening in draft 2. Of those, the last four came from aligning this document with SHML, the entity resolution draft and the projection standard. Each names the declaration or failing test that motivated it.
 
 | ID | Change | Kind | Justifying declaration |
 | --- | --- | --- | --- |
@@ -442,11 +493,15 @@ PDM-A1 is also revised in its example: the `is about` elucidation now separates 
 | PDM-A15 | Absence from a later extract changes nothing; claims are never removed | Clarification; follows the author's answer of 1 January 2027 | The evaluator already did this, and the text was silent. An earlier version of draft 2 withdrew the support of an absent claim; that rule is gone. T49 to T51, T53, T87 |
 | PDM-A16 | Corroboration defined: independent, not rejected, current at the same date | Substantive. **Decision 1** | Undefined in the text. A claim stayed Accepted after its only corroborator was rejected, and a 2019 note admitted a 2026 claim. T56 |
 | PDM-A17 | Ending events are executable and end the relation for every assertion of it | Substantive | A leaving act had no effect on an asserted membership. T68, T69, T76 |
-| PDM-A18 | Corroboration and cardinality judged through a named identity view | Substantive. **Decision 2**, on how the edge is written | One membership under two sets of IDs got no edge; one manager with two IDs was Contested. T46 to T48, T84, T85 |
-| PDM-A19 | Rule for supersession of functional predicates | Substantive. **Decision 3** | An ordinary change of manager in one HR system left both Contested for good. T77, T78 |
+| PDM-A18 | Corroboration and cardinality judged through a named identity view | Substantive. Settled: matched things are one node in the property graph, by the author's decision of 31 December 2026 | One membership under two sets of IDs got no edge; one manager with two IDs was Contested. T46 to T48, T84, T85 |
+| PDM-A19 | Rule for supersession of functional predicates | Substantive. Settled by the author's answer of 1 January 2027: a contradiction updates the resolved claim | An ordinary change of manager in one HR system left both Contested for good. T77, T78 |
 | PDM-A20 | Period required for open-world sources; no currency before the start for any kind; the presumption for relations that hold while the subject exists added to the list | Correction of PDM-A7 and PDM-A13 | A location observed in 2001 with no stated period was current in 2026. An August purchase counted in January. T59, T63, T66, T67 |
 | PDM-A21 | Status relative to the evaluation date; `effectiveFrom` fixed; `effectiveTo` follows its evidence | Correction | Contested never cleared, a corrected end date was ignored, and results depended on order. T60 to T62, T79, T82 |
 | PDM-A22 | Limit stated: types have no status or currency here | Clarification | Silent. T55 |
+| PDM-A23 | How an RDF claim becomes an assertion | Substantive | Silent. The projection standard and this document met only through the words "accepted and current". Checked by `check_handover.py` |
+| PDM-A24 | A description repeated by one source supersedes its earlier self | Substantive | A source read twelve times gave twelve edges to twelve sites named North, because a described thing is named anew in each extract. T88, T89 |
+| PDM-A25 | A declaration may name the field that states a start or end | Substantive | Every projected relation had an unknown start, since nothing connected a date to it. Checked by `check_handover.py` |
+| PDM-A26 | Assertion, decision and evaluation are separate records; retract and reject are different decisions | Clarification | Status was a field of the assertion that changed, which SHML C-11 forbids, and retraction had no form |
 
 ### Proposals examined and not adopted
 
@@ -465,5 +520,5 @@ PDM-A1 is also revised in its example: the `is about` elucidation now separates 
 - [ ] Twenty-four of 32 informational predicates are undeclared.
 - [ ] Check the temporal readings against the text of ISO/IEC 21838-2.
 - [ ] `is organizational context of` was classed process-grounded in the inventory. Under PDM-A11 its definition, which names an affiliation and an ascription but no occurrent, needs re-examination.
-- [ ] **Decision 4, not implemented.** A closed-world source is trusted to record every ending. Its claims never lapse, even if nobody has read it for years (T12), and absence does not end them (PDM-A15). Recommended: a closed-world claim also lapses when its source has not been read within the reconfirmation period. That would not reach a claim the source silently drops while it is still being read.
+- [x] **Decision 4, closed without a change.** A closed-world source is trusted to record every ending. Its claims never lapse, even if nobody has read it for years (T12), and absence does not end them (PDM-A15). Draft 2 had recommended that such claims also lapse when the source is not read. The author's rule is that only a contradiction changes what is concluded, and the declaration says this source can be relied on, so T12 stands. A source that may fall silent should not be declared closed-world.
 - [ ] Times are dates. Two events on one date have no known order (RPM-01 Section 5.3). Finer times need no new rule, and no fixture uses them.

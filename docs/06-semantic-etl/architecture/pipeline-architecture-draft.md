@@ -118,7 +118,7 @@ RPM-01 writes its rules in SPARQL, which browsers do not run natively. I ran its
 
 ## What the review of the drafts found
 
-PRA-01, PDM-01 and RPM-01 fit the pipeline and can govern the Relational view. The table shows what the review found in the first drafts, where all 45 fixtures passed but cases beyond them failed. Draft 2 of the three documents answers all five findings, and its 87 fixtures pass. Aaron has not reviewed draft 2 yet.
+PRA-01, PDM-01 and RPM-01 fit the pipeline and can govern the Relational view. The table shows what the review found in the first drafts, where all 45 fixtures passed but cases beyond them failed. Draft 2 of the three documents answers all five findings, and its 89 fixtures pass. Aaron has not reviewed draft 2 yet.
 
 ### Gaps in the relational drafts
 
@@ -164,7 +164,7 @@ Each step is useful alone and has a test that closes it.
 
 1. **Executor.** Closed when it gives the expected results for our own fixtures, with identical bytes in Node.js and a browser. The fixtures use invented data, with results derived from the NSC specification, and still need an independent review.
 2. **Projector.** Closed when a CSV and a Jira-style JSON export, each with an accepted SDD, give the graph Part A of the projection standard describes, and every claim traces back to its source value.
-3. **Relational view, one source.** Closed when the 87 fixtures of the relational drafts pass in Node.js and a browser.
+3. **Relational view, one source.** Closed when the 89 fixtures of the relational drafts pass in Node.js and a browser.
 4. Property graph. Closed when every node, property and edge in the examples leads back to its RDF, everything omitted is counted, and a developer can answer set questions from the JSON alone.
 5. **Entity resolution, second source.** Closed when a claim from each of two sources supports one edge, and withdrawing the match withdraws that support.
 

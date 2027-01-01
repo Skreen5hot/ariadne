@@ -15,24 +15,28 @@ One consequence to know about: someone HR silently drops from its file stays a c
 ## Result
 
 - Four of the five gaps from the architecture review are closed. The fifth, a new extract not replacing the old one, is settled by Aaron's answer: it should not. The four about behavior were reproduced on the original evaluator first.
-- Eighteen further gaps were found and closed, and one more is left for you to decide (decision 4).
-- 87 fixtures pass: your 45 and 42 new ones. Your original fixture file also passes unmodified against the new evaluator.
+- Eighteen further gaps were found and closed, and one more was closed without a change (decision 4).
+- 89 fixtures pass: your 45 and 44 new ones. Your original fixture file also passes unmodified against the new evaluator.
 - Each new amendment is listed in the register of its document, with the earlier behavior and the test that covers it.
 
-## Decisions for Aaron
+## Aligned with the other specifications, 1 January 2027
 
-Decisions 1, 2, 3, 5 and 6 are written into the drafts as recommended, so they can be read in place. Decision 4 is not.
+PDM-A23 to PDM-A26 and RPM-A21 connect these documents to the projection standard, SHML and the entity resolution draft. The comparison and its reasons are in [the relationship layer alignment](../alignment/relationship-layer-alignment.md). Two fixtures (T88, T89) and `check_handover.py` are new.
 
-| # | Question | In the drafts | Alternative |
+## The six decisions
+
+Five of the six were already answered by your specifications or your rulings. One is left.
+
+| # | Question | Answer | What settles it |
 | --- | --- | --- | --- |
-| 1 | When do two sources corroborate a claim? | When both claims are current at the same date, and neither source copies the other (PDM-A16) | Any two sources, however old. Simpler, but a 2019 note admits a 2026 claim |
-| 2 | When two matched nodes support one relation, how is the edge written? | One edge, on one of the source nodes, with the match group published beside it (PDM-A18). Relations from different sources then join up in the graph | One edge for each source's own nodes. No node stands for another, but relations no longer join across sources without the identity view |
-| 3 | Does a source's newer answer replace its older one, where only one answer is possible? | Yes, with no end date (PDM-A19) | Contest both until a person decides |
-| 4 | Do claims from a closed-world source ever go stale? | Not changed: they never lapse (T12) | Recommended: they lapse too when nobody has read the source within the period. This would reverse T12. It would not reach a claim HR silently drops while HR is still being read |
-| 5 | Must the data behind a derived relation come from an accepted source? | Yes, and so must evidence that a relation ended (RPM-A15) | Accept any match. A meeting note could then establish by a role what it cannot establish by saying it |
-| 6 | If a good is bought again and nothing shows the first owner disposed of it, who owns it? | Neither is shown as owner; both are Contested (RPM-A19) | The latest buyer. It gives more answers but assumes a sale nobody recorded. The recommendation costs most where sales records are patchy, because one gap also contests every later buyer |
+| 1 | When do two sources corroborate a claim? | **Open.** In the draft: when both claims still count on the same date, and neither source copies the other (PDM-A16) | Your text does not say. The alternative is any two sources, however old: a 2019 note would then confirm a 2026 claim |
+| 2 | When two matched nodes support one relation, how is the edge written? | One edge, on the first of the matched source nodes (PDM-A18) | Your decision of 31 December that matched things are one node in the property graph |
+| 3 | Does a source's newer answer replace its older one, where only one answer is possible? | Yes, with no end date (PDM-A19) | Your answer of 1 January: a contradiction updates the resolved claim, and the history stays |
+| 4 | Do claims from a closed-world source ever go stale? | No, as you first wrote it (T12). My recommendation to change that is withdrawn | The same answer: only a contradiction changes what is concluded |
+| 5 | Must the data behind a derived relation come from an accepted source? | Yes, and so must evidence that a relation ended (RPM-A15) | PDM-R8, from your Version 2.1: the policy decides "for asserted and derived assertions alike" |
+| 6 | If a good is bought again and nothing shows the first owner disposed of it, who owns it? | Neither is shown as owner; both are Contested (RPM-A19) | NSC I-13 and SHML C-18: no tool picks a winner |
 
-PRA-C1 also needs your approval, because PRA-01 is frozen. It adds one paragraph to Section 4.1: an operational view names its evaluation date and its identity view.
+PRA-C1 needs your approval, because PRA-01 is frozen. It will be part of the next Change Set. It adds one paragraph to Section 4.1: an operational view names its evaluation date and its identity view.
 
 ## Gaps from the architecture review
 
@@ -73,13 +77,14 @@ The printed CONSTRUCT rules also could not return the supports RPM-R1 requires, 
 
 | Check | Result |
 | --- | --- |
-| New fixtures on the new evaluator | 87 of 87 pass |
+| New fixtures on the new evaluator | 89 of 89 pass |
+| The projection example handed over to the evaluator | 9 of 9 pass (`check_handover.py`) |
 | Original fixture file, unmodified, on the new evaluator | 45 of 45 pass |
 | Remove one fix at a time and rerun | 20 removals tried; each made at least one fixture fail |
 | Every query run a second time in Oxigraph, the engine tried for the Relational view | 2,330 queries, no differences |
 | Printed rules against executed rules, and cited tests against existing ones | They agree (`check_docs.py`) |
 
-Run them with `python3 pra_semantic_fixtures.py` and `python3 check_docs.py`. They need Python and rdflib.
+Run them with `python3 pra_semantic_fixtures.py`, `python3 check_docs.py` and `python3 check_handover.py`. They need Python and rdflib.
 
 ## Limits
 

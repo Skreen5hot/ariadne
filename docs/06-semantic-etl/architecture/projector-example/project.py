@@ -61,7 +61,7 @@ def build(name, mapping_file):
                         if a['about'] == 'record': continue
                         X = S if a['about'] == eid else thing(S, a['about'], eid, o)
                         q(X, RDF+'type', full(cls[a['about']])); q(V, full(ROLE[a['role']]), X)
-                        if a['relation']: q(S, full(a['relation']), X)
+                        if a['relation']: q(S, full(a['relation']), X); T.append(dict(subject=S, predicate=full(a['relation']), object=X, mapping=k, at=o['at'], value=v))
     who = {(e, o['at']): i for e, rs in r['records'].items() for i, ob in rs.items() for o in ob}
     for f in r['references']:
         a = maps[f['attribute']]

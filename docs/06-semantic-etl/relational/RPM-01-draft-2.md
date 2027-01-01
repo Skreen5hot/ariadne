@@ -8,7 +8,7 @@ Dec 31, 2026, revised Jan 1, 2027 · @Aaron Damiano
 
 This document specifies how a grounding structure is projected into a direct relation, how an accepted relation is expanded into the entities it entails, and how derived edges are kept true. It implements PRA-01 and may not redefine it. It relies on PDM-01 for what a declaration and an assertion contain.
 
-**How to read it.** *Extracted* marks content moved from Version 2.1 with no change of substance, with its source section. *Amended* marks a change, identified RPM-A1 to RPM-A20; Section 7 gives the declaration or failing test that justifies each. RPM-A13 to RPM-A20 are new in draft 2. Those marked **Decision** in Section 7 choose a meaning and await the author.
+**How to read it.** *Extracted* marks content moved from Version 2.1 with no change of substance, with its source section. *Amended* marks a change, identified RPM-A1 to RPM-A21; Section 7 gives the declaration or failing test that justifies each. RPM-A13 to RPM-A21 are new in draft 2. Those marked **Decision** in Section 7 choose a meaning and await the author.
 
 Rules are written as SPARQL SELECT, in the form given in Section 3.1. OWL property chains and SHACL rules may be used where they suffice, if they return the same bindings. The `ex:`, `cco:`, `pra:` and `bind:` names are illustrative. The rules in Section 5 were executed against small correctness fixtures, reported in the Verification report and in CHANGES.md for draft 2; they have not been run against production data. The queries printed here are the ones executed. They use SPARQL 1.1 only, and two engines, rdflib and Oxigraph, gave the same results.
 
@@ -137,6 +137,14 @@ A binding satisfies the contract for an act when each required position resolves
 | Specialized participant predicate | `?act ex:has_buyer ?buyer` |
 | Role instance | `?act realizes ?r . ?r a BuyerRole ; inheres in ?buyer` |
 | Source mapping | `?act ex:crm_customer ?buyer`, declared for one source system |
+| Projected reference (RPM-A21) | The role node that the projection standard writes, found by its field name: `?r rdfs:label "buyer" ; bfo:has_realization ?act . ?buyer bfo:bearer_of ?r`, declared for one contract |
+
+**Reading projected claims (RPM-A21).** Four facts about the RDF claims decide how a binding is written:
+
+- The role node has the class *Role* and the field's name as its label. No buyer or seller role is claimed, because nobody mapped one. So the field name, within one contract, tells the positions apart.
+- No inverse is written. A binding uses *bearer of* and *has realization*, never *inheres in* or *realizes*.
+- A date is a value about the act, on its own node: `?v <field property> ?date ; cco:describes ?act`. The declaration names that field (PDM-A25).
+- Reading a position this way adds nothing to the RDF.
 
 **Results.**
 
@@ -452,12 +460,13 @@ Twenty changes separate this document from Version 2.1. The first seven came fro
 | --- | --- | --- | --- |
 | RPM-A13 | Rules are SELECT queries that return their supports; ends are compared with the evaluation date | Correction | The printed CONSTRUCT rules could not meet RPM-R1 and were not the queries executed. A contract ending in 2027 removed the edge in 2026. T60, T61 |
 | RPM-A14 | Grounding carries its source and extract, and lapses as a claim does; absence from a later extract changes nothing | Substantive; the part on absence follows the author's answer on PDM-A15 | Grounding had no source or date, so derived relations never lapsed. T53, T64 |
-| RPM-A15 | Grounding is admitted under the predicate's policy | Substantive. **Decision 5** | Any match was Accepted, whoever supplied the data. T54, T55, T57 |
+| RPM-A15 | Grounding is admitted under the predicate's policy | Substantive. Settled: PDM-R8 already asks for admission "for asserted and derived assertions alike", from v2.1 R6 | Any match was Accepted, whoever supplied the data. T54, T55, T57 |
 | RPM-A16 | One derived assertion for each support and start | Correction | Buy, sell, buy again lost ownership in some processing orders. T72 |
 | RPM-A17 | Entailed entities are never evidence | Correction | A rejected claim kept its edge through its own expansion. T58 |
 | RPM-A18 | Rules over relations run to completion and cite their real premises | Correction | A chain of four gave two hops only, and the citation was the middle place, not the premises. T80, T81, T83, T86 |
-| RPM-A19 | An unexplained purchase contests both buyers; buying and selling on one day is contested | Substantive. **Decision 6** | The later buyer kept an edge while the first was Contested; same-day resale left two owners. T74, T75 |
+| RPM-A19 | An unexplained purchase contests both buyers; buying and selling on one day is contested | Substantive. Settled: NSC I-13 and SHML C-18 both forbid picking a winner | The later buyer kept an edge while the first was Contested; same-day resale left two owners. T74, T75 |
 | RPM-A20 | End of a support separated from end of the relation | Correction | The end of one role closed a membership resting on another. T70, T71, T76 |
+| RPM-A21 | Binding of positions and dates from projected claims | Clarification | The role satisfier looked for a buyer's role class and two inverses, and the projection standard writes none of them. Checked by `check_handover.py` |
 
 The participation projection discussed in review is covered by the event type: `uses` is an event rule that keeps two participants of one process. No fourth type was needed.
 

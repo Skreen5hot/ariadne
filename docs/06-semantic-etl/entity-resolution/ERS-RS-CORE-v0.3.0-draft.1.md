@@ -12,7 +12,7 @@
 | Status | Draft to harden and mature; requirements and design decisions proposed, not ratified or verified |
 | Base | 0.2.0, 2026-12-06 |
 | Merged in | Appendix A of 0.1.0-draft.2, 2026-12-15, which was written on 0.1.0 and not on 0.2.0 |
-| Change class | Minor version (pre-1.0). Adds requirements 60 to 75; every change is listed in Appendix D |
+| Change class | Minor version (pre-1.0). Adds requirements 60 to 76; every change is listed in Appendix D |
 | Inputs | The two drafts above; the draft pipeline architecture and the owner's decisions of 2026-12-31; December 2026 discussion of descriptive, relational and spatiotemporal resolution; critique of predecessor |
 | Ontology pins | BFO 2020 retained as intended foundation; CCO 2.2 proposed, to match the pipeline; machine-readable mappings remain open (OI-1) |
 | Canonical interchange | JSON-LD with versioned context; example namespace is non-production |
@@ -352,12 +352,25 @@ ERS reads claims: what each source, read through its accepted mapping, says abou
 | Relations | Relations asserted between such nodes |
 | Observation time | The time the source was read, from the run record. It is not a validity interval |
 
-The caller names which types are in scope. Whichever projection standard is adopted has to supply these five things. The third matters most: without the field a value came from, ERS cannot tell which identifier scheme the value belongs to.
+The caller names which types are in scope. The [projection standard, draft 3](../architecture/projection-standard-draft-3.md) supplies all five:
+
+| ERS needs | Where the projection standard puts it |
+| --- | --- |
+| Reference | Each `S`, a thing a record is about. A described thing `X` is also possible. It has a new name in each extract, so its references do too |
+| Interval | Nowhere yet, so it is unknown. ERS-R-05 therefore cannot separate two holders of a reassigned identifier until a source states the intervals |
+| Intended referent type | The type statement on `S` or `X` |
+| Designator and field | A value node that *designates* the thing. Its property is the field, which the manifest names |
+| Relations | The statements between two things |
+| Observation time | The manifest's reading time |
+
+The field matters most: without it, ERS cannot tell which identifier scheme a value belongs to.
+
+**Text that was not accepted is not a designator.** The projection keeps such text apart, under an *as written* property with no role. ERS MUST NOT read it as a value of any scheme. Otherwise every record with "TBD" in its badge field would share a badge.
 
 **Older extracts.** A claim from an earlier extract keeps counting as identity evidence when a newer extract omits it, even a complete one. Its absence is not evidence that it was wrong (C-11). It stops supporting a match in two cases (D-21):
 
 - **It is contradicted.** Another claim supplies an admitted negative ground or material opposition. The pair is then CONTESTED under section 5.7, or DISTINCT where nothing positive remains.
-- **It is retracted.** The source or an authorized person states that it was wrong.
+- **It is retracted.** The source or an authorized person states that it was wrong. The statement is the *retract* decision of PDM-01 Section 5.9, recorded once and read by both services. A claim that is only *rejected* there, for failing one relationship's admission policy, still counts here.
 
 A changed value is not by itself a contradiction. A person whose email differs in a newer extract may simply have a new email (G-07). An identifier that can be reassigned still counts only within its assignment interval (ERS-R-05).
 
@@ -383,7 +396,7 @@ The view graph is delivered as one file, the identity view, for exactly one poli
 4. Nodes and claims are never rewritten. The cluster key is the SHA-256 of its sorted member references. It changes when membership changes, and it is not an identifier for the particular.
 5. A later view is used in place of an earlier one, which stays in history. When a match is withdrawn, the next view lacks it, and everything a consumer rested on that match loses that support.
 6. SAME lets claims from two sources speak about one thing. It does not show that the two sources are independent.
-7. A property graph may show the members of one cluster as one node. The identity view is the only authority for that: no other service or rule may join nodes from different sources. The RDF keeps the nodes separate, and a split node is not joined.
+7. A property graph may show the members of one cluster as one node. The node uses the identifier of the first member source node in code-point order, as the Relational view does. The identity view is the only authority for joining: no other service or rule may join nodes from different sources. The RDF keeps the nodes separate, and a split node is not joined.
 
 ```json
 {
@@ -810,6 +823,7 @@ ERS-R-60 to ERS-R-70 are in Appendix A.9.
 | ERS-R-73 | The identity view SHALL place each reference in exactly one cluster, SHALL list split nodes, and SHALL NOT present an unevaluated pair as distinct. | A reused identifier gives one node two references in different clusters. A view that omits the node from the split list falsifies. |
 | ERS-R-74 | Omission of a claim from a later extract SHALL NOT remove or weaken it as identity evidence. Only a contradiction or a retraction SHALL do so. | March's extract gives an admitted matching key and September's complete extract omits the record. Loss of SAME falsifies. Then add a conflicting birth date declared functional and unchanging: SAME remaining falsifies. |
 | ERS-R-75 | A policy SHALL admit a data-qualified scheme only by stating a key floor, and only where the scheme's p⁻ meets it. | A QUALIFIED scheme with p⁻ of 0.985 is used under a policy with no key floor, or with a floor of 0.99. SAME falsifies. |
+| ERS-R-76 | Text that the projection keeps only as written SHALL NOT be read as a designator or as a value of any scheme. | Two people have "TBD" in an admitted key field. Any positive evidence from it falsifies. |
 
 ## 9. Cross-domain semantic fixtures and competency questions
 
@@ -1328,6 +1342,7 @@ Everything not listed here is the text of 0.2.0. No 0.2.0 requirement, decision 
 | 5.7, R-27 | History is kept whole; a superseding determination names its cause | The owner's decision of 2027-01-01: keep the history intact, as in a chain of custody |
 | 6.4 | The two routes by which a scheme is declared | Appendix A |
 | 9.1 | F-28 to F-32 | New rules |
+| 4.5, 4.6, R-76 | Where each input is found in the projection standard; text kept as written is not a value; one record for retractions; which identifier a joined node shows | Alignment with the projection standard and PDM-01, 2027-01-01 |
 | 11.0 | Which parts current claims can exercise | Most of tiers 2 and 3 has no input in this pipeline yet |
 | 12 | L-13 to L-16; L-12 updated | Found while merging |
 | Appendices | Appendix A is now key qualification. The 0.2.0 Appendix A, the migration ledger, is Appendix C | Keeps the name the owner used for it |

@@ -8,6 +8,8 @@ It would replace the Graph Pattern Standard v0.3 and PROJECTION v0.2. [Annex 1](
 
 **State.** A draft for review. It is not accepted, and nothing is built from it. MUST, MUST NOT, SHOULD and MAY have their BCP 14 meanings. Rules A1 to A18 and B1 to B11 keep their numbers and subjects from [draft 2](projection-standard-draft-2.md).
 
+**Revised later on January 1, 2027**, to agree with SHML v3.3, the relational drafts and the entity resolution draft: A16, B2, B3, B6 and B7 changed, and B14 is new. The reasons are in [the relationship layer alignment](../alignment/relationship-layer-alignment.md).
+
 ## Decided: a value about a thing gets its own node
 
 Aaron chose this on January 1, 2027.
@@ -130,7 +132,7 @@ uuid  = uuid5(space, the array below as RFC 8785 JSON, in UTF-8)
    - Two places of one record share an `X` only when they state the same values about it in one extract. Nothing else ever joins two things.
 
 - **A15.** The Projector MUST NOT write an identifier inside an IRI. The hash hides an email address from view, but does not protect it from someone who can guess it.
-- **A16.** A source read more than once MUST have its own stable contract ID, because names depend on it. NSC-GEN's default ID comes from the file, so it changes with every extract.
+- **A16.** A source read more than once MUST have its own stable contract ID, because names depend on it. NSC-GEN's default ID comes from the file, so it changes with every extract. The run record's source system MUST also keep one name in every contract and extract of that system, because corroboration counts systems (PDM-01, Section 5.8).
 
 ### Outputs
 
@@ -174,18 +176,19 @@ The property graph is a view for developers. It answers "what holds now?" for on
 ```
 
 - **B1. Inputs.** Part A's graphs and manifests, the Relational view's output and its date, a label list for classes and relations, and optionally an identity view. It MUST NOT read source files.
-- **B2. Nodes.** One for each thing in the claims, labelled with its classes. Records, values and roles are not nodes.
-- **B3. Edges.** Only relations that the Relational view shows as accepted and current. A recorded, contested, lapsed or ended claim gives no edge. An edge keeps its start date, and says which participants it omits when it simplifies a larger event.
+- **B2. Nodes.** One for each thing in the claims, labelled with its classes. Records, values and roles are not nodes. When later readings of one source repeat the same description of an `X` for the same thing, only the latest `X` is a node, and its evidence lists the earlier ones (PDM-01, Section 5.6). A thing with `provisional` identity is a new thing in every extract, because NSC says such identifiers are never equal (I-2). All of them are shown, each with `_provisional: true`. A source that is read again SHOULD therefore use another identity strategy.
+- **B3. Edges.** Only relations that the Relational view shows as accepted and current. A recorded, contested, superseded, lapsed or ended claim gives no edge. An edge keeps its start date, and says which participants it omits when it simplifies a larger event.
 - **B4. Properties.** A field's value sits on the thing it is about, under the field's name. If two fields would share a name on one node, both are prefixed with their entity's name. A field that the manifest says can hold several values is always an array, in source order, even with one value.
 - **B5. Properties are claims.** They mean "a source says so", because no admission rule covers plain values yet. For each source, field and thing, the values of the latest reading that stated any accepted value count. A newer reading with no value, a null, or only as-written text changes nothing. Earlier values stay in the evidence file. Latest is by the manifest's reading time, never by file order.
-- **B6. Conflicts.** When places in that reading disagree, or sources disagree about a matched thing, the property is left out and its name is listed in `_conflicts`. No winner is picked. All the values are in the evidence file. Numbers are compared by value, so `12.5` and `12.50` agree. The form from the first place in byte order of record name is shown.
-- **B7. Matched things.** Things appear as one node only when the entity resolution service matched them. The node lists the nodes it stands for. The RDF is not changed. A pair the identity view does not mention stays separate.
+- **B6. Conflicts.** When places in that reading disagree, or sources disagree about a matched thing, the property is `null`. `_conflicts` then has an entry with the field, the reason and every candidate: its value, its claims graph (`scope`), its source system (`asserted_by`) and its value node (`via`). No winner is picked. This is the form SHML requires (C-18). Numbers are compared by value, so `12.5` and `12.50` agree. The form from the first place in byte order of record name is shown.
+- **B7. Matched things.** Things appear as one node only when the entity resolution service matched them. The node uses the identifier of the first of its cluster's source nodes in code-point order, as the Relational view does, and lists all the nodes it stands for. The RDF is not changed. A pair the identity view does not mention stays separate.
 - **B8. Numbers.** Integers and decimals are written as text, with the type given in the evidence, so that no JSON reader rounds them.
 - **B9. Evidence.** Every edge names the assertions behind it. Every property has an entry in `evidence.json` naming the value node, record and graph. Part A's trace then gives the mapping and the place in the source.
 - **B10. Rebuilt, never edited.** It is a pure function of its inputs. A correction goes in the source, the mapping or a decision, and the view is built again.
 - **B11. As-written text.** The node of the record's own thing lists it in `_asWritten`, by field, so an ordinary property always has a usable value and nothing is hidden.
 - **B12. One graph per extract.** When an extract was projected more than once, only the graph the caller names as current counts for this view. The others stay as history. A corrected mapping is our change, not a contradiction in the source.
 - **B13. Readable names.** A class label becomes `Sensor` or `PlannedAct`, and a relation label becomes `LOCATED_IN`: words are split at anything but letters and digits, then joined. If two terms give one name, both add their local identifier, as in `Site_BFO_0000029`. The label list is an input, and its digest is recorded.
+- **B14. What the view was built from.** `view.json` MUST state the envelope SHML requires (C-17). `_contract` is this standard's version and the digests of the predicate declarations and the label list. `_generated_at` is a time the caller gives, never the clock, so the same inputs still give the same bytes. `_derived_from` lists the claims graphs; the assertions behind each item are in its evidence. `_scope_bounded_to` lists each source and extract used, and `_excluded_scopes` those the caller left out. `_evaluated_for` is the date asked about, and `_identity_view` is the digest of the identity view, when there is one.
 
 | Kept | Left out, and where to find it |
 | --- | --- |
