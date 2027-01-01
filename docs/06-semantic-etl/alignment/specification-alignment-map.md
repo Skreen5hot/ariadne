@@ -79,7 +79,7 @@ These need edits to the specifications, not answers from Aaron. The last column 
 | Text on an information entity | SHML C-05 uses `is tokenized by`. Graph Pattern Standard V-3 forbids it | The graph standard owns RDF patterns here, once ratified | Merged standard states the exception to SHML |
 | CCO release | SDD’s current pin, the Graph Pattern Standard and SHML use 2.0. PDM-01’s evidence uses 2.2, but from commit 662f3a6 and not the tagged release | SDD’s decision ARCH-003 of 29 December 2026: move to the tagged release 2.2 (commit 0bc7d33). The move is ruled but not made | Move SDD first, then the graph standard and SHML. Recheck PDM-01’s examples against the tagged release |
 
-The relationship specifications are compared rule by rule in [a separate alignment](relationship-layer-alignment.md): SHML, PRA-01, PDM-01, RPM-01, ERS and the projection standard. Its ten conflicts are settled, and one question is left for Aaron.
+The relationship specifications are compared rule by rule in [a separate alignment](relationship-layer-alignment.md): SHML, PRA-01, PDM-01, RPM-01, ERS and the projection standard. Its ten conflicts are settled, and Aaron has decided the one open question.
 
 ## Where the specifications agree
 
@@ -151,7 +151,7 @@ Change Set CS-002 registers 13 more specifications and adds the ariadne and edge
 
 The absence rule is already corrected in the entity resolution, PDM, RPM, projection, Executor and architecture drafts.
 
-The delivery plan of 30 October needs an amendment, because it freezes new specifications (R8) and only Aaron can amend it (R10). Of the six decisions on the relational drafts, five are settled from the specifications and one is open. The drafts enter a Change Set once Aaron has reviewed them.
+The delivery plan of 30 October needs an amendment, because it freezes new specifications (R8) and only Aaron can amend it (R10). The six decisions on the relational drafts are settled. The drafts enter a Change Set once Aaron has reviewed them.
 
 ## Inventory
 

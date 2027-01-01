@@ -8,7 +8,7 @@ Dec 31, 2026, revised Jan 1, 2027 · @Aaron Damiano
 
 This document specifies how a grounding structure is projected into a direct relation, how an accepted relation is expanded into the entities it entails, and how derived edges are kept true. It implements PRA-01 and may not redefine it. It relies on PDM-01 for what a declaration and an assertion contain.
 
-**How to read it.** *Extracted* marks content moved from Version 2.1 with no change of substance, with its source section. *Amended* marks a change, identified RPM-A1 to RPM-A21; Section 7 gives the declaration or failing test that justifies each. RPM-A13 to RPM-A21 are new in draft 2. Those marked **Decision** in Section 7 choose a meaning and await the author.
+**How to read it.** *Extracted* marks content moved from Version 2.1 with no change of substance, with its source section. *Amended* marks a change, identified RPM-A1 to RPM-A21; Section 7 gives the declaration or failing test that justifies each. RPM-A13 to RPM-A21 are new in draft 2. Section 7 also says how each open choice was settled.
 
 Rules are written as SPARQL SELECT, in the form given in Section 3.1. OWL property chains and SHACL rules may be used where they suffice, if they return the same bindings. The `ex:`, `cco:`, `pra:` and `bind:` names are illustrative. The rules in Section 5 were executed against small correctness fixtures, reported in the Verification report and in CHANGES.md for draft 2; they have not been run against production data. The queries printed here are the ones executed. They use SPARQL 1.1 only, and two engines, rdflib and Oxigraph, gave the same results.
 

@@ -512,7 +512,7 @@ def _():
     st = members(); st.load(Extract("h", "hr_system", D("2026-11-01")), "ex:ben ex:bearer_of ex:r1 . ex:r1 ex:within ex:team_atlas . ex:j ex:establishes ex:r1 ; ex:occurred_on '2026-04-12'^^xsd:date ."); st.load(Extract("n", "meeting_note", D("2026-11-01")), "ex:r1 a ex:MembershipRole .")
     assert not st.edges(NOW) and st.A[0].status == "Recorded"; return "Recorded; no edge"
 
-@test("T56", "Admission", "Corroboration needs two sources that are independent, not rejected, and current at the same date")
+@test("T56", "Admission", "Corroboration needs two independent sources and no rejection; age does not matter")
 def _():
     def run(x, y, reject=False, origin=()):
         dc = member_decl(); dc.same_origin = origin; st = Store([dc]); a = st.add(mem("a1", "dana", *x)); st.add(mem("a2", "dana", *y))
@@ -520,7 +520,18 @@ def _():
         return bool(st.edges(NOW))
     note, charter = ("meeting_note", "2026-11-01"), ("project_charter", "2026-11-03")
     got = [run(note, charter), run(note, charter, reject=True), run(("meeting_note", "2019-11-01"), charter), run((None, "2026-11-01"), charter), run(note, charter, origin=(frozenset({"meeting_note", "project_charter"}),))]
-    assert got == [True, False, False, False, False], got; return "admitted; then not: one rejected, one seven years old, one with no source, one a copy of the other"
+    assert got == [True, False, True, False, False], got; return "admitted, also by a seven-year-old note; not when one is rejected, has no source, or copies the other"
+
+@test("T90", "Admission", "An old claim confirms a new one until something contradicts it, and never holds an edge itself")
+def _():
+    old = lambda: mem("a1", "dana", "meeting_note", "2019-11-01"); new = lambda: mem("a2", "dana", "project_charter", "2026-11-03")
+    st = members(); st.add(old()); assert not st.edges(NOW); st.add(new()); assert st.edges(NOW) and st.A[0].timing == "lapsed" and not st.edges(D("2026-11-01"))
+    two = members(); two.add(old()); two.add(mem("a2", "dana", "project_charter", "2020-11-03")); assert not two.edges(NOW)
+    left = members("ex:l a ex:ActOfLeaving ; ex:has_agent ex:dana ; ex:leaves ex:team_atlas ; ex:occurred_on '2021-06-01'^^xsd:date ."); left.add(old()); left.add(new()); assert not left.edges(NOW)
+    dc = REPORTS(); dc.accept_on_record = frozenset(); r = lambda i, who, src, day: A(i, E("alice"), E("reports_to"), E(who), source=src, observedAt=D(day))
+    f = Store([dc]); f.add(r("r1", "bob", "org_chart", "2019-01-01")); f.add(r("r3", "bob", "project_charter", "2026-11-03")); before = len(f.edges(NOW)); f.add(r("r2", "chen", "org_chart", "2022-01-01")); assert before == 1 and not f.edges(NOW)
+    g1 = members(); g1.load(Extract("o", "meeting_note", D("2019-11-01")), ROLE("dana", "r1", "2018-04-12")); g1.add(new()); assert g1.edges(NOW)
+    return "old and new: one edge; both old: none; a leaving act, or the old source's own later answer, stops it; an old derived claim confirms too"
 
 @test("T57", "Admission", "An ending event stated only by a source that is not accepted ends nothing")
 def _():

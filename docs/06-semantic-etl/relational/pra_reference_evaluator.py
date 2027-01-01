@@ -222,14 +222,21 @@ class Store:
         for a in self.A: a.timing = self.when(a, now)
         # admission
         live = [a for a in self.A if a.timing == "current" and not a.decision]
+        said = {}                                              # derived claims of each source, whatever their age
+        for dc in self.decl.values():
+            for rule in (r for r in dc.rules if r.over == "grounding"):
+                for s in sorted({e.source for e, _ in self.layers if e.readAt <= now}):
+                    for m in self.matches(self.grounding(dc, now, s, lapse=False), rule, now): said.setdefault(self.derived(dc, rule, m, now).id, set()).add(s)
+        # a claim keeps confirming others until it is contradicted; lapse alone does not stop it (PDM-A16)
+        known = [a for a in self.A if a.timing in ("current", "lapsed") and not a.decision and not self.replaced(a, now)]
         for a in self.A:
             dc = self.decl[a.p]
             if a.decision: a.status = a.decision; continue
             rule = next((r for r in dc.rules if r.id == a.rule), None)
             if rule and (rule.over == "operational" or a.id not in self.fires):
                 a.status = "Accepted" if a.status in ("Contested", "Superseded") else a.status; continue
-            pool = [b for b in live if b.basis == "Asserted"]
-            extra = {s for b in live if b.basis == "Derived" and self.key(b) == self.key(a) and self.sufficient(b) for s in self.fires[b.id] - {None, "admitted"}}
+            pool = [b for b in known if b.basis == "Asserted"]
+            extra = {s for b in known if b.basis == "Derived" and self.key(b) == self.key(a) and self.sufficient(b) for s in said.get(b.id, ())}
             ok = "admitted" in self.fires[a.id] if rule else False
             a.status = "Recorded" if rule and rule.kind == "candidate" else "Accepted" if ok or self.admitted(a, pool, extra) else "Recorded"
         # a source's later statement for a functional predicate replaces its earlier one (PDM-A19)
@@ -251,6 +258,11 @@ class Store:
             if a.status != was.get(id(a), a.status): a.log.append(("status", a.status, now))
         return self
 
+    def replaced(self, a, now):
+        """Its own source later named another object, where only one is possible (PDM-A19)."""
+        return self.decl[a.p].cardinality == "functional" and a.basis == "Asserted" and any(
+            b.basis == "Asserted" and not b.decision and b.source == a.source and self.key(b)[:2] == self.key(a)[:2] and self.key(b)[2] != self.key(a)[2]
+            and a.observedAt and b.observedAt and a.observedAt < b.observedAt <= now and (b.effectiveFrom or b.observedAt) >= (a.effectiveFrom or a.observedAt) for b in self.A)
     def sufficient(self, a): return next(r for r in self.decl[a.p].rules if r.id == a.rule).kind == "sufficient"
     def current(self): return [a for a in self.A if a.timing == "current" and a.status == "Accepted"]
     def functional(self):

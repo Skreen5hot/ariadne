@@ -16,20 +16,20 @@ One consequence to know about: someone HR silently drops from its file stays a c
 
 - Four of the five gaps from the architecture review are closed. The fifth, a new extract not replacing the old one, is settled by Aaron's answer: it should not. The four about behavior were reproduced on the original evaluator first.
 - Eighteen further gaps were found and closed, and one more was closed without a change (decision 4).
-- 89 fixtures pass: your 45 and 44 new ones. Your original fixture file also passes unmodified against the new evaluator.
+- 90 fixtures pass: your 45 and 45 new ones. Your original fixture file also passes unmodified against the new evaluator.
 - Each new amendment is listed in the register of its document, with the earlier behavior and the test that covers it.
 
 ## Aligned with the other specifications, 1 January 2027
 
-PDM-A23 to PDM-A26 and RPM-A21 connect these documents to the projection standard, SHML and the entity resolution draft. The comparison and its reasons are in [the relationship layer alignment](../alignment/relationship-layer-alignment.md). Two fixtures (T88, T89) and `check_handover.py` are new.
+PDM-A23 to PDM-A26 and RPM-A21 connect these documents to the projection standard, SHML and the entity resolution draft. The comparison and its reasons are in [the relationship layer alignment](../alignment/relationship-layer-alignment.md). Three fixtures (T88 to T90) and `check_handover.py` are new.
 
 ## The six decisions
 
-Five of the six were already answered by your specifications or your rulings. One is left.
+All six are settled. You decided the first; your specifications and rulings answered the others.
 
 | # | Question | Answer | What settles it |
 | --- | --- | --- | --- |
-| 1 | When do two sources corroborate a claim? | **Open.** In the draft: when both claims still count on the same date, and neither source copies the other (PDM-A16) | Your text does not say. The alternative is any two sources, however old: a 2019 note would then confirm a 2026 claim |
+| 1 | When do two sources corroborate a claim? | When neither source copies the other and nothing contradicts either claim, however old it is (PDM-A16). The edge still needs one claim that is current | Your choice of 1 January: "Yes, unless something contradicts it" |
 | 2 | When two matched nodes support one relation, how is the edge written? | One edge, on the first of the matched source nodes (PDM-A18) | Your decision of 31 December that matched things are one node in the property graph |
 | 3 | Does a source's newer answer replace its older one, where only one answer is possible? | Yes, with no end date (PDM-A19) | Your answer of 1 January: a contradiction updates the resolved claim, and the history stays |
 | 4 | Do claims from a closed-world source ever go stale? | No, as you first wrote it (T12). My recommendation to change that is withdrawn | The same answer: only a contradiction changes what is concluded |
@@ -56,7 +56,7 @@ PRA-C1 needs your approval, because PRA-01 is frozen. It will be part of the nex
 | A claim could support itself | A rejected membership kept its edge through the role it had entailed | T58 |
 | Derived relations never lapsed | No date was kept for grounding data | T64 |
 | Corroboration survived its corroborator | Still Accepted after the other claim was rejected | T56 |
-| Old claims corroborated new ones | A 2019 note admitted a 2026 claim | T56 |
+| Contradicted claims still corroborated | An old claim kept counting after the person had left, or after its source gave another answer | T90 |
 | One source corroborated itself | Two readings of one HR system counted as two sources | T52 |
 | Contests never cleared, and an ordinary change of manager caused one | Both managers Contested, even after one was rejected | T77, T79 |
 | Asserted relations ignored ending events | A leaving act had no effect on the HR claim | T68, T69 |
@@ -77,7 +77,7 @@ The printed CONSTRUCT rules also could not return the supports RPM-R1 requires, 
 
 | Check | Result |
 | --- | --- |
-| New fixtures on the new evaluator | 89 of 89 pass |
+| New fixtures on the new evaluator | 90 of 90 pass |
 | The projection example handed over to the evaluator | 9 of 9 pass (`check_handover.py`) |
 | Original fixture file, unmodified, on the new evaluator | 45 of 45 pass |
 | Remove one fix at a time and rerun | 20 removals tried; each made at least one fixture fail |

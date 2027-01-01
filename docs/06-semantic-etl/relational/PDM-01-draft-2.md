@@ -13,7 +13,7 @@ It covers grounding kinds, computational strategy, declaration fields, definitio
 **How to read it.** Each section is marked in one of two ways:
 
 - *Extracted* means the content is moved from Version 2.1 with no change of substance. The source section is named.
-- *Amended* means the content changes Version 2.1. Each amendment has an identifier, PDM-A1 to PDM-A26, and Section 7 gives the declaration or failing test that justifies it. PDM-A14 to PDM-A26 are new in draft 2. Those marked **Decision** in Section 7 choose a meaning and await the author.
+- *Amended* means the content changes Version 2.1. Each amendment has an identifier, PDM-A1 to PDM-A26, and Section 7 gives the declaration or failing test that justifies it. PDM-A14 to PDM-A26 are new in draft 2. Section 7 says which were decided by the author.
 
 The rule for amendment is the one adopted for the investigations: the model is extended only where a concrete declaration shows that it cannot express the semantics.
 
@@ -351,10 +351,11 @@ An imported triple enters as an assertion carrying its predicate's reading. The 
 
 *Amended: PDM-A16. The first draft used `pra:RequiresCorroboration` without saying what satisfies it.*
 
-A claim whose source is not accepted on record is Accepted for a date when at least two independent sources each make a claim of the same relation that is current at that date.
+A claim whose source is not accepted on record is Accepted for a date when at least two independent sources have, by that date, each made a claim of the same relation that nothing contradicts. Age does not matter: past evidence counts.
 
 - **Independent** means two different source systems, neither known to copy the other. The admission policy lists groups of sources that share an origin, and each group counts once.
-- **Current at that date** means neither lapsed nor terminated. A seven-year-old note does not corroborate a new one.
+- **Contradicted** means rejected or retracted, ended by an ending event, or replaced by the same source's later answer for a functional predicate. Such a claim corroborates nothing. A claim that has only lapsed still does (T90).
+- **Corroboration does not make a claim current.** An edge still needs at least one Accepted claim that is current at the date. Two old notes that agree give no edge. An old note and a new one do (T56, T90).
 - A claim that is rejected, or that names no source, corroborates nothing (T56).
 - A match of a sufficient rule within one source's data counts as a claim by that source (T54).
 
@@ -446,7 +447,7 @@ SHALL marks a mandatory requirement, SHOULD a recommended one, and MAY a permitt
 | PDM-R5 | **Grounding Kind.** Every declaration SHALL state exactly one grounding kind. | v2.1 Section 5; PDM-A2, PDM-A3 |
 | PDM-R6 | **Computational Strategy.** Every declaration SHALL state a strategy. Strategy SHALL NOT be inferred from grounding kind. | v2.1 R12, first sentence |
 | PDM-R7 | **Assertion Identity.** Every relational assertion SHALL be individually addressable and SHALL carry the fields in Section 5.1. | v2.1 R5 |
-| PDM-R8 | **Admission.** Every assertion SHALL have a status. Only Accepted assertions SHALL contribute edges to the operational view. A source establishes provenance; acceptance is decided by the admission policy, for asserted and derived assertions alike. Corroboration SHALL require independent sources whose claims are current at the same date. | v2.1 R6; PDM-A16 |
+| PDM-R8 | **Admission.** Every assertion SHALL have a status. Only Accepted assertions SHALL contribute edges to the operational view. A source establishes provenance; acceptance is decided by the admission policy, for asserted and derived assertions alike. Corroboration SHALL require independent sources whose claims nothing contradicts. The age of a claim SHALL NOT prevent it from corroborating. | v2.1 R6; PDM-A16 |
 | PDM-R9 | **Immutable Provenance.** The provenance fields of an assertion SHALL NOT be altered after recording. New evidence SHALL be recorded as a new assertion. | v2.1 R7 |
 | PDM-R10 | **Temporal Integrity.** An assertion SHALL distinguish when a relation is effective from when it was observed and recorded. Currency SHALL be decided by the declared persistence policy. Any closed-world assumption SHALL be declared in that policy. No assertion other than an atemporal one SHALL be current before it began. | v2.1 R10; PDM-A13, PDM-A20 |
 | PDM-R11 | **Imported Predicates.** The operational declaration of an imported predicate SHALL record its source temporal reading with the scope of its quantifier. Currency SHALL NOT be inferred from that reading alone or from the co-existence of the relata, and no reading SHALL be assumed where the source is silent. | PDM-A4 |
@@ -491,7 +492,7 @@ PDM-A1 is also revised in its example: the `is about` elucidation now separates 
 | --- | --- | --- | --- |
 | PDM-A14 | Source and extract are separate fields | Correction | The example assertion named a roster while its policy named `hr_system`, so the policy could never match it. Two rosters of one system corroborated each other. T52 |
 | PDM-A15 | Absence from a later extract changes nothing; claims are never removed | Clarification; follows the author's answer of 1 January 2027 | The evaluator already did this, and the text was silent. An earlier version of draft 2 withdrew the support of an absent claim; that rule is gone. T49 to T51, T53, T87 |
-| PDM-A16 | Corroboration defined: independent, not rejected, current at the same date | Substantive. **Decision 1** | Undefined in the text. A claim stayed Accepted after its only corroborator was rejected, and a 2019 note admitted a 2026 claim. T56 |
+| PDM-A16 | Corroboration defined: independent and not contradicted, whatever its age | Substantive. Decided by the author, 1 January 2027: an old claim confirms a new one "unless something contradicts it" | Undefined in the text. A claim stayed Accepted after its only corroborator was rejected. T56, T90 |
 | PDM-A17 | Ending events are executable and end the relation for every assertion of it | Substantive | A leaving act had no effect on an asserted membership. T68, T69, T76 |
 | PDM-A18 | Corroboration and cardinality judged through a named identity view | Substantive. Settled: matched things are one node in the property graph, by the author's decision of 31 December 2026 | One membership under two sets of IDs got no edge; one manager with two IDs was Contested. T46 to T48, T84, T85 |
 | PDM-A19 | Rule for supersession of functional predicates | Substantive. Settled by the author's answer of 1 January 2027: a contradiction updates the resolved claim | An ordinary change of manager in one HR system left both Contested for good. T77, T78 |

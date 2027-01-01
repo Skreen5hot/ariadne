@@ -4,7 +4,7 @@ Jan 1, 2027 · Draft for Aaron's review
 
 This compares five sets of rules: SHML v3.3, PRA-01 with PDM-01 and RPM-01 (draft 2), the entity resolution draft (ERS 0.3.0-draft.1), and the projection standard (draft 3). Together they cover what happens after the RDF claims are written: which things are the same, which relationships hold now, and what a developer sees.
 
-**Result.** They fit. The principles agree. Ten detailed points did not, and all ten are settled from your specifications or rulings. The changes are made in our drafts. SHML is yours, so its changes are [a proposal](../relational/SHML-proposed-changes.md). One question is left for you, at the end.
+**Result.** They fit. The principles agree. Ten detailed points did not, and all ten are settled from your specifications or rulings. The changes are made in our drafts. SHML is yours, so its changes are [a proposal](../relational/SHML-proposed-changes.md). The one question they left open is decided, at the end.
 
 ## One chain of records
 
@@ -64,7 +64,7 @@ Smaller repairs: the property graph and the relational view now choose the same 
 | Check | Result |
 | --- | --- |
 | The claims of the projection example, handed to the relational evaluator | 9 of 9 pass. Five relations give five assertions and the same five edges as the property graph example. A second extract with the same rows gives ten assertions and still five edges. Without PDM-A24 it gives eight |
-| Relational fixtures, two of them new | 89 of 89 pass. Your original 45 also pass, with your file unmodified |
+| Relational fixtures, three of them new | 90 of 90 pass. Your original 45 also pass, with your file unmodified |
 | Printed rules against executed rules | They agree |
 | CCO terms used by SHML or the relational drafts, in releases 2.0 and 2.2 | All 15 exist in both with the same label and kind |
 
@@ -76,11 +76,10 @@ All data are invented, and Claude wrote both the rules and the checks. Matched t
 - **A thing with no usable identifier appears once for every extract** in the property graph, marked `_provisional`. NSC says such identifiers are never equal, so nothing may join them. A source read regularly should have a real identifier.
 - **A relation nobody declared shows no edge.** The claim is kept and reported.
 
-## The one question left
+## Decided: an old claim can confirm a new one
 
-**Can an old claim still confirm a new one?** When a source is not trusted alone, PDM-01 asks for a second source that agrees, and does not say how old that second claim may be. A 2019 meeting note says Alice is on the Atlas team. A 2026 chat export says the same. Is she shown as a member now?
+Aaron, January 1, 2027, asked whether an old claim that no longer counts can still confirm a new one: "Yes, unless something contradicts it".
 
-- **Recommended: only if both claims still count today.** Your text already lets a claim from such a source lapse after its review period, so a lapsed note would not hold an edge alone. It should not help to hold one either. The note stays on record, and it still counts for identity.
-- **The alternative: yes, however old,** unless something contradicts it. This follows your words on past evidence more literally. It shows more edges, some of them out of date.
+A 2019 meeting note says Alice is on the Atlas team, and a 2026 chat export says the same. Neither source is trusted alone. She is shown as a member now. The old note stops confirming when it is rejected, when she is recorded as leaving, or when its own source later gives another answer where only one is possible. Two old claims that agree still show nothing, because a relationship shown as current needs one claim that is current (PDM-01 §5.4).
 
-Not for now: one clarifying paragraph in PRA-01, which you froze, needs your approval. It will come with the next Change Set.
+One clarifying paragraph in PRA-01, which you froze, still needs your approval. It will come with the next Change Set.
