@@ -1,0 +1,32 @@
+{"counts":{
+  "ent:visit":{"matches":4,"observations":4,"rejected":0,"records":4,"repeatedObservations":0},
+  "ent:plot":{"matches":4,"observations":3,"rejected":1,"records":2,"repeatedObservations":1},
+  "ent:observer":{"matches":3,"observations":3,"rejected":0,"records":1,"repeatedObservations":2},
+  "ent:species":{"matches":4,"observations":4,"rejected":0,"records":3,"repeatedObservations":1}},
+ "records":{
+  "ent:visit":{
+   "v1":[{"at":"/visits/0","states":{"id":["v1"],"nextGrid":["A1"],"nextNo":["2"],"next":["[\"A1\",\"2\"]"],"by":["k7"],"species":["oak","ash"],"depth":["1.50"],"tags":["wet","steep"]}}],
+   "v2":[{"at":"/visits/1","states":{"id":["v2"],"nextGrid":"no-observation","nextNo":"no-observation","next":"no-value","by":"no-observation","species":"no-value","depth":["1e3"],"tags":"no-value"}}],
+   "v3":[{"at":"/visits/2","states":{"id":["v3"],"nextGrid":["B"],"nextNo":["9"],"next":["[\"B\",\"9\"]"],"by":["k7"],"species":["ash"],"depth":"no-observation","tags":["Wet"]}}],
+   "v4":[{"at":"/visits/3","states":{"id":["v4"],"nextGrid":["A"],"nextNo":"no-observation","next":"no-value","by":["k7"],"species":["Oak"],"depth":"no-value","tags":"no-observation"}}]},
+  "ent:plot":{
+   "[\"A\",\"12\"]":[{"at":"/visits/0/plot","states":{"grid":["A"],"no":["12"]}},{"at":"/visits/2/plot","states":{"grid":["A"],"no":["12"]}}],
+   "[\"A1\",\"2\"]":[{"at":"/visits/1/plot","states":{"grid":["A1"],"no":["2"]}}]},
+  "ent:observer":{
+   "k7":[{"at":"/visits/0/by","states":{"badge":["k7"],"name":["Noor"]}},{"at":"/visits/2/by","states":{"badge":["k7"],"name":"no-observation"}},{"at":"/visits/3/by","states":{"badge":["k7"],"name":["Noor H."]}}]},
+  "ent:species":{
+   "oak":[{"at":"/visits/0 part 0","states":{"name":["oak"]}}],
+   "ash":[{"at":"/visits/0 part 2","states":{"name":["ash"]}},{"at":"/visits/2 part 0","states":{"name":["ash"]}}],
+   "Oak":[{"at":"/visits/3 part 0","states":{"name":["Oak"]}}]}},
+ "rejected":[{"entity":"ent:plot","at":"/visits/3/plot","reason":"no identifier"}],
+ "collisions":[{"entity":"ent:observer","identifier":"k7","policy":"report","observations":3,"attributes":["name"]}],
+ "references":[
+  {"from":"/visits/0","attribute":"att:visit.next","position":0,"key":"[\"A1\",\"2\"]","resolved":true},
+  {"from":"/visits/0","attribute":"att:visit.by","position":0,"key":"k7","resolved":true},
+  {"from":"/visits/0","attribute":"att:visit.species","position":0,"key":"oak","resolved":true},
+  {"from":"/visits/0","attribute":"att:visit.species","position":2,"key":"ash","resolved":true},
+  {"from":"/visits/2","attribute":"att:visit.next","position":0,"key":"[\"B\",\"9\"]","resolved":false},
+  {"from":"/visits/2","attribute":"att:visit.by","position":0,"key":"k7","resolved":true},
+  {"from":"/visits/2","attribute":"att:visit.species","position":0,"key":"ash","resolved":true},
+  {"from":"/visits/3","attribute":"att:visit.by","position":0,"key":"k7","resolved":true},
+  {"from":"/visits/3","attribute":"att:visit.species","position":0,"key":"Oak","resolved":true}]}

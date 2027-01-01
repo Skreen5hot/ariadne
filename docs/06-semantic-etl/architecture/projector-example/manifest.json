@@ -1,0 +1,11 @@
+{
+ "contract": "85838e30d9c5ccb91153f8a0c130e877cb769e27b60eb642ebf2a45a3e33e4c0",
+ "contractId": "nsc:fixture-readings",
+ "extractComplete": true,
+ "graph": "https://example.org/semantic-etl/graph/01108132-d086-5a19-bf87-a0126dd1f633",
+ "mapping": "5ed3c69230f6d31f67298fe60719545e032b9453579aee1a6d856ec9ef2c6d8d",
+ "readAt": "2026-12-31T00:00:00Z",
+ "source": "c46bfc1865d292c7833b03873732f9c80a38e287bff77da153967915d91d7d24",
+ "sourceSystem": "invented",
+ "standard": "projection-standard/draft-1"
+}

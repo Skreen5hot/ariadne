@@ -1,0 +1,10 @@
+reading_id,sensor,site,taken_on,value,note
+R-001,1,North,2026-03-01,9007199254740993,"ok, steady"
+R-002,01,North,2026-03-01,12.50,
+R-003,2,East,2026-03-02,7,"two
+lines"
+R-002,01,North,2026-03-01,12.5,
+R-004,2,West,2026-03-03,3,drift
+,3,South,2026-03-03,1,no id
+R-001,1,North,2026-03-01,9007199254740992,"ok, steady"
+R-005,,South,2026-03-04,3,

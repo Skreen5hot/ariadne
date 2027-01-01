@@ -1,0 +1,59 @@
+{
+  "@context": {
+    "@vocab": "https://w3id.org/semantic-etl/scmp#"
+  },
+  "@id": "urn:semantic-etl:change:CS-000",
+  "@type": "ChangeSet",
+  "baseConfiguration": null,
+  "intent": "Put SCMP-01 v0.4.0 into effect for the Semantic ETL project (H1).",
+  "affectedArtifacts": [
+    "urn:semantic-etl:nsc-spec",
+    "urn:semantic-etl:nsc-validator",
+    "urn:semantic-etl:bibs",
+    "urn:semantic-etl:nsc-gen",
+    "urn:semantic-etl:sdd-spec",
+    "urn:semantic-etl:sdd-operator-spec",
+    "urn:semantic-etl:sdd-replay-engines",
+    "urn:semantic-etl:sdd-test-generator",
+    "urn:semantic-etl:sdd"
+  ],
+  "candidateManifest": {
+    "location": "manifest.jsonld",
+    "digest": "sha256:894f2289689e2393a806bf9e330509bf3727a981525aa3c72c734ccc0ba147be"
+  },
+  "proposedModifications": "The files in this folder. No repository changes.",
+  "evidence": [
+    "A separate LLM pass reviewed the drafts. Its findings on the Constitution, Policy and Validator were corrected before this version, and that correction has not had a second separate review.",
+    "Replaces approval request sha256:756875451f53a562a0d945aba4a24d505710b897feff73175828f557d0c56f7c, which was never approved. Aaron's message of 2026-12-31T17:05:32Z corrected the Edge Canonical commitment."
+  ],
+  "validationResults": {
+    "location": "validation.txt",
+    "digest": "sha256:3a095e5b1469f681cec35363cd5478fb37abdf29488f1322702d785ec82b8e13"
+  },
+  "disposition": {
+    "value": "Authorized",
+    "reasons": [
+      "The approval resolves every reserved item the request lists.",
+      "The Validator was run again after the approval, with the same results as the approved ones.",
+      "Eight UNKNOWN results are covered by the seven approved exceptions."
+    ]
+  },
+  "status": "Accepted",
+  "approvalRequest": {
+    "location": "approval-request.json",
+    "digest": "sha256:50ab19e0070aa7bd6ab6a35b3eab2e8d1d555cd1c99998c9826177cd42b0a413"
+  },
+  "approval": {
+    "approver": "Aaron Damiano",
+    "date": "2026-12-31T17:08:37Z",
+    "changeSet": "urn:semantic-etl:change:CS-000",
+    "approvalRequestDigest": "sha256:50ab19e0070aa7bd6ab6a35b3eab2e8d1d555cd1c99998c9826177cd42b0a413",
+    "baseManifestDigest": null,
+    "method": "direct statement",
+    "proof": {
+      "channel": "Claude project chat for Semantic ETL",
+      "message": "cmsg_01SunxDFauAaTJExBcNKrrMdDttK1vbQsQjvhX4cVwAv4J",
+      "text": "I approve H1, request 50ab19e0070a\nYou are correct about “extend…”"
+    }
+  }
+}

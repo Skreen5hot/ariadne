@@ -1,0 +1,891 @@
+{
+  "@context": {
+    "@vocab": "https://w3id.org/semantic-etl/scmp#"
+  },
+  "@id": "urn:semantic-etl:change:CS-001",
+  "@type": "ChangeSet",
+  "baseConfiguration": "sha256:894f2289689e2393a806bf9e330509bf3727a981525aa3c72c734ccc0ba147be",
+  "baseNote": "CS-000's configuration, accepted on 2026-12-31.",
+  "intent": "Replace the outdated NSC validator copied in SemanticDataDictionary (build 1.0.0) with NSC's release v1.2.0.",
+  "affectedArtifacts": [
+    "urn:semantic-etl:sdd",
+    "urn:semantic-etl:sdd-spec",
+    "urn:semantic-etl:sdd-operator-spec"
+  ],
+  "candidateManifest": {
+    "location": "candidate-manifest.jsonld",
+    "digest": "sha256:9d7fcdddf1c61b402398545ce03b6802bf79caed7e33af8fee2aa59ceeb5f6bf"
+  },
+  "proposedModifications": {
+    "repository": "SemanticDataDictionary",
+    "from": "aa7b6f9639a0868b8404152174f3fe1e9cddb55e",
+    "to": "989ad9508d9419276db2aebcf2c58169009d56a2",
+    "carrier": "sdd-candidate.bundle, a git bundle. Nothing has been pushed to GitHub.",
+    "carrierDigest": "sha256:8a571bf7ee365b3837a4ad7c76dc4fe1c082c64bc1f7151ae33d4ed32fb62cd1"
+  },
+  "changedPaths": [
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "dist/index.html",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/check-report-jira-users.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/check-report-maintainer.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/check-report-things.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/check-report-two-entities.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/check-report.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-bad-extension.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-bad-sampling.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-jira-search.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-jira-users-multiline-invalid.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-jira-users-multiline-legacy.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-jira-users-multiline-limit.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-jira-users-multiline-mixed.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-jira-users-multiline.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-jira-users.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-maintainer.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-no-artifacts.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-no-digest.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-repeated-id.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-two-collections.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-two-entities.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-v041-jira-search-users.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-v041-jira-users-multiline.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-v041-jira-users-shared-user.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory-v2.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/inventory.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/prompt-jira-users.txt",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/prompt-maintainer.txt",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/prompt-two-entities.txt",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/prompt.txt",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/proposal-jira-users.txt",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/proposal-maintainer.txt",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/proposal-pasted.txt",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/proposal-things.txt",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/proposal-two-entities.txt",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/rerun-plan-extract.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/rerun-plan-identity.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/rerun-plan-jira-users-multiline-invalid.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/rerun-plan-jira-users-multiline.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/rerun-plan-maintainer.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/rerun-plan-moved.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/rerun-plan-reordered.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/rerun-plan-source-identity.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/rerun-plan-source.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/rerun-plan-v041-jira-users-shared-user.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/rerun-plan-v041-jira-users.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/sdd-jira-users.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/sdd-things-v2.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/sdd-things.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/sdd-two-entities.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/sdd.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/skeleton-jira-users.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/skeleton-maintainer.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/skeleton-two-entities.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/nsc/skeleton.jsonld",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/check-report-jira-users.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/check-report-maintainer.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/check-report-things.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/check-report-two-entities.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/check-report.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-bad-extension.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-bad-sampling.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-jira-search.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-jira-users-multiline-invalid.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-jira-users-multiline-legacy.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-jira-users-multiline-limit.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-jira-users-multiline-mixed.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-jira-users-multiline.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-jira-users.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-maintainer.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-no-artifacts.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-no-digest.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-repeated-id.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-two-collections.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-two-entities.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-v041-jira-search-users.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-v041-jira-users-multiline.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-v041-jira-users-shared-user.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory-v2.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/inventory.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/prompt-jira-users.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/prompt-maintainer.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/prompt-two-entities.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/prompt.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/proposal-jira-users.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/proposal-maintainer.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/proposal-pasted.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/proposal-things.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/proposal-two-entities.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/rerun-plan-extract.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/rerun-plan-identity.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/rerun-plan-jira-users-multiline-invalid.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/rerun-plan-jira-users-multiline.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/rerun-plan-maintainer.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/rerun-plan-moved.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/rerun-plan-reordered.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/rerun-plan-source-identity.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/rerun-plan-source.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/rerun-plan-v041-jira-users-shared-user.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/rerun-plan-v041-jira-users.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/sdd-jira-users.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/sdd-things-v2.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/sdd-things.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/sdd-two-entities.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/sdd.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/skeleton-jira-users.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/skeleton-maintainer.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/skeleton-two-entities.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "fixtures/witnesses/superseded/v1.0/nsc/skeleton.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "spec/sdd-service.md",
+      "change": "altered",
+      "artifact": "urn:semantic-etl:sdd-spec"
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "src/test/site.mjs",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "vendor/nsc/PROVENANCE.md",
+      "change": "altered",
+      "artifact": "urn:semantic-etl:sdd"
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "vendor/nsc/src/contract-index.mjs",
+      "change": "altered",
+      "artifact": "urn:semantic-etl:sdd"
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "vendor/nsc/src/nsc-validator.mjs",
+      "change": "altered",
+      "artifact": "urn:semantic-etl:sdd"
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "vendor/nsc/src/report.mjs",
+      "change": "altered",
+      "artifact": "urn:semantic-etl:sdd"
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "vendor/nsc/src/rules-reference.mjs",
+      "change": "altered",
+      "artifact": "urn:semantic-etl:sdd"
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "vendor/nsc/src/rules-value.mjs",
+      "change": "altered",
+      "artifact": "urn:semantic-etl:sdd"
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "vendor/nsc/src/types.mjs",
+      "change": "altered",
+      "artifact": "urn:semantic-etl:sdd"
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "vendor/nsc/vendor/PROVENANCE.md",
+      "change": "altered",
+      "artifact": "urn:semantic-etl:sdd"
+    },
+    {
+      "repository": "SemanticDataDictionary",
+      "path": "vendor/nsc/vendor/nsc-schema-validate.mjs",
+      "change": "altered",
+      "artifact": "urn:semantic-etl:sdd"
+    }
+  ],
+  "manifestChanges": [
+    "/artifacts/urn:semantic-etl:sdd-spec/digest",
+    "/artifacts/urn:semantic-etl:sdd/dependencyReview",
+    "/artifacts/urn:semantic-etl:sdd/dependencyReview/artifactDigest",
+    "/artifacts/urn:semantic-etl:sdd/dependencyReview/date",
+    "/artifacts/urn:semantic-etl:sdd/dependencyReview/examined",
+    "/artifacts/urn:semantic-etl:sdd/dependencyReview/found/urn:semantic-etl:nsc-spec/@id",
+    "/artifacts/urn:semantic-etl:sdd/dependencyReview/found/urn:semantic-etl:nsc-spec/digest",
+    "/artifacts/urn:semantic-etl:sdd/dependencyReview/found/urn:semantic-etl:nsc-validator/@id",
+    "/artifacts/urn:semantic-etl:sdd/dependencyReview/found/urn:semantic-etl:nsc-validator/digest",
+    "/artifacts/urn:semantic-etl:sdd/dependencyReview/found/urn:semantic-etl:sdd-operator-spec/@id",
+    "/artifacts/urn:semantic-etl:sdd/dependencyReview/found/urn:semantic-etl:sdd-operator-spec/digest",
+    "/artifacts/urn:semantic-etl:sdd/dependencyReview/found/urn:semantic-etl:sdd-replay-engines/@id",
+    "/artifacts/urn:semantic-etl:sdd/dependencyReview/found/urn:semantic-etl:sdd-replay-engines/digest",
+    "/artifacts/urn:semantic-etl:sdd/dependencyReview/found/urn:semantic-etl:sdd-spec/@id",
+    "/artifacts/urn:semantic-etl:sdd/dependencyReview/found/urn:semantic-etl:sdd-spec/digest",
+    "/artifacts/urn:semantic-etl:sdd/dependencyReview/remainingUncertainty",
+    "/artifacts/urn:semantic-etl:sdd/dependencyReview/reviewer",
+    "/artifacts/urn:semantic-etl:sdd/dependsOn/urn:semantic-etl:nsc-validator@vendor/nsc//reviewedDigest",
+    "/artifacts/urn:semantic-etl:sdd/dependsOn/urn:semantic-etl:nsc-validator@vendor/nsc//vendoredDigest",
+    "/artifacts/urn:semantic-etl:sdd/dependsOn/urn:semantic-etl:sdd-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:sdd/digest",
+    "/exceptions/urn:semantic-etl:exception:operator-spec/@id",
+    "/exceptions/urn:semantic-etl:exception:operator-spec/approvingDecision/@id",
+    "/exceptions/urn:semantic-etl:exception:operator-spec/check",
+    "/exceptions/urn:semantic-etl:exception:operator-spec/dependent/@id",
+    "/exceptions/urn:semantic-etl:exception:operator-spec/dependent/digest",
+    "/exceptions/urn:semantic-etl:exception:operator-spec/dependsOn/@id",
+    "/exceptions/urn:semantic-etl:exception:operator-spec/dependsOn/digest",
+    "/exceptions/urn:semantic-etl:exception:operator-spec/expires",
+    "/exceptions/urn:semantic-etl:exception:operator-spec/reason",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec-2/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec-2/approvingDecision/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec-2/check",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec-2/dependent/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec-2/dependent/digest",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec-2/dependsOn/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec-2/dependsOn/digest",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec-2/expires",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec-2/reason",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec/approvingDecision/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec/check",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec/dependent/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec/dependent/digest",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec/dependsOn/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec/dependsOn/digest",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec/expires",
+    "/exceptions/urn:semantic-etl:exception:sdd-nsc-spec/reason",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec-2/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec-2/approvingDecision/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec-2/check",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec-2/dependent/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec-2/dependent/digest",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec-2/dependsOn/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec-2/dependsOn/digest",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec-2/expires",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec-2/reason",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec/approvingDecision/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec/check",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec/dependent/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec/dependent/digest",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec/dependsOn/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec/dependsOn/digest",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec/expires",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-nsc-spec/reason",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator-2/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator-2/approvingDecision/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator-2/check",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator-2/dependent/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator-2/dependent/digest",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator-2/dependsOn/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator-2/dependsOn/digest",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator-2/expires",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator-2/reason",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator/approvingDecision/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator/check",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator/dependent/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator/dependent/digest",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator/dependsOn/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator/dependsOn/digest",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator/expires",
+    "/exceptions/urn:semantic-etl:exception:sdd-spec-validator/reason",
+    "/exceptions/urn:semantic-etl:exception:sdd-validator/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-validator/approvingDecision/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-validator/check",
+    "/exceptions/urn:semantic-etl:exception:sdd-validator/dependent/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-validator/dependent/digest",
+    "/exceptions/urn:semantic-etl:exception:sdd-validator/dependsOn/@id",
+    "/exceptions/urn:semantic-etl:exception:sdd-validator/dependsOn/digest",
+    "/exceptions/urn:semantic-etl:exception:sdd-validator/expires",
+    "/exceptions/urn:semantic-etl:exception:sdd-validator/reason",
+    "/repositories/urn:semantic-etl:repo:SemanticDataDictionary/inventoryDigest",
+    "/repositories/urn:semantic-etl:repo:SemanticDataDictionary/revision",
+    "/supersedes"
+  ],
+  "noticeableChanges": [
+    {
+      "change": "The validator reworded messages. Example: 'Entity has provisional identity.' becomes 'provisional identity'.",
+      "effect": "SDD shows and stores the new wording."
+    },
+    {
+      "change": "Saved work from SDD v3.0.0 on a contract with such a message no longer matches. The message is part of a digest that prompts and replies carry.",
+      "effect": "A reply saved under v3.0.0 is rejected with E-CHK-SKELETON (reproduced on teams.contract.json: validated before, rejected after). By reading site/project-mode.mjs line 77, drafts lose their replies and committed reviews no longer rebuild. Jira input is not affected."
+    },
+    {
+      "change": "Some version 1.0 contracts get a different verdict. Example: an enum on a date field with a value such as 12/31/2026 was valid and is now refused (NSC-R14).",
+      "effect": "SDD refuses contracts it accepted before. No contract in SDD's test files shows this."
+    },
+    {
+      "change": "SDD still refuses version 1.1 contracts, which carry references to other contracts.",
+      "effect": "src/core/parse.mjs line 30 accepts contractVersion 1.0 only. Replacing the validator does not fix the problem that prompted this change."
+    }
+  ],
+  "evidence": [
+    "The 20 re-issued Inventory witnesses take their message text from NSC's released validator, not from SDD's changed code. The other 34 changed only in embedded digests.",
+    "SemanticDataDictionary's own open question Q11 (branch prop-010) proposes this same update, together with keeping v3.0.0 as a replay engine (Q7)."
+  ],
+  "semanticEvaluation": {
+    "by": "LLM separate pass (Claude Opus 5.6)",
+    "outcome": "UNKNOWN",
+    "reasons": [
+      "Intent, commitments and scope: PASS.",
+      "Disclosure: UNKNOWN when reviewed, because no approval request existed. The items it named are now listed under noticeableChanges, but the pass has not been repeated."
+    ]
+  },
+  "validationResults": {
+    "location": "validation.txt",
+    "digest": "sha256:d91c4ac042aca3e9e34eee5579f37a94c1b294c9444e92f5916803287a70023a"
+  },
+  "disposition": {
+    "value": "Reserved",
+    "reasons": [
+      "It moves a repository pin and needs new exceptions; no delegation rule covers either.",
+      "Unresolved: the semantic evaluation is UNKNOWN.",
+      "Unresolved: two browser checks are UNKNOWN."
+    ]
+  },
+  "recommendation": "Do not accept as it stands. Keep SDD v3.0.0's engine for replaying saved work, then make this change.",
+  "status": "Open",
+  "approval": null
+}

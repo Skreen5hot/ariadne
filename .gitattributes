@@ -5,3 +5,6 @@ experiments/e-pc/** -text
 
 # Audit renders are compared byte for byte by render_audit.py --check; keep LF on every platform.
 docs/05-evidence-audit/** text eol=lf
+
+# SCMP records are bound by SHA-256. Never convert line endings in this directory.
+docs/06-semantic-etl/** -text

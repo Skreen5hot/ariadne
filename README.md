@@ -23,7 +23,8 @@ docs/
 ├── 01-philosophy/           # ARCHON, Line in the Sand, Integral Ethics
 ├── 02-architecture/         # FNSR, Integration Spec
 ├── 03-specifications/       # MDRE, TagTeam, OERS, HIRI, ECCPS, etc.
-└── 04-governance/           # Governance spec (TBD)
+├── 04-governance/           # Governance spec (TBD)
+└── 06-semantic-etl/         # Semantic ETL pipeline: SCMP configuration, alignment, drafts
 ```
 
 ## Getting Started

@@ -1,0 +1,13 @@
+[
+{"id": "https://example.org/semantic-etl/id/09944c81-6704-5003-af91-a72351191258", "labels": ["Observation"], "properties": {"note": "ok, steady", "reading_id": "R-001", "taken_on": "2026-03-01", "_conflicts": ["value"]}},
+{"id": "https://example.org/semantic-etl/id/3eabb938-b106-5845-9f67-eceb0cec6bc9", "labels": ["Observation"], "properties": {"reading_id": "R-004", "taken_on": "2026-03-03", "value": "3", "_asWritten": {"note": ["drift"]}}},
+{"id": "https://example.org/semantic-etl/id/578453f5-0e76-5cf5-bab5-f23d04f4d1ef", "labels": ["Sensor"], "properties": {"sensor": "01"}},
+{"id": "https://example.org/semantic-etl/id/6d3d3b05-8451-59cb-8f62-91aa25e31533", "labels": ["Observation"], "properties": {"note": "", "reading_id": "R-002", "taken_on": "2026-03-01", "value": "12.5"}},
+{"id": "https://example.org/semantic-etl/id/7ee4f112-615a-59ba-b346-cbe4834e5a66", "labels": ["Observation"], "properties": {"note": "two\nlines", "reading_id": "R-003", "taken_on": "2026-03-02", "value": "7"}},
+{"id": "https://example.org/semantic-etl/id/8153174a-4dce-508d-8c7b-d1cf1e6e0cb9", "labels": ["Sensor"], "properties": {"sensor": "1"}},
+{"id": "https://example.org/semantic-etl/id/86320017-8af8-5450-af16-825d9ecf8536", "labels": ["Site"], "properties": {"site": "North"}},
+{"id": "https://example.org/semantic-etl/id/aa600d7b-a965-50d3-9671-ee1a85470972", "labels": ["Observation"], "properties": {"note": "", "reading_id": "R-005", "taken_on": "2026-03-04", "value": "3"}},
+{"id": "https://example.org/semantic-etl/id/b6fdf8ef-7def-55a4-974b-54738f45dd4d", "labels": ["Sensor"], "properties": {"sensor": "3"}},
+{"id": "https://example.org/semantic-etl/id/d84e5803-e5cb-581e-992d-cbe359741627", "labels": ["Site"], "properties": {"site": "South"}},
+{"id": "https://example.org/semantic-etl/id/d9cb5a01-5aa3-5541-bc01-6af93ab79586", "labels": ["Site"], "properties": {"site": "North"}}
+]

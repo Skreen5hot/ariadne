@@ -1,0 +1,13 @@
+{"note":"Only the fields of an accepted SDD (sddVersion 4) that the projection standard reads. Invented for this example.",
+ "contractId":"nsc:fixture-readings",
+ "things":[{"key":"ent:reading","class":"cco:ont00000037"},{"key":"ent:sensor","class":"cco:ont00000569"},{"key":"th:att:sensor.site","class":"obo:BFO_0000029"}],
+ "mappings":[
+  {"key":"ent:reading","kind":"type","recordClass":"cco:ont00000853","referentClass":"cco:ont00000037"},
+  {"key":"ent:sensor","kind":"type","recordClass":"cco:ont00000853","referentClass":"cco:ont00000569"},
+  {"key":"att:reading.id","kind":"attribute","owner":"ent:reading","name":"reading_id","about":"ent:reading","role":"designates","relation":null,"iceClass":"cco:ont00000077","nullEquivalents":[]},
+  {"key":"att:reading.sensor","kind":"reference","owner":"ent:reading","name":"sensor","target":"ent:sensor","relation":"obo:BFO_0000057"},
+  {"key":"att:reading.taken","kind":"attribute","owner":"ent:reading","name":"taken_on","about":"ent:reading","role":"describes","relation":null,"iceClass":"cco:ont00000853","nullEquivalents":[]},
+  {"key":"att:reading.value","kind":"attribute","owner":"ent:reading","name":"value","about":"ent:reading","role":"describes","relation":null,"iceClass":"cco:ont00000853","nullEquivalents":[]},
+  {"key":"att:reading.note","kind":"attribute","owner":"ent:reading","name":"note","about":"record","role":null,"relation":null,"iceClass":null,"nullEquivalents":["drift"]},
+  {"key":"att:sensor.code","kind":"attribute","owner":"ent:sensor","name":"sensor","about":"ent:sensor","role":"designates","relation":null,"iceClass":"cco:ont00000077","nullEquivalents":[]},
+  {"key":"att:sensor.site","kind":"attribute","owner":"ent:sensor","name":"site","about":"th:att:sensor.site","role":"designates","relation":"obo:BFO_0000171","iceClass":"cco:ont00001014","nullEquivalents":[]}]}

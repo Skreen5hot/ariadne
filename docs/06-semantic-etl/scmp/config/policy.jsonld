@@ -1,0 +1,94 @@
+{
+  "@context": {
+    "@vocab": "https://w3id.org/semantic-etl/scmp#"
+  },
+  "@id": "urn:semantic-etl:policy",
+  "@type": "Policy",
+  "operationalMode": 1,
+  "delegationRules": [],
+  "refusalRules": [],
+  "requiredChecks": [
+    {
+      "@id": "urn:semantic-etl:check:configuration",
+      "kind": "deterministic",
+      "validator": {
+        "@id": "urn:semantic-etl:validator:scmp-check"
+      },
+      "passes": "The Validator exits 0."
+    },
+    {
+      "@id": "urn:semantic-etl:check:service-suite",
+      "kind": "deterministic",
+      "appliesTo": "Each repository whose pin moves.",
+      "passes": "Every command exits 0 on a checkout of the candidate revision. A command that cannot run gives UNKNOWN.",
+      "commands": {
+        "SemanticDataDictionary": [
+          "node tools/run-witnesses.mjs",
+          "node src/test/witnesses.mjs",
+          "node src/test/schemas.mjs",
+          "node tools/registry-check.mjs",
+          "node tools/witness-check.mjs",
+          "node tools/oracle-check.mjs",
+          "node tools/citations.mjs",
+          "node tools/vendor-check.mjs",
+          "node src/test/project-mode.mjs",
+          "node src/test/site.mjs",
+          "node harness/h-o2.mjs",
+          "node tools/build-site.mjs",
+          "node harness/h-o1.mjs",
+          "node harness/h-o3.mjs"
+        ],
+        "nsc": [
+          "node test/run.mjs"
+        ],
+        "cism2nsc": [
+          "node test/run.mjs"
+        ],
+        "BIBS": [
+          "node test/run.mjs"
+        ]
+      }
+    },
+    {
+      "@id": "urn:semantic-etl:check:semantic",
+      "kind": "semantic",
+      "by": "An LLM pass separate from the one that drafted the change.",
+      "appliesTo": "Every Change Set after the first.",
+      "criteria": [
+        "The stated intent matches the actual differences.",
+        "No protected commitment changes in meaning.",
+        "Every behaviour change that a user or another service could notice is stated in the approval request.",
+        "No undisclosed scope is added."
+      ]
+    }
+  ],
+  "applicabilityRules": [
+    {
+      "@id": "urn:semantic-etl:rule:suite-na",
+      "check": {
+        "@id": "urn:semantic-etl:check:service-suite"
+      },
+      "notApplicableWhen": "The repository's inventory digest is the same in the base and the candidate, or there is no base."
+    }
+  ],
+  "uncertaintyTolerances": [],
+  "dependencyReviewAuthority": [
+    {
+      "artifacts": [
+        {
+          "@id": "urn:semantic-etl:sdd"
+        },
+        {
+          "@id": "urn:semantic-etl:sdd-spec"
+        },
+        {
+          "@id": "urn:semantic-etl:sdd-operator-spec"
+        }
+      ],
+      "reviewers": [
+        "human",
+        "llm-separate-pass"
+      ]
+    }
+  ]
+}

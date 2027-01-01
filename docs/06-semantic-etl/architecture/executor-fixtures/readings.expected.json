@@ -1,0 +1,31 @@
+{"counts":{
+  "ent:reading":{"matches":8,"observations":7,"rejected":1,"records":5,"repeatedObservations":2},
+  "ent:sensor":{"matches":8,"observations":5,"rejected":3,"records":3,"repeatedObservations":2}},
+ "records":{
+  "ent:reading":{
+   "R-001":[{"at":"row 1","states":{"id":["R-001"],"sensor":["1"],"taken":["2026-03-01"],"value":["9007199254740993"],"note":["ok, steady"]}},
+            {"at":"row 7","states":{"id":["R-001"],"sensor":["1"],"taken":["2026-03-01"],"value":["9007199254740992"],"note":["ok, steady"]}}],
+   "R-002":[{"at":"row 2","states":{"id":["R-002"],"sensor":["01"],"taken":["2026-03-01"],"value":["12.50"],"note":[""]}},
+            {"at":"row 4","states":{"id":["R-002"],"sensor":["01"],"taken":["2026-03-01"],"value":["12.5"],"note":[""]}}],
+   "R-003":[{"at":"row 3","states":{"id":["R-003"],"sensor":["2"],"taken":["2026-03-02"],"value":["7"],"note":["two\nlines"]}}],
+   "R-004":[{"at":"row 5","states":{"id":["R-004"],"sensor":["2"],"taken":["2026-03-03"],"value":["3"],"note":["drift"]}}],
+   "R-005":[{"at":"row 8","states":{"id":["R-005"],"sensor":"no-value","taken":["2026-03-04"],"value":["3"],"note":[""]}}]},
+  "ent:sensor":{
+   "1":[{"at":"row 1","states":{"code":["1"],"site":["North"]}},{"at":"row 7","states":{"code":["1"],"site":["North"]}}],
+   "01":[{"at":"row 2","states":{"code":["01"],"site":["North"]}},{"at":"row 4","states":{"code":["01"],"site":["North"]}}],
+   "3":[{"at":"row 6","states":{"code":["3"],"site":["South"]}}]}},
+ "rejected":[
+  {"entity":"ent:reading","at":"row 6","reason":"no identifier"},
+  {"entity":"ent:sensor","at":"row 3","reason":"collision under error"},
+  {"entity":"ent:sensor","at":"row 5","reason":"collision under error"},
+  {"entity":"ent:sensor","at":"row 8","reason":"no identifier"}],
+ "collisions":[
+  {"entity":"ent:reading","identifier":"R-001","policy":"report","observations":2,"attributes":["value"]},
+  {"entity":"ent:sensor","identifier":"2","policy":"error","observations":2,"attributes":["site"]}],
+ "references":[
+  {"from":"row 1","attribute":"att:reading.sensor","position":0,"key":"1","resolved":true},
+  {"from":"row 2","attribute":"att:reading.sensor","position":0,"key":"01","resolved":true},
+  {"from":"row 3","attribute":"att:reading.sensor","position":0,"key":"2","resolved":false},
+  {"from":"row 4","attribute":"att:reading.sensor","position":0,"key":"01","resolved":true},
+  {"from":"row 5","attribute":"att:reading.sensor","position":0,"key":"2","resolved":false},
+  {"from":"row 7","attribute":"att:reading.sensor","position":0,"key":"1","resolved":true}]}

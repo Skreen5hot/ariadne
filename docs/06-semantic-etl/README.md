@@ -1,0 +1,25 @@
+# Semantic ETL
+
+Working directory of the project that designs a general, realist Semantic ETL pipeline. It produces specifications. Nothing is being built here.
+
+**Only the SCMP configuration below is accepted. Everything else is a draft or a proposal.** The original specifications stay in [`../03-specifications`](../03-specifications/) and in the repositories of each service. Drafts here do not replace them.
+
+| Directory | What it holds | State |
+| --- | --- | --- |
+| [`scmp/`](scmp/) | SCMP-01 v0.4.0, the protocol for changing specifications, and its [configuration](scmp/config/README.md) for this pipeline | In force since 2026-12-31. `scmp/config/CURRENT` names the accepted Manifest |
+| [`alignment/`](alignment/) | The [alignment map](alignment/specification-alignment-map.md) of every specification involved, and Change Set CS-002 | CS-002 is proposed and waits for Aaron's approval |
+| [`architecture/`](architecture/) | The [pipeline architecture](architecture/pipeline-architecture-draft.md), the [Executor specification](architecture/executor-specification-draft-2.md) and the [projection standard](architecture/projection-standard-draft-2.md), with their worked examples on invented data | Drafts |
+| [`entity-resolution/`](entity-resolution/) | ERS-RS-CORE 0.3.0-draft.1, which merges v0.2.0 with Appendix A | Draft |
+| [`relational/`](relational/) | Draft 2 of PRA-01, PDM-01 and RPM-01, with [what changed](relational/CHANGES.md), a reference evaluator and its fixtures | Drafts |
+
+## Working here
+
+- **SCMP records are bound by SHA-256.** Never edit the protocol, Constitution, Policy, Manifest, Validator or a Change Set in place. Changes go through a new Change Set. `.gitattributes` turns off line-ending conversion for this directory, so digests hold on every platform.
+- **A commit here is not an approval.** Approval is a message from Aaron, as the Constitution states.
+- Keep the layout of `scmp/`: the Manifest refers to its files by relative path.
+- Some files say "the project folder". That is the shared folder where this work began. Its top-level files, such as the original evaluator and fixtures, are not all in this repository.
+
+## Not included
+
+- `sdd-candidate.bundle` from Change Set CS-001. It carries SemanticDataDictionary's own files, and CS-001 is not recommended. The Change Set records its digest.
+- The Executor's trial code, which is not a deliverable.

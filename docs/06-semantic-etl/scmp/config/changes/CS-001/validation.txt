@@ -1,0 +1,72 @@
+$ node validators/scmp-check.mjs --config . --manifest changes/CS-001/candidate-manifest.jsonld --base manifest.jsonld --change changes/CS-001/change-set.jsonld ...
+PASS    identity | unique identifiers
+PASS    control-artifact-digest | urn:scmp:SCMP-01
+PASS    control-artifact-digest | urn:semantic-etl:constitution
+PASS    control-artifact-digest | urn:semantic-etl:policy
+PASS    control-artifact-digest | urn:semantic-etl:validator:scmp-check
+PASS    repository-revision | BIBS
+PASS    repository-inventory | BIBS
+PASS    repository-revision | nsc
+PASS    repository-inventory | nsc
+PASS    repository-revision | cism2nsc
+PASS    repository-inventory | cism2nsc
+PASS    repository-revision | SemanticDataDictionary
+PASS    repository-inventory | SemanticDataDictionary
+PASS    artifact-digest | nsc-spec
+PASS    artifact-digest | nsc-validator
+PASS    artifact-digest | bibs
+PASS    artifact-digest | nsc-gen
+PASS    artifact-digest | sdd-spec
+PASS    artifact-digest | sdd-operator-spec
+PASS    artifact-digest | sdd-replay-engines
+PASS    artifact-digest | sdd-test-generator
+PASS    artifact-digest | sdd
+PASS    dependency-currency | nsc-validator -> nsc-spec
+PASS    vendored-copy-digest | nsc-gen -> nsc-validator (copy at vendor/nsc-validator/)
+PASS    dependency-currency | nsc-gen -> nsc-validator (copy at vendor/nsc-validator/)
+PASS    vendored-copy-digest | nsc-gen -> bibs (copy at vendor/bibss/)
+PASS    dependency-currency | nsc-gen -> bibs (copy at vendor/bibss/)
+UNKNOWN dependency-currency | sdd-spec -> nsc-spec | exception exception:sdd-spec-nsc-spec-2
+UNKNOWN dependency-currency | sdd-spec -> nsc-validator | exception exception:sdd-spec-validator-2
+UNKNOWN dependency-currency | sdd-operator-spec -> sdd-spec | exception exception:operator-spec
+PASS    vendored-copy-digest | sdd-replay-engines -> nsc-validator (copy at vendor/sdd-v2.0.0-rc.2/vendor/nsc/)
+UNKNOWN dependency-currency | sdd-replay-engines -> nsc-validator (copy at vendor/sdd-v2.0.0-rc.2/vendor/nsc/) | exception exception:replay-engines
+PASS    vendored-copy-digest | sdd-replay-engines -> nsc-validator (copy at vendor/sdd-v2.0.0/vendor/nsc/)
+UNKNOWN dependency-currency | sdd-replay-engines -> nsc-validator (copy at vendor/sdd-v2.0.0/vendor/nsc/) | exception exception:replay-engines
+PASS    vendored-copy-digest | sdd-test-generator -> nsc-gen (copy at vendor/nsc-gen/)
+UNKNOWN dependency-currency | sdd-test-generator -> nsc-gen (copy at vendor/nsc-gen/) | exception exception:test-generator
+PASS    vendored-copy-digest | sdd-test-generator -> nsc-validator (copy at vendor/nsc-gen/vendor/nsc-validator/)
+UNKNOWN dependency-currency | sdd-test-generator -> nsc-validator (copy at vendor/nsc-gen/vendor/nsc-validator/) | exception exception:test-generator-validator
+PASS    dependency-currency | sdd -> sdd-spec
+PASS    dependency-currency | sdd -> sdd-operator-spec
+UNKNOWN dependency-currency | sdd -> nsc-spec | exception exception:sdd-nsc-spec-2
+PASS    vendored-copy-digest | sdd -> nsc-validator (copy at vendor/nsc/)
+PASS    dependency-currency | sdd -> nsc-validator (copy at vendor/nsc/)
+PASS    dependency-currency | sdd -> sdd-replay-engines
+PASS    dependency-review-current | sdd
+PASS    protected-commitment | all registered
+PASS    protected-commitment | commitment:standalone-services
+PASS    protected-commitment | commitment:edge-canonical
+PASS    supersedes-base | manifest
+PASS    change-set-binding | base
+PASS    change-set-binding | candidate
+PASS    base-repository-inventory | SemanticDataDictionary
+PASS    complete-differences | 120 changed paths
+PASS    complete-differences | 96 changed Manifest values
+runtime node v22.24.0; 46 PASS, 8 UNKNOWN, 0 FAIL; acceptable
+
+Commands: the Policy's check:service-suite for SemanticDataDictionary, on a checkout of 989ad9508d9419276db2aebcf2c58169009d56a2, node v22.24.0
+exit 0 | harness/h-o2.mjs | ok: all 3 H-O2 checks pass
+exit 0 | src/test/project-mode.mjs | 46/46 passed
+exit 0 | src/test/schemas.mjs | PASS
+exit 0 | src/test/site.mjs | 165/165 passed
+exit 0 | src/test/witnesses.mjs | 281/281 passed
+exit 0 | tools/citations.mjs | ok: 345 cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical
+exit 0 | tools/oracle-check.mjs | ok: CheckReport witnesses agree with the independent oracles (errors, warnings, order, status): oracle-b 0, oracle-n 0, oracle-v1 52 (whole entries an
+exit 0 | tools/registry-check.mjs | ok: 611 registry rows recompute (current and superseded), the term-list hash matches, all 609 governed files are listed, every cited prefix resolves, 
+exit 0 | tools/run-witnesses.mjs | 644 pass, 0 fail, 0 skip (pending) — ok: all 644 witnesses pass
+exit 0 | tools/vendor-check.mjs | ok: 47 vendored NSC-GEN (test only, G3) files match their pins at 6754158
+exit 0 | tools/witness-check.mjs | ok: 261 witness files, 5409 embedded digests; all name current governed files (or, for NSC contractSha256, recompute) and agree with each other; 30 pr
+exit 0 | tools/build-site.mjs
+UNKNOWN | harness/h-o1.mjs | Chromium does not start in this container, on the base revision either
+UNKNOWN | harness/h-o3.mjs | the same

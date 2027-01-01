@@ -1,0 +1,158 @@
+{
+  "@context": {
+    "@vocab": "https://w3id.org/semantic-etl/scmp#"
+  },
+  "@id": "urn:semantic-etl:constitution",
+  "@type": "Constitution",
+  "objectives": [
+    {
+      "statement": "Architect and design a general, realist Semantic ETL pipeline made of standalone services.",
+      "basis": [
+        {
+          "text": "This Project is to architect and design the general Semantic ETL Realist Pipeline. Each service is standalone and Edge Canonical can be run in a browser or node-js",
+          "source": "Project goal, set by Aaron"
+        }
+      ]
+    },
+    {
+      "statement": "Reach the greatest responsible autonomy with the least necessary machinery and human intervention.",
+      "basis": [
+        {
+          "text": "The objective remains maximum responsible autonomy with minimum necessary machinery and human intervention.",
+          "source": "Aaron, project chat, message cmsg_01SunxDFauAaTJExBcNKrrMdJJBgPdnnEk4ke7QbnsesP1"
+        }
+      ]
+    }
+  ],
+  "nonObjectives": [
+    {
+      "statement": "SCMP does not become a configuration management platform.",
+      "basis": [
+        {
+          "text": "SCMP must remain a lightweight protocol rather than evolve into a configuration management platform.",
+          "source": "Aaron, project chat, message cmsg_01SunxDFauAaTJExBcNKrrMd3TsAC1UnbohyMvYhK6zDJo"
+        }
+      ]
+    }
+  ],
+  "protectedCommitments": [
+    {
+      "@id": "urn:semantic-etl:commitment:standalone-services",
+      "statement": "Each service is standalone.",
+      "means": "A service can be built, tested and run without the Manifest and without any other service's repository. A copy of another service's code held inside a service's own repository is allowed.",
+      "basis": [
+        {
+          "text": "This Project is to architect and design the general Semantic ETL Realist Pipeline. Each service is standalone and Edge Canonical can be run in a browser or node-js",
+          "source": "Project goal, set by Aaron"
+        },
+        {
+          "text": "standalone services",
+          "source": "Aaron, project chat, message cmsg_01SunxDFauAaTJExBcNKrrMd3TsAC1UnbohyMvYhK6zDJo"
+        }
+      ],
+      "inferred": "The wording of 'means' follows SCMP-01 Section 8.2. The sentence on copies is inferred from how the four repositories work today."
+    },
+    {
+      "@id": "urn:semantic-etl:commitment:edge-canonical",
+      "statement": "Every service is Edge Canonical by design, and may be extended where an instance needs it.",
+      "means": "Every service has a core that runs in a browser or in Node.js. The same code runs in both places, and needs no server, database or network service to compute its result. A particular deployment may add to that core what it needs. The core still works without the addition.",
+      "basis": [
+        {
+          "text": "Oh yes every service must be edge canonical by design (extended by instance need)",
+          "source": "Aaron, project chat, message cmsg_01SunxDFauAaTJExBcNKrrMdPk4CnvXKifq8xY534T5UPS"
+        },
+        {
+          "text": "This Project is to architect and design the general Semantic ETL Realist Pipeline. Each service is standalone and Edge Canonical can be run in a browser or node-js",
+          "source": "Project goal, set by Aaron"
+        }
+      ],
+      "inferred": "The reading of 'extended by instance need', including that the core works without the addition. 'Same code' and 'no server, database or network service' come from the specifications of the existing repositories."
+    }
+  ],
+  "constraints": [
+    {
+      "statement": "SCMP adds no artifact type, service, database, orchestration framework, persistent agent or administrative subsystem.",
+      "basis": [
+        {
+          "text": "No additional artifact types, services, databases, persistent agents, or administrative subsystems are authorized.",
+          "source": "Aaron, project chat, message cmsg_01SunxDFauAaTJExBcNKrrMdJJBgPdnnEk4ke7QbnsesP1"
+        },
+        {
+          "text": "No additional service, database, orchestration framework, persistent agent, or administrative subsystem is authorized by these revisions.",
+          "source": "Aaron, project chat, message cmsg_01SunxDFauAaTJExBcNKrrMd3TsAC1UnbohyMvYhK6zDJo"
+        }
+      ]
+    },
+    {
+      "statement": "SCMP-01 expands only in response to a deficiency demonstrated in use.",
+      "basis": [
+        {
+          "text": "Subsequent architectural expansion should be driven by demonstrated implementation deficiencies.",
+          "source": "Aaron, project chat, message cmsg_01SunxDFauAaTJExBcNKrrMdJJBgPdnnEk4ke7QbnsesP1"
+        }
+      ]
+    },
+    {
+      "statement": "One Manifest covers all participating repositories.",
+      "basis": [
+        {
+          "text": "I agree with your recommendations, proceed on formal draft v0.2",
+          "source": "Aaron, project chat, message cmsg_01SunxDFauAaTJExBcNKrrMdSsCYnGJ5eXihrqaw9R7PVB"
+        }
+      ],
+      "inferred": "The recommendation agreed to was one Manifest across all the repositories."
+    }
+  ],
+  "specificationAuthority": [
+    {
+      "rule": "The nsc repository is authoritative for the Normalized Source Contract and its validator. A working copy follows it. A copy frozen on purpose to replay old files is an exception recorded in the Manifest.",
+      "inferred": "From the provenance records in the repositories."
+    },
+    {
+      "rule": "Each repository's own specification governs that service's internals.",
+      "inferred": "From SCMP-01 Section 8.2."
+    },
+    {
+      "rule": "Specifications stay authoritative in their native format.",
+      "basis": [
+        {
+          "text": "Permit specifications to remain authoritative in their declared native format, including Markdown and JSON-LD.",
+          "source": "Aaron, project chat, message cmsg_01SunxDFauAaTJExBcNKrrMd3TsAC1UnbohyMvYhK6zDJo"
+        }
+      ]
+    }
+  ],
+  "delegatedAuthority": [],
+  "reservedAuthorityBasis": "SCMP-01 Section 14, C. The last two entries are inferred: with no delegation rules, every pin move is reserved.",
+  "reservedAuthority": [
+    "change-project-objective",
+    "modify-protected-commitment",
+    "modify-control-artifact",
+    "expand-delegated-authority",
+    "grant-exception",
+    "move-repository-pin"
+  ],
+  "requiredValidation": "The required checks listed in the Policy.",
+  "escalationBasis": "Inferred from SCMP-01 Sections 14 and 15.2.",
+  "escalation": [
+    "Any reserved decision.",
+    "A required check that returns FAIL and cannot be corrected within the proposed change.",
+    "A material uncertainty that no Policy tolerance covers."
+  ],
+  "externalObligations": [
+    {
+      "statement": "Licence notices stay with copied code.",
+      "inferred": "From the MIT and third-party licences in the repositories."
+    },
+    {
+      "statement": "Work inside a repository still follows that repository's own rules, including its review and release rules.",
+      "inferred": "From SemanticDataDictionary's CLAUDE.md and the review protocols in the repositories."
+    }
+  ],
+  "humanGoverningAuthority": {
+    "name": "Aaron Damiano",
+    "github": "Skreen5hot",
+    "proofOfApproval": "A message that Aaron writes in this Claude project, stating approval and quoting at least the first 12 hexadecimal digits of the approval request's SHA-256 (SCMP-01 Section 15.3, Mode 1).",
+    "inferred": "That a message shown as Aaron's in this project cannot be written by an LLM. GitHub does not qualify, because agents commit under Aaron's name there."
+  }
+}

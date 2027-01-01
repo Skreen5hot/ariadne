@@ -1,0 +1,17 @@
+# Projection example (draft)
+
+One worked example for the projection standard, draft 1, on the invented sensor readings in `../executor-fixtures`.
+
+| File | What it is |
+|---|---|
+| `mapping.json` | The parts of an accepted SDD that the standard reads |
+| `graph.nq`, `trace.json`, `report.json`, `manifest.json` | Part A: the RDF claims, where each came from, and what was withheld and why |
+| `nodes.json`, `edges.json`, `evidence.json`, `left-out.json` | Part B: the property graph built from `graph.nq` |
+| `project.py`, `lpg.py` | Scripts that write the files. They cover only this example and are not the services |
+
+Run `python3 -I project.py` and `python3 -I lpg.py` to compare; add `--write` to rewrite.
+
+- Checked with HermiT against CCO 2.2 and the BFO disjointness axioms: consistent. A deliberately wrong type was caught. That check came before the as-written values (rule A9) were added.
+- The note "drift" is mapped as standing for "no value". It is kept as written, apart from the ordinary properties.
+- The files are the scripts' own output, so they are an illustration, not an independent expected result.
+- There is no Relational view yet. `lpg.py` treats every claimed relation as accepted and current.

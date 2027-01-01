@@ -1,0 +1,498 @@
+{
+ "contractVersion": "1.1",
+ "kind": "normalized-source-contract",
+ "profile": "nsc-exec/2",
+ "contractId": "nsc:fixture-survey",
+ "source": {
+  "system": "invented",
+  "extractKind": "json",
+  "artifacts": [
+   {
+    "id": "art:survey",
+    "role": "instance-snapshot",
+    "name": "survey.json",
+    "mediaType": "application/json",
+    "encoding": "utf-8",
+    "sha256": "3a0dbfc6ae1d41416376355a3deac2dff7f8c7b57a447b99e9a61117cafc0ec1"
+   }
+  ]
+ },
+ "collections": [
+  {
+   "id": "col:visit",
+   "entity": "ent:visit",
+   "locator": {
+    "language": "jsonpath",
+    "expression": "$.visits[*]",
+    "confidence": "authoritative"
+   },
+   "discoveryStatus": "declared",
+   "artifact": "art:survey"
+  },
+  {
+   "id": "col:plot",
+   "entity": "ent:plot",
+   "locator": {
+    "language": "jsonpath",
+    "expression": "$.visits[*].plot",
+    "confidence": "authoritative"
+   },
+   "discoveryStatus": "declared",
+   "artifact": "art:survey"
+  },
+  {
+   "id": "col:observer",
+   "entity": "ent:observer",
+   "locator": {
+    "language": "jsonpath",
+    "expression": "$.visits[*].by",
+    "confidence": "authoritative"
+   },
+   "discoveryStatus": "declared",
+   "artifact": "art:survey"
+  },
+  {
+   "id": "col:species",
+   "entity": "ent:species",
+   "locator": {
+    "language": "json-pointer",
+    "expression": "/species",
+    "confidence": "authoritative"
+   },
+   "discoveryStatus": "declared",
+   "parent": "col:visit",
+   "normalization": [
+    {
+     "operation": "split",
+     "separator": ";"
+    },
+    {
+     "operation": "trim"
+    }
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "id": "ent:visit",
+   "name": "visit",
+   "discoveryStatus": "declared",
+   "identity": {
+    "strategy": "direct",
+    "components": [
+     "att:visit.id"
+    ],
+    "collisionPolicy": "report"
+   },
+   "attributes": [
+    {
+     "id": "att:visit.id",
+     "name": "id",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "json-pointer",
+       "expression": "/id",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "string",
+      "cardinality": {
+       "min": 1,
+       "max": 1
+      }
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    },
+    {
+     "id": "att:visit.nextGrid",
+     "name": "next grid",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "json-pointer",
+       "expression": "/next/grid",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "string",
+      "cardinality": {
+       "min": 0,
+       "max": 1
+      }
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    },
+    {
+     "id": "att:visit.nextNo",
+     "name": "next number",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "json-pointer",
+       "expression": "/next/no",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "integer",
+      "cardinality": {
+       "min": 0,
+       "max": 1
+      }
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    },
+    {
+     "id": "att:visit.next",
+     "name": "next plot",
+     "discoveryStatus": "declared",
+     "value": {
+      "kind": "reference",
+      "cardinality": {
+       "min": 0,
+       "max": 1
+      },
+      "targetEntity": "ent:plot",
+      "containment": "referenced",
+      "match": [
+       {
+        "targetComponent": "att:plot.grid",
+        "attribute": "att:visit.nextGrid"
+       },
+       {
+        "targetComponent": "att:plot.no",
+        "attribute": "att:visit.nextNo"
+       }
+      ]
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    },
+    {
+     "id": "att:visit.by",
+     "name": "by",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "json-pointer",
+       "expression": "/by/badge",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "reference",
+      "cardinality": {
+       "min": 0,
+       "max": 1
+      },
+      "targetEntity": "ent:observer",
+      "containment": "referenced"
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    },
+    {
+     "id": "att:visit.species",
+     "name": "species",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "json-pointer",
+       "expression": "/species",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "reference",
+      "cardinality": {
+       "min": 0,
+       "max": "*"
+      },
+      "targetEntity": "ent:species",
+      "containment": "referenced"
+     },
+     "normalization": [
+      {
+       "operation": "split",
+       "separator": ";"
+      },
+      {
+       "operation": "trim"
+      }
+     ],
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    },
+    {
+     "id": "att:visit.depth",
+     "name": "depth",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "json-pointer",
+       "expression": "/depth",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "decimal",
+      "cardinality": {
+       "min": 0,
+       "max": 1
+      }
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    },
+    {
+     "id": "att:visit.tags",
+     "name": "tags",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "json-pointer",
+       "expression": "/tags",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "string",
+      "cardinality": {
+       "min": 0,
+       "max": "*"
+      }
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ent:plot",
+   "name": "plot",
+   "discoveryStatus": "declared",
+   "identity": {
+    "strategy": "composite",
+    "components": [
+     "att:plot.grid",
+     "att:plot.no"
+    ],
+    "collisionPolicy": "report"
+   },
+   "attributes": [
+    {
+     "id": "att:plot.grid",
+     "name": "grid",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "json-pointer",
+       "expression": "/grid",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "string",
+      "cardinality": {
+       "min": 1,
+       "max": 1
+      }
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    },
+    {
+     "id": "att:plot.no",
+     "name": "no",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "json-pointer",
+       "expression": "/no",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "integer",
+      "cardinality": {
+       "min": 1,
+       "max": 1
+      }
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ent:observer",
+   "name": "observer",
+   "discoveryStatus": "declared",
+   "identity": {
+    "strategy": "direct",
+    "components": [
+     "att:observer.badge"
+    ],
+    "collisionPolicy": "report"
+   },
+   "attributes": [
+    {
+     "id": "att:observer.badge",
+     "name": "badge",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "json-pointer",
+       "expression": "/badge",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "string",
+      "cardinality": {
+       "min": 1,
+       "max": 1
+      }
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    },
+    {
+     "id": "att:observer.name",
+     "name": "name",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "json-pointer",
+       "expression": "/name",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "string",
+      "cardinality": {
+       "min": 0,
+       "max": 1
+      }
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ent:species",
+   "name": "species",
+   "discoveryStatus": "declared",
+   "identity": {
+    "strategy": "observation",
+    "components": [
+     "att:species.name"
+    ],
+    "algorithm": "concatenate",
+    "assurance": "designation",
+    "collisionPolicy": "report"
+   },
+   "attributes": [
+    {
+     "id": "att:species.name",
+     "name": "name",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "json-pointer",
+       "expression": "",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "string",
+      "cardinality": {
+       "min": 1,
+       "max": 1
+      }
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    }
+   ]
+  }
+ ],
+ "validation": {
+  "failOnUnknownEntity": true,
+  "failOnUnknownAttribute": false,
+  "failOnUnresolvedReference": false,
+  "failOnIdentityCollision": false,
+  "accounting": {
+   "inputUnit": "object",
+   "requireCompleteAccounting": true,
+   "silentDropAllowed": false,
+   "classifications": [
+    "observation",
+    "rejected"
+   ]
+  }
+ },
+ "provenance": {
+  "generator": "semantic-etl-fixtures",
+  "generatedAt": "2026-12-31T00:00:00Z"
+ }
+}

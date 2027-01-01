@@ -1,0 +1,275 @@
+{
+ "contractVersion": "1.1",
+ "kind": "normalized-source-contract",
+ "profile": "nsc-exec/2",
+ "contractId": "nsc:fixture-readings",
+ "source": {
+  "system": "invented",
+  "extractKind": "csv",
+  "artifacts": [
+   {
+    "id": "art:readings",
+    "role": "instance-snapshot",
+    "name": "readings.csv",
+    "mediaType": "text/csv",
+    "encoding": "utf-8",
+    "sha256": "c46bfc1865d292c7833b03873732f9c80a38e287bff77da153967915d91d7d24",
+    "dialect": {
+     "delimiter": ",",
+     "quoteChar": "\"",
+     "headerRows": 1
+    }
+   }
+  ]
+ },
+ "collections": [
+  {
+   "id": "col:reading",
+   "entity": "ent:reading",
+   "locator": {
+    "language": "rows",
+    "expression": "*",
+    "confidence": "authoritative"
+   },
+   "discoveryStatus": "declared",
+   "artifact": "art:readings"
+  },
+  {
+   "id": "col:sensor",
+   "entity": "ent:sensor",
+   "locator": {
+    "language": "rows",
+    "expression": "*",
+    "confidence": "authoritative"
+   },
+   "discoveryStatus": "declared",
+   "artifact": "art:readings"
+  }
+ ],
+ "entities": [
+  {
+   "id": "ent:reading",
+   "name": "reading",
+   "discoveryStatus": "declared",
+   "identity": {
+    "strategy": "direct",
+    "components": [
+     "att:reading.id"
+    ],
+    "collisionPolicy": "report"
+   },
+   "attributes": [
+    {
+     "id": "att:reading.id",
+     "name": "reading_id",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "column",
+       "expression": "reading_id",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "string",
+      "cardinality": {
+       "min": 1,
+       "max": 1
+      }
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    },
+    {
+     "id": "att:reading.sensor",
+     "name": "sensor",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "column",
+       "expression": "sensor",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "reference",
+      "cardinality": {
+       "min": 0,
+       "max": 1
+      },
+      "targetEntity": "ent:sensor",
+      "containment": "referenced"
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    },
+    {
+     "id": "att:reading.taken",
+     "name": "taken_on",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "column",
+       "expression": "taken_on",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "date",
+      "cardinality": {
+       "min": 0,
+       "max": 1
+      }
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    },
+    {
+     "id": "att:reading.value",
+     "name": "value",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "column",
+       "expression": "value",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "decimal",
+      "cardinality": {
+       "min": 0,
+       "max": 1
+      }
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    },
+    {
+     "id": "att:reading.note",
+     "name": "note",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "column",
+       "expression": "note",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "string",
+      "cardinality": {
+       "min": 0,
+       "max": 1
+      }
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "preserve",
+      "emptyArray": "no-value"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ent:sensor",
+   "name": "sensor",
+   "discoveryStatus": "declared",
+   "identity": {
+    "strategy": "direct",
+    "components": [
+     "att:sensor.code"
+    ],
+    "collisionPolicy": "error"
+   },
+   "attributes": [
+    {
+     "id": "att:sensor.code",
+     "name": "sensor",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "column",
+       "expression": "sensor",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "string",
+      "cardinality": {
+       "min": 1,
+       "max": 1
+      }
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    },
+    {
+     "id": "att:sensor.site",
+     "name": "site",
+     "discoveryStatus": "declared",
+     "source": {
+      "locator": {
+       "language": "column",
+       "expression": "site",
+       "confidence": "authoritative"
+      }
+     },
+     "value": {
+      "kind": "string",
+      "cardinality": {
+       "min": 0,
+       "max": 1
+      }
+     },
+     "absence": {
+      "missing": "no-observation",
+      "null": "no-value",
+      "emptyString": "no-value",
+      "emptyArray": "no-value"
+     }
+    }
+   ]
+  }
+ ],
+ "validation": {
+  "failOnUnknownEntity": true,
+  "failOnUnknownAttribute": false,
+  "failOnUnresolvedReference": false,
+  "failOnIdentityCollision": false,
+  "accounting": {
+   "inputUnit": "row",
+   "requireCompleteAccounting": true,
+   "silentDropAllowed": false,
+   "classifications": [
+    "observation",
+    "rejected"
+   ]
+  }
+ },
+ "provenance": {
+  "generator": "semantic-etl-fixtures",
+  "generatedAt": "2026-12-31T00:00:00Z"
+ }
+}

@@ -1,0 +1,469 @@
+{
+  "@context": {
+    "@vocab": "https://w3id.org/semantic-etl/scmp#"
+  },
+  "@id": "urn:semantic-etl:manifest",
+  "@type": "Manifest",
+  "supersedes": "sha256:894f2289689e2393a806bf9e330509bf3727a981525aa3c72c734ccc0ba147be",
+  "protocol": {
+    "@id": "urn:scmp:SCMP-01",
+    "version": "0.4.0",
+    "location": "../SCMP-01-v0.4.0.md",
+    "digest": "sha256:f57359359070ebf9c327ef78e914c4c0c8d6e9d5d66f2910125c046d401fb0b1"
+  },
+  "constitution": {
+    "@id": "urn:semantic-etl:constitution",
+    "location": "constitution.jsonld",
+    "digest": "sha256:f4d84ef684b2e4d399555162bf77aaa6ef11e2b4cea1f83f789a0686d12b40a9"
+  },
+  "policy": {
+    "@id": "urn:semantic-etl:policy",
+    "location": "policy.jsonld",
+    "digest": "sha256:ed6eff3577257abf0f9c649feec72014d1e80ac0bb1486a4f83702d37c0949c0"
+  },
+  "validators": [
+    {
+      "@id": "urn:semantic-etl:validator:scmp-check",
+      "location": "validators/scmp-check.mjs",
+      "digest": "sha256:dec2bc9a16a076005b59f191a3127a35b38b5984f3e1bd3392c1a2c095f0cad6"
+    }
+  ],
+  "repositories": [
+    {
+      "@id": "urn:semantic-etl:repo:BIBS",
+      "name": "BIBS",
+      "location": "https://github.com/Skreen5hot/BIBS",
+      "revision": "3d3d51e94ffd4dd64fa86bce8d268a0474f3fe5e",
+      "inventoryDigest": "sha256:1140198aa89103a7be433e9dd43c0f490651a15a211cc2235806f9b4ec96c2a7"
+    },
+    {
+      "@id": "urn:semantic-etl:repo:nsc",
+      "name": "nsc",
+      "location": "https://github.com/Skreen5hot/nsc",
+      "revision": "5ed68f0e79631dc7aa0938e33d6c3a03aebed749",
+      "inventoryDigest": "sha256:1d829039315b186a4af74a27296601d218ba2a6fb7e75b4fcf8774b656d057ad"
+    },
+    {
+      "@id": "urn:semantic-etl:repo:cism2nsc",
+      "name": "cism2nsc",
+      "location": "https://github.com/Skreen5hot/cism2nsc",
+      "revision": "12d7a958a645c04d6ff4cc0cd31b653b09a3a0bb",
+      "inventoryDigest": "sha256:c5df30ee8b433389d7fbb7c3c9c06c76fe9d3b13ab6282ede2ca7abd9e48a615"
+    },
+    {
+      "@id": "urn:semantic-etl:repo:SemanticDataDictionary",
+      "name": "SemanticDataDictionary",
+      "location": "https://github.com/Skreen5hot/SemanticDataDictionary",
+      "revision": "989ad9508d9419276db2aebcf2c58169009d56a2",
+      "inventoryDigest": "sha256:abc94703aea84616128344980dbf23d91d80b85e9cc08cec59d313156605cf3f"
+    }
+  ],
+  "artifacts": [
+    {
+      "@id": "urn:semantic-etl:nsc-spec",
+      "@type": "Specification",
+      "repository": {
+        "@id": "urn:semantic-etl:repo:nsc"
+      },
+      "files": [
+        "docs/NSC-VAL-V0.4-SPEC.md"
+      ],
+      "format": "text/markdown",
+      "digest": "sha256:0ce67a8deccb8cd8fda845dfe776459e357583aedaa4cb3f989550e43a70938d",
+      "authority": "Governs the Normalized Source Contract and its validator (level 2)",
+      "dependsOn": [],
+      "dependencyReview": null
+    },
+    {
+      "@id": "urn:semantic-etl:nsc-validator",
+      "@type": "Implementation",
+      "repository": {
+        "@id": "urn:semantic-etl:repo:nsc"
+      },
+      "files": [
+        "LICENSE",
+        "src/",
+        "vendor/"
+      ],
+      "digest": "sha256:cd19a6e8589754aa86b09064678a3886cd466b0401380812b0e50adf1c6abca5",
+      "authority": "Level 4",
+      "dependsOn": [
+        {
+          "@id": "urn:semantic-etl:nsc-spec",
+          "relationship": "implements",
+          "reviewedDigest": "sha256:0ce67a8deccb8cd8fda845dfe776459e357583aedaa4cb3f989550e43a70938d"
+        }
+      ],
+      "dependencyReview": null
+    },
+    {
+      "@id": "urn:semantic-etl:bibs",
+      "@type": "Implementation",
+      "repository": {
+        "@id": "urn:semantic-etl:repo:BIBS"
+      },
+      "files": [
+        "LICENSE",
+        "src/",
+        "vendor/"
+      ],
+      "digest": "sha256:fae9bc2ac949d503faa3c152f848193dcfb13663a1c3ce9f4397761f50268ffe",
+      "authority": "Level 4",
+      "dependsOn": [],
+      "dependencyReview": null
+    },
+    {
+      "@id": "urn:semantic-etl:nsc-gen",
+      "@type": "Implementation",
+      "repository": {
+        "@id": "urn:semantic-etl:repo:cism2nsc"
+      },
+      "files": [
+        "LICENSE",
+        "src/",
+        "vendor/"
+      ],
+      "digest": "sha256:59f0566ea6f0353e59f77ce6678d3958ee44f73d330b4f02b0980d00d15bd47b",
+      "authority": "Level 4",
+      "dependsOn": [
+        {
+          "@id": "urn:semantic-etl:nsc-validator",
+          "reviewedDigest": "sha256:cd19a6e8589754aa86b09064678a3886cd466b0401380812b0e50adf1c6abca5",
+          "copyAt": "vendor/nsc-validator/",
+          "vendoredDigest": "sha256:cd19a6e8589754aa86b09064678a3886cd466b0401380812b0e50adf1c6abca5"
+        },
+        {
+          "@id": "urn:semantic-etl:bibs",
+          "reviewedDigest": "sha256:fae9bc2ac949d503faa3c152f848193dcfb13663a1c3ce9f4397761f50268ffe",
+          "copyAt": "vendor/bibss/",
+          "vendoredDigest": "sha256:fae9bc2ac949d503faa3c152f848193dcfb13663a1c3ce9f4397761f50268ffe"
+        }
+      ],
+      "dependencyReview": null
+    },
+    {
+      "@id": "urn:semantic-etl:sdd-spec",
+      "@type": "Specification",
+      "repository": {
+        "@id": "urn:semantic-etl:repo:SemanticDataDictionary"
+      },
+      "files": [
+        "spec/sdd-service.md"
+      ],
+      "format": "text/markdown",
+      "digest": "sha256:a777449b88399a1b6c3c5c499546e6b5c322b6547486c2604e8d00df162f058c",
+      "authority": "Governs SemanticDataDictionary's service (level 3)",
+      "dependsOn": [
+        {
+          "@id": "urn:semantic-etl:nsc-spec",
+          "reviewedDigest": "sha256:03370e7b3001515b15d0f3dbef7a9c0edd9b1c958ec467f555873aa3068c8524"
+        },
+        {
+          "@id": "urn:semantic-etl:nsc-validator",
+          "reviewedDigest": "sha256:5dd3d6289c24923857dceb0ce30a9851a68dcaa70540b20300da792513b1588b"
+        }
+      ],
+      "dependencyReview": null
+    },
+    {
+      "@id": "urn:semantic-etl:sdd-operator-spec",
+      "@type": "Specification",
+      "repository": {
+        "@id": "urn:semantic-etl:repo:SemanticDataDictionary"
+      },
+      "files": [
+        "spec/sdd-operator.md"
+      ],
+      "format": "text/markdown",
+      "digest": "sha256:75f13fe4ede6ab48067aa260edea56fd284789fc52cd7088e06dffb4cca7ac04",
+      "authority": "Governs what a person sees and does in SemanticDataDictionary (level 3)",
+      "dependsOn": [
+        {
+          "@id": "urn:semantic-etl:sdd-spec",
+          "reviewedDigest": "sha256:06d5ffdb2b087a5f0a3b03db10ae269739cceb4f441533240de5a3da3515532f"
+        }
+      ],
+      "dependencyReview": null
+    },
+    {
+      "@id": "urn:semantic-etl:sdd-replay-engines",
+      "@type": "Implementation",
+      "repository": {
+        "@id": "urn:semantic-etl:repo:SemanticDataDictionary"
+      },
+      "files": [
+        "vendor/sdd-v1.2.0/",
+        "vendor/sdd-v2.0.0-rc.2/",
+        "vendor/sdd-v2.0.0/"
+      ],
+      "digest": "sha256:4a26cf62ef7130a078d34994cd571bf56459d590a9df712540664c9a67f267d2",
+      "authority": "Level 4. Frozen copies of earlier SDD releases, kept to replay old files",
+      "dependsOn": [
+        {
+          "@id": "urn:semantic-etl:nsc-validator",
+          "reviewedDigest": "sha256:e846a5fb5d135d283f2223aa8ec33f2cc2dd2cadb5f72082528f1f8d2a46a343",
+          "copyAt": "vendor/sdd-v2.0.0-rc.2/vendor/nsc/",
+          "vendoredDigest": "sha256:e846a5fb5d135d283f2223aa8ec33f2cc2dd2cadb5f72082528f1f8d2a46a343"
+        },
+        {
+          "@id": "urn:semantic-etl:nsc-validator",
+          "reviewedDigest": "sha256:e846a5fb5d135d283f2223aa8ec33f2cc2dd2cadb5f72082528f1f8d2a46a343",
+          "copyAt": "vendor/sdd-v2.0.0/vendor/nsc/",
+          "vendoredDigest": "sha256:e846a5fb5d135d283f2223aa8ec33f2cc2dd2cadb5f72082528f1f8d2a46a343"
+        }
+      ],
+      "dependencyReview": null
+    },
+    {
+      "@id": "urn:semantic-etl:sdd-test-generator",
+      "@type": "Implementation",
+      "repository": {
+        "@id": "urn:semantic-etl:repo:SemanticDataDictionary"
+      },
+      "files": [
+        "vendor/nsc-gen/"
+      ],
+      "digest": "sha256:48e85af2692273aa4ed0d629cc544bb6378d6193fa8d2b80954d4984326e4fb1",
+      "authority": "Level 4. Used by SDD's tests only",
+      "dependsOn": [
+        {
+          "@id": "urn:semantic-etl:nsc-gen",
+          "reviewedDigest": "sha256:b5aa07041322e0deb95de3f7418284c3c85b2e9952e96e6cff3e2c99755de511",
+          "copyAt": "vendor/nsc-gen/",
+          "vendoredDigest": "sha256:b5aa07041322e0deb95de3f7418284c3c85b2e9952e96e6cff3e2c99755de511"
+        },
+        {
+          "@id": "urn:semantic-etl:nsc-validator",
+          "reviewedDigest": "sha256:5dd3d6289c24923857dceb0ce30a9851a68dcaa70540b20300da792513b1588b",
+          "copyAt": "vendor/nsc-gen/vendor/nsc-validator/",
+          "vendoredDigest": "sha256:5dd3d6289c24923857dceb0ce30a9851a68dcaa70540b20300da792513b1588b"
+        }
+      ],
+      "dependencyReview": null
+    },
+    {
+      "@id": "urn:semantic-etl:sdd",
+      "@type": "Implementation",
+      "repository": {
+        "@id": "urn:semantic-etl:repo:SemanticDataDictionary"
+      },
+      "files": [
+        "LICENSE",
+        "context/",
+        "ontology/",
+        "schemas/",
+        "shapes/",
+        "site/",
+        "spec/prompt-template-v3.txt",
+        "spec/prompt-template-v4.txt",
+        "src/cli/",
+        "src/core/",
+        "vendor/atlassian/",
+        "vendor/edge-project-store/",
+        "vendor/nsc/"
+      ],
+      "digest": "sha256:90cac633d45fad204fc5ec0fe583deeb3069b2afbff7872ec4222f8ee9096b08",
+      "authority": "Level 4",
+      "dependsOn": [
+        {
+          "@id": "urn:semantic-etl:sdd-spec",
+          "relationship": "implements",
+          "reviewedDigest": "sha256:a777449b88399a1b6c3c5c499546e6b5c322b6547486c2604e8d00df162f058c"
+        },
+        {
+          "@id": "urn:semantic-etl:sdd-operator-spec",
+          "relationship": "implements",
+          "reviewedDigest": "sha256:75f13fe4ede6ab48067aa260edea56fd284789fc52cd7088e06dffb4cca7ac04"
+        },
+        {
+          "@id": "urn:semantic-etl:nsc-spec",
+          "reviewedDigest": "sha256:03370e7b3001515b15d0f3dbef7a9c0edd9b1c958ec467f555873aa3068c8524"
+        },
+        {
+          "@id": "urn:semantic-etl:nsc-validator",
+          "reviewedDigest": "sha256:cd19a6e8589754aa86b09064678a3886cd466b0401380812b0e50adf1c6abca5",
+          "copyAt": "vendor/nsc/",
+          "vendoredDigest": "sha256:cd19a6e8589754aa86b09064678a3886cd466b0401380812b0e50adf1c6abca5"
+        },
+        {
+          "@id": "urn:semantic-etl:sdd-replay-engines",
+          "reviewedDigest": "sha256:4a26cf62ef7130a078d34994cd571bf56459d590a9df712540664c9a67f267d2"
+        }
+      ],
+      "dependencyReview": {
+        "reviewer": "LLM separate pass (Claude Opus 5.6)",
+        "date": "2026-12-31",
+        "artifactDigest": "sha256:90cac633d45fad204fc5ec0fe583deeb3069b2afbff7872ec4222f8ee9096b08",
+        "examined": "Imports, src/core/nsc.mjs, and specification rules R-S25 to R-S31, section 11, OS-8 and OS-9. Not the browser scenes.",
+        "found": [
+          {
+            "@id": "urn:semantic-etl:sdd-spec",
+            "digest": "sha256:a777449b88399a1b6c3c5c499546e6b5c322b6547486c2604e8d00df162f058c"
+          },
+          {
+            "@id": "urn:semantic-etl:sdd-operator-spec",
+            "digest": "sha256:75f13fe4ede6ab48067aa260edea56fd284789fc52cd7088e06dffb4cca7ac04"
+          },
+          {
+            "@id": "urn:semantic-etl:nsc-spec",
+            "digest": "sha256:0ce67a8deccb8cd8fda845dfe776459e357583aedaa4cb3f989550e43a70938d"
+          },
+          {
+            "@id": "urn:semantic-etl:nsc-validator",
+            "digest": "sha256:cd19a6e8589754aa86b09064678a3886cd466b0401380812b0e50adf1c6abca5"
+          },
+          {
+            "@id": "urn:semantic-etl:sdd-replay-engines",
+            "digest": "sha256:4a26cf62ef7130a078d34994cd571bf56459d590a9df712540664c9a67f267d2"
+          }
+        ],
+        "remainingUncertainty": "Material: saved SDD v3.0.0 work does not survive the change. See the Change Set."
+      }
+    }
+  ],
+  "protectedCommitments": [
+    {
+      "@id": "urn:semantic-etl:commitment:standalone-services",
+      "heldBy": {
+        "@id": "urn:semantic-etl:constitution"
+      },
+      "digest": "sha256:00532e08a358dff0572fde32c6839411c3b2387016f99ecd11b715d14687eccd",
+      "interpretedBy": []
+    },
+    {
+      "@id": "urn:semantic-etl:commitment:edge-canonical",
+      "heldBy": {
+        "@id": "urn:semantic-etl:constitution"
+      },
+      "digest": "sha256:e81fb66cfbabb831ba915bf778787af0dae01f3ae5dc81f75b7543ca303e431e",
+      "interpretedBy": []
+    }
+  ],
+  "exceptions": [
+    {
+      "@id": "urn:semantic-etl:exception:replay-engines",
+      "check": "dependency-currency",
+      "dependent": {
+        "@id": "urn:semantic-etl:sdd-replay-engines",
+        "digest": "sha256:4a26cf62ef7130a078d34994cd571bf56459d590a9df712540664c9a67f267d2"
+      },
+      "dependsOn": {
+        "@id": "urn:semantic-etl:nsc-validator",
+        "digest": "sha256:cd19a6e8589754aa86b09064678a3886cd466b0401380812b0e50adf1c6abca5"
+      },
+      "reason": "Frozen on purpose: these engines must behave as the old releases did.",
+      "approvingDecision": {
+        "@id": "urn:semantic-etl:change:CS-000"
+      },
+      "expires": null
+    },
+    {
+      "@id": "urn:semantic-etl:exception:test-generator",
+      "check": "dependency-currency",
+      "dependent": {
+        "@id": "urn:semantic-etl:sdd-test-generator",
+        "digest": "sha256:48e85af2692273aa4ed0d629cc544bb6378d6193fa8d2b80954d4984326e4fb1"
+      },
+      "dependsOn": {
+        "@id": "urn:semantic-etl:nsc-gen",
+        "digest": "sha256:59f0566ea6f0353e59f77ce6678d3958ee44f73d330b4f02b0980d00d15bd47b"
+      },
+      "reason": "Older NSC-GEN used only by SDD's property tests.",
+      "approvingDecision": {
+        "@id": "urn:semantic-etl:change:CS-000"
+      },
+      "expires": null
+    },
+    {
+      "@id": "urn:semantic-etl:exception:test-generator-validator",
+      "check": "dependency-currency",
+      "dependent": {
+        "@id": "urn:semantic-etl:sdd-test-generator",
+        "digest": "sha256:48e85af2692273aa4ed0d629cc544bb6378d6193fa8d2b80954d4984326e4fb1"
+      },
+      "dependsOn": {
+        "@id": "urn:semantic-etl:nsc-validator",
+        "digest": "sha256:cd19a6e8589754aa86b09064678a3886cd466b0401380812b0e50adf1c6abca5"
+      },
+      "reason": "The validator inside that older NSC-GEN.",
+      "approvingDecision": {
+        "@id": "urn:semantic-etl:change:CS-000"
+      },
+      "expires": null
+    },
+    {
+      "@id": "urn:semantic-etl:exception:sdd-spec-nsc-spec-2",
+      "check": "dependency-currency",
+      "dependent": {
+        "@id": "urn:semantic-etl:sdd-spec",
+        "digest": "sha256:a777449b88399a1b6c3c5c499546e6b5c322b6547486c2604e8d00df162f058c"
+      },
+      "dependsOn": {
+        "@id": "urn:semantic-etl:nsc-spec",
+        "digest": "sha256:0ce67a8deccb8cd8fda845dfe776459e357583aedaa4cb3f989550e43a70938d"
+      },
+      "reason": "Last reviewed against NSC-VAL v0.3.2. SDD does not read version 1.1 contracts yet, which is where v0.4 adds most.",
+      "approvingDecision": {
+        "@id": "urn:semantic-etl:change:CS-001"
+      },
+      "expires": null
+    },
+    {
+      "@id": "urn:semantic-etl:exception:sdd-nsc-spec-2",
+      "check": "dependency-currency",
+      "dependent": {
+        "@id": "urn:semantic-etl:sdd",
+        "digest": "sha256:90cac633d45fad204fc5ec0fe583deeb3069b2afbff7872ec4222f8ee9096b08"
+      },
+      "dependsOn": {
+        "@id": "urn:semantic-etl:nsc-spec",
+        "digest": "sha256:0ce67a8deccb8cd8fda845dfe776459e357583aedaa4cb3f989550e43a70938d"
+      },
+      "reason": "Last reviewed against NSC-VAL v0.3.2. SDD does not read version 1.1 contracts yet, which is where v0.4 adds most.",
+      "approvingDecision": {
+        "@id": "urn:semantic-etl:change:CS-001"
+      },
+      "expires": null
+    },
+    {
+      "@id": "urn:semantic-etl:exception:sdd-spec-validator-2",
+      "check": "dependency-currency",
+      "dependent": {
+        "@id": "urn:semantic-etl:sdd-spec",
+        "digest": "sha256:a777449b88399a1b6c3c5c499546e6b5c322b6547486c2604e8d00df162f058c"
+      },
+      "dependsOn": {
+        "@id": "urn:semantic-etl:nsc-validator",
+        "digest": "sha256:cd19a6e8589754aa86b09064678a3886cd466b0401380812b0e50adf1c6abca5"
+      },
+      "reason": "The specification names the new build, but its review found statements that are still wrong.",
+      "approvingDecision": {
+        "@id": "urn:semantic-etl:change:CS-001"
+      },
+      "expires": null
+    },
+    {
+      "@id": "urn:semantic-etl:exception:operator-spec",
+      "check": "dependency-currency",
+      "dependent": {
+        "@id": "urn:semantic-etl:sdd-operator-spec",
+        "digest": "sha256:75f13fe4ede6ab48067aa260edea56fd284789fc52cd7088e06dffb4cca7ac04"
+      },
+      "dependsOn": {
+        "@id": "urn:semantic-etl:sdd-spec",
+        "digest": "sha256:a777449b88399a1b6c3c5c499546e6b5c322b6547486c2604e8d00df162f058c"
+      },
+      "reason": "Not reviewed against the changed specification.",
+      "approvingDecision": {
+        "@id": "urn:semantic-etl:change:CS-001"
+      },
+      "expires": null
+    }
+  ],
+  "incompleteDependencyInformation": [
+    "Only the dependencies listed here have been looked for. No artifact has a dependency review unless one is recorded.",
+    "SemanticDataDictionary also contains a copy of edge-project-store, whose repository is not part of this configuration.",
+    "BIBS and cism2nsc have specifications that are not registered yet.",
+    "SDD also reads NSC-GEN's extension format, so sdd and sdd-spec depend on nsc-gen. That is not recorded as a dependency yet."
+  ]
+}

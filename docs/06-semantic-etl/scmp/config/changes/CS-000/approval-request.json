@@ -1,0 +1,191 @@
+{
+  "form": "configuration approval",
+  "checkpoint": "H1",
+  "changeSet": "urn:semantic-etl:change:CS-000",
+  "base": null,
+  "baseNote": "There is no base. This is the initial configuration.",
+  "candidateManifest": "sha256:894f2289689e2393a806bf9e330509bf3727a981525aa3c72c734ccc0ba147be",
+  "validationResults": "sha256:3a095e5b1469f681cec35363cd5478fb37abdf29488f1322702d785ec82b8e13",
+  "reservedItems": [
+    {
+      "kind": "control-artifact",
+      "@id": "urn:scmp:SCMP-01",
+      "digest": "sha256:f57359359070ebf9c327ef78e914c4c0c8d6e9d5d66f2910125c046d401fb0b1"
+    },
+    {
+      "kind": "control-artifact",
+      "@id": "urn:semantic-etl:constitution",
+      "digest": "sha256:f4d84ef684b2e4d399555162bf77aaa6ef11e2b4cea1f83f789a0686d12b40a9"
+    },
+    {
+      "kind": "control-artifact",
+      "@id": "urn:semantic-etl:policy",
+      "digest": "sha256:ed6eff3577257abf0f9c649feec72014d1e80ac0bb1486a4f83702d37c0949c0"
+    },
+    {
+      "kind": "control-artifact",
+      "@id": "urn:semantic-etl:validator:scmp-check",
+      "digest": "sha256:dec2bc9a16a076005b59f191a3127a35b38b5984f3e1bd3392c1a2c095f0cad6"
+    },
+    {
+      "kind": "protected-commitment",
+      "@id": "urn:semantic-etl:commitment:standalone-services",
+      "digest": "sha256:00532e08a358dff0572fde32c6839411c3b2387016f99ecd11b715d14687eccd"
+    },
+    {
+      "kind": "protected-commitment",
+      "@id": "urn:semantic-etl:commitment:edge-canonical",
+      "digest": "sha256:e81fb66cfbabb831ba915bf778787af0dae01f3ae5dc81f75b7543ca303e431e"
+    },
+    {
+      "kind": "exception",
+      "@id": "urn:semantic-etl:exception:replay-engines",
+      "check": "dependency-currency",
+      "dependent": {
+        "@id": "urn:semantic-etl:sdd-replay-engines",
+        "digest": "sha256:4a26cf62ef7130a078d34994cd571bf56459d590a9df712540664c9a67f267d2"
+      },
+      "dependsOn": {
+        "@id": "urn:semantic-etl:nsc-validator",
+        "digest": "sha256:cd19a6e8589754aa86b09064678a3886cd466b0401380812b0e50adf1c6abca5"
+      },
+      "reason": "Frozen on purpose: these engines must behave as the old releases did.",
+      "approvingDecision": {
+        "@id": "urn:semantic-etl:change:CS-000"
+      },
+      "expires": null
+    },
+    {
+      "kind": "exception",
+      "@id": "urn:semantic-etl:exception:test-generator",
+      "check": "dependency-currency",
+      "dependent": {
+        "@id": "urn:semantic-etl:sdd-test-generator",
+        "digest": "sha256:48e85af2692273aa4ed0d629cc544bb6378d6193fa8d2b80954d4984326e4fb1"
+      },
+      "dependsOn": {
+        "@id": "urn:semantic-etl:nsc-gen",
+        "digest": "sha256:59f0566ea6f0353e59f77ce6678d3958ee44f73d330b4f02b0980d00d15bd47b"
+      },
+      "reason": "Older NSC-GEN used only by SDD's property tests.",
+      "approvingDecision": {
+        "@id": "urn:semantic-etl:change:CS-000"
+      },
+      "expires": null
+    },
+    {
+      "kind": "exception",
+      "@id": "urn:semantic-etl:exception:test-generator-validator",
+      "check": "dependency-currency",
+      "dependent": {
+        "@id": "urn:semantic-etl:sdd-test-generator",
+        "digest": "sha256:48e85af2692273aa4ed0d629cc544bb6378d6193fa8d2b80954d4984326e4fb1"
+      },
+      "dependsOn": {
+        "@id": "urn:semantic-etl:nsc-validator",
+        "digest": "sha256:cd19a6e8589754aa86b09064678a3886cd466b0401380812b0e50adf1c6abca5"
+      },
+      "reason": "The validator inside that older NSC-GEN.",
+      "approvingDecision": {
+        "@id": "urn:semantic-etl:change:CS-000"
+      },
+      "expires": null
+    },
+    {
+      "kind": "exception",
+      "@id": "urn:semantic-etl:exception:sdd-spec-nsc-spec",
+      "check": "dependency-currency",
+      "dependent": {
+        "@id": "urn:semantic-etl:sdd-spec",
+        "digest": "sha256:06d5ffdb2b087a5f0a3b03db10ae269739cceb4f441533240de5a3da3515532f"
+      },
+      "dependsOn": {
+        "@id": "urn:semantic-etl:nsc-spec",
+        "digest": "sha256:0ce67a8deccb8cd8fda845dfe776459e357583aedaa4cb3f989550e43a70938d"
+      },
+      "reason": "Last reviewed against NSC-VAL v0.3.2. SDD does not read version 1.1 contracts yet, which is where v0.4 adds most.",
+      "approvingDecision": {
+        "@id": "urn:semantic-etl:change:CS-000"
+      },
+      "expires": null
+    },
+    {
+      "kind": "exception",
+      "@id": "urn:semantic-etl:exception:sdd-nsc-spec",
+      "check": "dependency-currency",
+      "dependent": {
+        "@id": "urn:semantic-etl:sdd",
+        "digest": "sha256:a1220a3f02253bca2e1b5c4a1e3e2c87632a0163c01bccdcf6dd8ba6b9faa87f"
+      },
+      "dependsOn": {
+        "@id": "urn:semantic-etl:nsc-spec",
+        "digest": "sha256:0ce67a8deccb8cd8fda845dfe776459e357583aedaa4cb3f989550e43a70938d"
+      },
+      "reason": "Last reviewed against NSC-VAL v0.3.2. SDD does not read version 1.1 contracts yet, which is where v0.4 adds most.",
+      "approvingDecision": {
+        "@id": "urn:semantic-etl:change:CS-000"
+      },
+      "expires": null
+    },
+    {
+      "kind": "exception",
+      "@id": "urn:semantic-etl:exception:sdd-spec-validator",
+      "check": "dependency-currency",
+      "dependent": {
+        "@id": "urn:semantic-etl:sdd-spec",
+        "digest": "sha256:06d5ffdb2b087a5f0a3b03db10ae269739cceb4f441533240de5a3da3515532f"
+      },
+      "dependsOn": {
+        "@id": "urn:semantic-etl:nsc-validator",
+        "digest": "sha256:cd19a6e8589754aa86b09064678a3886cd466b0401380812b0e50adf1c6abca5"
+      },
+      "reason": "SDD's specification names validator build 1.0.0.",
+      "approvingDecision": {
+        "@id": "urn:semantic-etl:change:CS-000"
+      },
+      "expires": null
+    },
+    {
+      "kind": "exception",
+      "@id": "urn:semantic-etl:exception:sdd-validator",
+      "check": "dependency-currency",
+      "dependent": {
+        "@id": "urn:semantic-etl:sdd",
+        "digest": "sha256:a1220a3f02253bca2e1b5c4a1e3e2c87632a0163c01bccdcf6dd8ba6b9faa87f"
+      },
+      "dependsOn": {
+        "@id": "urn:semantic-etl:nsc-validator",
+        "digest": "sha256:cd19a6e8589754aa86b09064678a3886cd466b0401380812b0e50adf1c6abca5"
+      },
+      "reason": "The outdated copy.",
+      "approvingDecision": {
+        "@id": "urn:semantic-etl:change:CS-000"
+      },
+      "expires": null
+    }
+  ],
+  "notApplicable": [
+    {
+      "check": "urn:semantic-etl:check:service-suite",
+      "rule": "urn:semantic-etl:rule:suite-na"
+    },
+    {
+      "check": "urn:semantic-etl:check:semantic",
+      "why": "The Policy applies it to every Change Set after the first."
+    }
+  ],
+  "inferredByClaude": [
+    "The reading of 'extended by instance need': a deployment may add to a service's Edge Canonical core, and the core still works without the addition.",
+    "The rest of the wording that explains both protected commitments (their 'means').",
+    "The rules on which repository or specification is authoritative.",
+    "That a message shown as Aaron's in this project counts as proof, and that GitHub does not.",
+    "No delegation rules: every accepted change waits for one approval from Aaron."
+  ],
+  "uncertainties": [
+    "Only the dependencies listed here have been looked for. No artifact has a dependency review unless one is recorded.",
+    "SemanticDataDictionary also contains a copy of edge-project-store, whose repository is not part of this configuration.",
+    "BIBS and cism2nsc have specifications that are not registered yet.",
+    "SDD also reads NSC-GEN's extension format, so sdd and sdd-spec depend on nsc-gen. That is not recorded as a dependency yet."
+  ],
+  "recommendation": "approve"
+}
