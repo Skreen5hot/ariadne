@@ -8,9 +8,11 @@ It would replace the Graph Pattern Standard v0.3 and PROJECTION v0.2. [Annex 1](
 
 **State.** A draft for review. It is not accepted, and nothing is built from it. MUST, MUST NOT, SHOULD and MAY have their BCP 14 meanings. Rules A1 to A18 and B1 to B11 keep their numbers and subjects from [draft 2](projection-standard-draft-2.md).
 
-## One decision this draft needs
+## Decided: a value about a thing gets its own node
 
-The Graph Pattern Standard lists as settled that an ordinary value sits directly on the record (P-2a). Here, a value about a thing gets its own node (A2). That standard reopens a settled decision only for a failure, an ontological inconsistency or an unmet approved question. The ground offered here is loss of accepted meaning:
+Aaron chose this on January 1, 2027.
+
+The Graph Pattern Standard lists as settled that an ordinary value sits directly on the record (P-2a). Here, a value about a thing gets its own node (A2). That standard reopens a settled decision only for a failure, an ontological inconsistency or an unmet approved question. The ground here is loss of accepted meaning:
 
 - The dictionary format it was written for (`sddVersion` 2) could not say which thing a value is about. Format 4 says it for every field, and says whether the value *designates*, *describes* or *prescribes* that thing.
 - A literal placed on the record has nowhere to hold either fact. A cost center code on an organization record would read as a fact about the record.
