@@ -88,10 +88,12 @@ CCO's own value properties MUST NOT be used. In 2.2 they are deprecated, and the
 | Any other scalar | Text (`xsd:string`), with no language tag |
 | `object`, `binary` | Not written. Reported as `kind-not-covered` |
 
-- **A8. Written form.** A value already valid for its type MUST be written exactly as the source wrote it, so `007` and `12.50` survive. Otherwise the same value is written in a valid form: booleans as `true` or `false`, and a number with an exponent in full digits, with no digit dropped and no zero added beyond those the exponent needs. `1e3` becomes `1000`. An exponent above 1,000 or below -1,000 is not expanded. The value is then handled by A9 with the code `number-too-long`.
+- **A8. Written form.** A value already valid for its type MUST be written exactly as the source wrote it, so `12.50` survives. Otherwise the same value is written in a valid form. This happens only for JSON numbers, because a number in text is accepted only in a form that is already valid ([NSC revision](../source-contract/NSC-revision-draft-1.md), N5). `1.0` in an integer field becomes `1`, and a number with an exponent is written in full digits, with no digit dropped and no zero added beyond those the exponent needs. `1e3` becomes `1000`. An exponent above 1,000 or below -1,000 is not expanded. The value is then handled by A9 with the code `number-too-long`.
 - **A9. As written.** No value is removed. Two kinds of text are not accepted values: a *misfit* in the Executor's result, and text that the mapping lists as a null equivalent. Each gives `V` *as-written field property* text · `V` *in record* `R`. It has no class, no role and no thing, and it is also reported. Null equivalents are compared with the exact text.
 - **A10. Conflicts.** Conflicting values MUST all be written, each on the node for the place that stated it. The contract's collision policy has already decided whether the records survive.
 - **A23. Lists.** Each value in a list gets its own node. Its position is kept in `trace.json`. An empty position gives nothing, and the others are not renumbered.
+- **A27. Supplied by the contract.** A value that the contract put in place of an absent one (NSC revision, N20) is not the source's claim. It is not written, and is reported as `supplied-by-contract`.
+- **A28. Units.** When the contract states a unit for a field, each of its values is also reported as `unit-not-written`, with the unit's text. A reader MUST NOT show such a value as a complete measurement.
 - **A24. Text RDF cannot hold.** An unpaired surrogate from a JSON escape is not valid in RDF. The value is reported as `not-representable`, in its escaped form.
 
 ### What is never written
@@ -137,7 +139,7 @@ uuid  = uuid5(space, the array below as RFC 8785 JSON, in UTF-8)
 | `graph.nq` | The claims graph and the vocabulary graph |
 | `trace.json` | For each `R`, `V`, `O` and relation: the mapping behind it, its place and position, and any limitation recorded on that mapping |
 | `report.json` | One row for every item withheld or kept only as written: code, key, place, and value or reason where there is one |
-| `manifest.json` | Digest of every input, the extract digest, both graph names, source system, reading time, version of this standard, and for each field its property, name, entity, kind and whether it can hold several values, or that the contract does not say |
+| `manifest.json` | Digest of every input, the extract digest, both graph names, source system, reading time, version of this standard, and for each field its property, name, entity, kind and whether it can hold several values |
 
 - **A25. Graphs.** Every statement is in a named graph. The vocabulary graph depends only on the contract. For every non-reference field it declares both properties as `owl:DatatypeProperty`, each with the field's name as its label, makes the as-written one a subproperty of *as written*, and declares *in record* as `owl:ObjectProperty`. It states no domain or range.
 - **A17. Same inputs, same bytes,** in a browser and in Node.js. `graph.nq` is canonical N-Quads: UTF-8, one space between terms, no type on plain text, only the escapes `\"`, `\\`, `\n`, `\r` and `\uXXXX` for other control characters, no duplicates, lines sorted by byte, and a final line end. The JSON files are RFC 8785, with list entries sorted by their own RFC 8785 text. No output holds a build time, a duration or a file path.
@@ -156,6 +158,7 @@ uuid  = uuid5(space, the array below as RFC 8785 JSON, in UTF-8)
 | `target-not-mapped` | The reference's target entity has no accepted mapping |
 | `rejected`, `conflict` | The Executor rejected the match, or found a collision |
 | `kind-not-covered`, `not-representable` | A7, A24 |
+| `supplied-by-contract`, `unit-not-written` | A27, A28 |
 | `term-deprecated` | See Terms |
 
 The report says what the projection did. It is never evidence that something ended.
@@ -173,7 +176,7 @@ The property graph is a view for developers. It answers "what holds now?" for on
 - **B1. Inputs.** Part A's graphs and manifests, the Relational view's output and its date, a label list for classes and relations, and optionally an identity view. It MUST NOT read source files.
 - **B2. Nodes.** One for each thing in the claims, labelled with its classes. Records, values and roles are not nodes.
 - **B3. Edges.** Only relations that the Relational view shows as accepted and current. A recorded, contested, lapsed or ended claim gives no edge. An edge keeps its start date, and says which participants it omits when it simplifies a larger event.
-- **B4. Properties.** A field's value sits on the thing it is about, under the field's name. If two fields would share a name on one node, both are prefixed with their entity's name. A field that the manifest says can hold several values is always an array, in source order, even with one value. If the contract does not state how many, it is an array only when there are several.
+- **B4. Properties.** A field's value sits on the thing it is about, under the field's name. If two fields would share a name on one node, both are prefixed with their entity's name. A field that the manifest says can hold several values is always an array, in source order, even with one value.
 - **B5. Properties are claims.** They mean "a source says so", because no admission rule covers plain values yet. For each source, field and thing, the values of the latest reading that stated any accepted value count. A newer reading with no value, a null, or only as-written text changes nothing. Earlier values stay in the evidence file. Latest is by the manifest's reading time, never by file order.
 - **B6. Conflicts.** When places in that reading disagree, or sources disagree about a matched thing, the property is left out and its name is listed in `_conflicts`. No winner is picked. All the values are in the evidence file. Numbers are compared by value, so `12.5` and `12.50` agree. The form from the first place in byte order of record name is shown.
 - **B7. Matched things.** Things appear as one node only when the entity resolution service matched them. The node lists the nodes it stands for. The RDF is not changed. A pair the identity view does not mention stays separate.
@@ -231,7 +234,7 @@ The scripts cover only this example and are not the services. They treat every c
 
 ## What this does not cover
 
-- **Units.** CCO's *uses measurement unit* still has *Information Bearing Entity* as its domain in 2.2, so a value node cannot use it consistently. NSC also has no place to state a unit. Both need an answer first.
+- **Units.** CCO's *uses measurement unit* still has *Information Bearing Entity* as its domain in 2.2, so a value node cannot use it consistently. The [NSC revision](../source-contract/NSC-revision-draft-1.md) lets a contract state one, and until CCO has a consistent way, the value is reported as incomplete (A28).
 - **Relations between two things when neither is the record's own.** The SDD has no place for them.
 - **Following an `X` over time.** It gets a new name in each extract. Use a reference, or entity resolution.
 - **Classes from values, acts behind references, time regions.** These need new SDD fields (Annex 1, X-1, X-3, X-4).
@@ -243,7 +246,7 @@ The scripts cover only this example and are not the services. They treat every c
 | --- | --- |
 | SDD ADR-010 and the delivery plan | They give this step to an RML engine. Our Projector does it |
 | SDD | Complete the ruled move to CCO 2.2, and retire PROJECTION v0.2 when this is accepted |
-| NSC | A place to state a unit, in the revision already planned |
+| NSC | The [revision, draft 1](../source-contract/NSC-revision-draft-1.md), which A8, A27 and A28 rely on |
 | EPS | Keep every earlier graph, trace, report and manifest (A26) |
 | Semantic publication profile | It reads this property graph and does not build its own |
 
@@ -277,7 +280,7 @@ The scripts cover only this example and are not the services. They treat every c
 | G-7 Canonical output | Kept | A17 |
 | G-8 One named graph per extract, with a manifest | Changed | A14, A25, A26. A new mapping of one extract gives a new graph |
 | G-9 Checks before projecting | Changed | A18 keeps the pairing checks. Range checks are not repeated (A19), because SDD's R-S35 now makes them on the finished SDD |
-| Loss report | Kept | Report codes. `incomplete:unit` waits until a contract can state a unit |
+| Loss report | Kept | Report codes. `incomplete:unit` is now `unit-not-written` (A28) |
 
 ### Graph Pattern Standard v0.3: patterns and decisions
 

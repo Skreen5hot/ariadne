@@ -104,6 +104,8 @@ The Executor refuses before writing any result. `EXE-04` names every undefined u
 
 ## What NSC must settle
 
+> The [NSC revision, draft 1](../source-contract/NSC-revision-draft-1.md) (January 1, 2027) proposes an answer to every row below. The next Executor draft follows it. Until it is accepted, this table stands.
+
 The specification says profiles support all 17 operations, but it defines what an operation accepts and yields, not always how it runs. Two implementations could follow it and differ.
 
 | Gap | Until NSC settles it |

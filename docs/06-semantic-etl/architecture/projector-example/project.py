@@ -33,7 +33,7 @@ def build(name, mapping_file):
         st = o['states'][k.split('.')[1]]; return [] if isinstance(st, str) else [v for v in st if v not in maps[k]['nullEquivalents']]
     def thing(S, t, eid, o): return mint('other-thing', ext, S, t, [[k, accepted(k, o)] for k in sorted(maps) if maps[k].get('about') == t and maps[k]['owner'] == eid])
     in_record = 'https://skreen5hot.github.io/SemanticDataDictionary/ns/projection#inRecord'
-    fields = [dict(entity=e['name'], key=a['id'], kind=a['value']['kind'], name=a['name'], property=prop(a['id']), several=a['cardinality']['max'] != 1 if 'cardinality' in a else None) for e in c['entities'] for a in e['attributes'] if a['value']['kind'] != 'reference']
+    fields = [dict(entity=e['name'], key=a['id'], kind=a['value']['kind'], name=a['name'], property=prop(a['id']), several=a['value']['cardinality']['max'] != 1) for e in c['entities'] for a in e['attributes'] if a['value']['kind'] != 'reference']
     for f in fields:  # A25: the vocabulary depends on the contract alone
         for P_ in (prop(f['key']), as_written(f['key'])): q(P_, RDF+'type', OWL+'DatatypeProperty', vocab); q(P_, RDFS+'label', lit(f['name']), vocab)
         q(as_written(f['key']), RDFS+'subPropertyOf', NS+'vocab/asWritten', vocab)
