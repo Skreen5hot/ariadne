@@ -1,4 +1,4 @@
-"""Worked example for the property graph part of the projection standard, draft 1. It reads the RDF and nothing else,
+"""Worked example for the property graph part of the projection standard, draft 3. It reads the RDF and nothing else,
 except names for the classes and relations, and an edge list standing in for the Relational view's output.
 For the example, every relation claimed in the graph is treated as accepted and current."""
 import json, pathlib, re, sys
@@ -9,13 +9,13 @@ CLASS = {C+'ont00000037': 'Observation', C+'ont00000569': 'Sensor', O+'BFO_00000
 EDGE = {O+'BFO_0000057': 'HAS_PARTICIPANT', O+'BFO_0000171': 'LOCATED_IN'}
 ABOUT, ROLES, IN = C+'ont00001808', {C+'ont00001916', C+'ont00001982', C+'ont00001942'}, 'https://skreen5hot.github.io/SemanticDataDictionary/ns/projection#inRecord'
 def run():
-    Q = []
+    Q = []; man = json.loads((D/'manifest.json').read_text()); many = {f['property'] for f in man['fields'] if f['several']}; assert not many, 'lists are not covered by this example'
     for line in (D/'graph.nq').read_text().splitlines():
         s, p, o, g = re.fullmatch(r'<([^>]*)> <([^>]*)> (<[^>]*>|"(?:[^"\\]|\\.)*"(?:\^\^<[^>]*>)?) <([^>]*)> \.', line).groups()
         if o[0] == '<': o = (o[1:-1], None)
         else: t, dt = re.fullmatch(r'("(?:[^"\\]|\\.)*")(?:\^\^<([^>]*)>)?', o).groups(); o = (json.loads(t), dt or X+'string')
         Q.append((s, p, o, g))
-    field = {s: o[0] for s, p, o, g in Q if p == LABEL and g.endswith('vocabulary')}
+    field = {s: o[0] for s, p, o, g in Q if p == LABEL and g == man['vocabulary']}
     raw = {s for s, p, o, g in Q if o[0].endswith('/vocab/asWritten')}
     typ = {}; [typ.setdefault(s, set()).add(o[0]) for s, p, o, g in Q if p == TYPE]
     node = {n for n, t in typ.items() if t & set(CLASS)}; about = {s: o[0] for s, p, o, g in Q if p == ABOUT}
@@ -44,7 +44,7 @@ def run():
     edges = [dict(id=f'e{k}', type=EDGE[p], **{'from': s, 'to': o[0]}, evidence=[dict(subject=s, predicate=p, object=o[0], graph=g)]) for k, (s, p, o, g) in enumerate(sorted(q for q in Q if q[1] in EDGE), 1)]
     out = {}
     for i, (s, p, o, g) in enumerate(Q):
-        if i in used or p in EDGE or (p == TYPE and s in node) or g.endswith('vocabulary'): continue
+        if i in used or p in EDGE or (p == TYPE and s in node) or g == man['vocabulary']: continue
         k = 'record nodes' if s in about else 'role nodes' if O+'BFO_0000023' in typ.get(s, ()) or p == O+'BFO_0000196' else 'value nodes'; out[k] = out.get(k, 0) + 1
     dump = lambda x: '[\n' + ',\n'.join(json.dumps(i, ensure_ascii=False) for i in x) + '\n]\n'
     return {'nodes.json': dump(nodes), 'edges.json': dump(edges), 'evidence.json': dump(ev), 'left-out.json': json.dumps(out, indent=1) + '\n'}

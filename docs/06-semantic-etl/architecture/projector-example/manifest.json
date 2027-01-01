@@ -1,11 +1,1 @@
-{
- "contract": "85838e30d9c5ccb91153f8a0c130e877cb769e27b60eb642ebf2a45a3e33e4c0",
- "contractId": "nsc:fixture-readings",
- "extractComplete": true,
- "graph": "https://example.org/semantic-etl/graph/01108132-d086-5a19-bf87-a0126dd1f633",
- "mapping": "5ed3c69230f6d31f67298fe60719545e032b9453579aee1a6d856ec9ef2c6d8d",
- "readAt": "2026-12-31T00:00:00Z",
- "source": "c46bfc1865d292c7833b03873732f9c80a38e287bff77da153967915d91d7d24",
- "sourceSystem": "invented",
- "standard": "projection-standard/draft-1"
-}
+{"artifacts":[{"id":"art:readings","sha256":"c46bfc1865d292c7833b03873732f9c80a38e287bff77da153967915d91d7d24"}],"contract":"85838e30d9c5ccb91153f8a0c130e877cb769e27b60eb642ebf2a45a3e33e4c0","contractId":"nsc:fixture-readings","executorResult":"7c25e097daa135a5ce48a691c4febd0126ea766c3d632e19c8a19edf1c731242","extract":"768e7d16e822ad29df0a31fb7e0aa537b3c7fb2a485e321af21366edc7fe0edd","fields":[{"entity":"reading","key":"att:reading.id","kind":"string","name":"reading_id","property":"https://example.org/semantic-etl/p/703539a7-47ed-5f3b-a971-f661ec5f2cff","several":null},{"entity":"reading","key":"att:reading.note","kind":"string","name":"note","property":"https://example.org/semantic-etl/p/f51fc8a1-697a-556d-a419-58c3ec4fe5e1","several":null},{"entity":"reading","key":"att:reading.taken","kind":"date","name":"taken_on","property":"https://example.org/semantic-etl/p/a7018d33-52dc-5dc5-9bf9-15e8fa96fd40","several":null},{"entity":"reading","key":"att:reading.value","kind":"decimal","name":"value","property":"https://example.org/semantic-etl/p/8da03c3e-5320-59ef-a614-01ee99a02427","several":null},{"entity":"sensor","key":"att:sensor.code","kind":"string","name":"sensor","property":"https://example.org/semantic-etl/p/250917eb-a097-551f-bf81-bb9201b516ab","several":null},{"entity":"sensor","key":"att:sensor.site","kind":"string","name":"site","property":"https://example.org/semantic-etl/p/0fd4825f-846e-5cf8-a135-ba1084960821","several":null}],"graph":"https://example.org/semantic-etl/graph/c8f44068-e06b-5785-bb30-5a2123b25ab4","mapping":"5ed3c69230f6d31f67298fe60719545e032b9453579aee1a6d856ec9ef2c6d8d","readAt":"2026-12-31T00:00:00Z","sourceSystem":"invented","standard":"projection-standard/draft-3","vocabulary":"https://example.org/semantic-etl/graph/4218b666-256f-5c0b-a016-54430cce0b25"}

@@ -1,5 +1,7 @@
 # Projection standard (draft 2)
 
+> Replaced by [draft 3](projection-standard-draft-3.md) on January 1, 2027. Kept as history. The example files now follow draft 3.
+
 Dec 31, 2026 · Aaron Damiano
 
 This is the one standard for turning source records into graphs. **Part A** writes what a source says as RDF claims. **Part B** builds a property graph from that RDF, as the standard way for developers to use the data. RDF stays the source of truth, and nothing is ever written back from the property graph.

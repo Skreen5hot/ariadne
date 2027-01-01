@@ -8,7 +8,7 @@ Working directory of the project that designs a general, realist Semantic ETL pi
 | --- | --- | --- |
 | [`scmp/`](scmp/) | SCMP-01 v0.4.0, the protocol for changing specifications, and its [configuration](scmp/config/README.md) for this pipeline | In force since 2026-12-31. `scmp/config/CURRENT` names the accepted Manifest |
 | [`alignment/`](alignment/) | The [alignment map](alignment/specification-alignment-map.md) of every specification involved, and Change Set CS-002 | CS-002 is proposed and waits for Aaron's approval |
-| [`architecture/`](architecture/) | The [pipeline architecture](architecture/pipeline-architecture-draft.md), the [Executor specification](architecture/executor-specification-draft-2.md) and the [projection standard](architecture/projection-standard-draft-2.md), with their worked examples on invented data | Drafts |
+| [`architecture/`](architecture/) | The [pipeline architecture](architecture/pipeline-architecture-draft.md), the [Executor specification](architecture/executor-specification-draft-2.md) and the [projection standard](architecture/projection-standard-draft-3.md) (draft 3), with their worked examples on invented data | Drafts |
 | [`entity-resolution/`](entity-resolution/) | ERS-RS-CORE 0.3.0-draft.1, which merges v0.2.0 with Appendix A | Draft |
 | [`relational/`](relational/) | Draft 2 of PRA-01, PDM-01 and RPM-01, with [what changed](relational/CHANGES.md), a reference evaluator and its fixtures | Drafts |
 

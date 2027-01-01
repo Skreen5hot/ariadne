@@ -1,6 +1,6 @@
 # Projection example (draft)
 
-One worked example for the projection standard, draft 1, on the invented sensor readings in `../executor-fixtures`.
+One worked example for the [projection standard, draft 3](../projection-standard-draft-3.md), on the invented sensor readings in `../executor-fixtures`.
 
 | File | What it is |
 |---|---|
@@ -11,7 +11,8 @@ One worked example for the projection standard, draft 1, on the invented sensor 
 
 Run `python3 -I project.py` and `python3 -I lpg.py` to compare; add `--write` to rewrite.
 
-- Checked with HermiT against CCO 2.2 and the BFO disjointness axioms: consistent. A deliberately wrong type was caught. That check came before the as-written values (rule A9) were added.
+- Checked with HermiT against CCO 2.2 and the BFO disjointness axioms: consistent, as-written values included. Two deliberately wrong versions were caught. Dates were given to the reasoner as text.
+- One name of each kind was recomputed in Node.js from the standard's text, and matches.
 - The note "drift" is mapped as standing for "no value". It is kept as written, apart from the ordinary properties.
 - The files are the scripts' own output, so they are an illustration, not an independent expected result.
 - There is no Relational view yet. `lpg.py` treats every claimed relation as accepted and current.

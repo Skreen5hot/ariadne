@@ -142,7 +142,7 @@ PRA-01, PDM-01 and RPM-01 fit the pipeline and can govern the Relational view. T
 
 ## The projection standard
 
-PROJECTION v0.2 and the Graph Pattern Standard v0.3 are merged into one [Projection standard, draft 2](projection-standard-draft-2.md). Part A covers records to RDF, and Part B covers RDF to the property graph. It has a worked example. The table shows what each standard said and what the merge takes.
+PROJECTION v0.2 and the Graph Pattern Standard v0.3 are merged into one [Projection standard, draft 3](projection-standard-draft-3.md). Part A covers records to RDF, and Part B covers RDF to the property graph. It has a worked example. The table shows what each standard said and what the merge takes.
 
 | Point | PROJECTION v0.2 | Graph Pattern Standard v0.3 | Recommendation |
 | --- | --- | --- | --- |
