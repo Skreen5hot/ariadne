@@ -42,6 +42,19 @@ This log records review judgments and the scope of each change. Aaron's existing
 | REL-21 | Keep identity decisions in ERS and use HIRI for addressing established identities. | SHML point 9 §§3.4, 12, ERS §4.6, Projection B7 | Shared key without determination cannot collapse nodes. | Clarify |
 | REL-22 | Coordinate the tagged CCO move, retain the text-value prohibition and check inverse direction for the designation binding. | SHML §§7.1, 8.3, Appendix A, PDM §§3.2–3.3, RPM §3.2 | Fifteen IDs retain label and kind. Test ont00001879 query and data together. | Follow-up |
 
+## [3 · Contract and Executor](03-source-contract-and-executor.md) · Items 1 and 10
+
+| ID | Recommendation and reason | Affected specifications and clauses | Evidence or acceptance test | Disposition |
+|---|---|---|---|---|
+| EX-01 | Keep nonkey misfits. Limit the retention promise for identity and separately detected collisions. | NSC Q8 §5, D38/D42, I-9/I-24, N1–4, E10–15, A9–10 | EX01–03 and EX19. Differentiate rejection, retention and suppression. | Retain ruling, revise exceptions |
+| EX-02 | Specify terminal absence actions, list holes and error precedence. | D25/D41, N8/N24, I-16, E18, A11/A23 | EX04–09. Preserve skipped positions. | Block |
+| EX-03 | Prevent supplied defaults from manufacturing identity, links or source evidence. | N19–20, I-21/23, E19, A14/A27, ERS R-71 | EX16. Two blank keys receive the same fallback. No automatic match. | Block |
+| EX-04 | Keep raw token, intermediate, failure position and normalized outcome distinct. Define failed-list operations and temporal ambiguity. | N4–19, D26/37, E17/E23, A8 | Compare 007, 1e3, Unicode case and 1112026 parsed MDYYYY. | Revise |
+| EX-05 | Complete counts, severity, output schema and rejection evidence. Enforce the no-publication boundary. | I-10–12, N21–27/N30, E16/E21, PRJ-03 | EX10–15, EX19–20. Check all stop reasons and no RDF. | Block |
+| EX-06 | Resolve units per observation. Keep unknown and absent distinct. | N31, E20, SDD R-S25, A28, B1/B6/B9 | EX17 and two rows with differing units. | Revise |
+| EX-07 | Bind exact target dependencies and reference outcomes, including when an input is unavailable. | NSC I-17/20/22/23, N29, Executor steps 1–9, SDD R-S26, A5 | EX21–22. Target results must be usable under the pinned contract. | Block |
+| EX-08 | Define dialect, refusal order and resource limits before expanding numeric identifiers or serializing exceptional strings. | E1–9/E22/EXE-01–05, N6/N7/N28, I-7, A8/A24 | EX23 plus exponent, nested exact numbers, surrogate escape and dialect cases | Revise |
+
 ## [5 · Entity resolution](05-entity-resolution.md) · Item 9
 
 | ID | Recommendation and reason | Affected specifications and clauses | Evidence or acceptance test | Disposition |
