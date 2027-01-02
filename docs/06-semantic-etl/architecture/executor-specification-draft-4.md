@@ -126,7 +126,8 @@ The Executor refuses before writing any result. The checks run in this order (E2
 3. What the contract asks for that is valid, but that this Executor or the NSC text it follows does not define: `EXE-04`.
 4. Each file's presence and digest: `EXE-02`.
 5. Each file's content: `EXE-03`.
-6. The size of the result, while it is being made: `EXE-05`.
+6. A value that needs a rule this text does not have: `EXE-04`.
+7. The size of the result, while it is being made: `EXE-05`.
 
 The digest is checked before the content, so a wrong file is called wrong and not unreadable.
 
