@@ -1,6 +1,6 @@
 # RPM-01 — Relational Projection Methodology
 
-Fandaws Ontology Service · Subordinate to PRA-01 · Draft 3, for review
+Fandaws Ontology Service · Subordinate to PRA-01 · Draft 3 · In force once the accepted [Manifest](../scmp/config/manifest.jsonld) names this file by its digest
 
 Jan 2, 2027 · @Aaron Damiano
 

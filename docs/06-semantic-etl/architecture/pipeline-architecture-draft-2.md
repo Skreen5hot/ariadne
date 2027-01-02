@@ -4,7 +4,7 @@ Jan 2, 2027 · Aaron Damiano
 
 The pipeline needs three new services: an **Executor**, a **Projector** and a **Relational view**. Your existing projects cover everything before them, and entity resolution is already drafted. The Executor has a draft specification, informed by trial code that is not a deliverable. Developers use the results as a property graph, which is built from the RDF.
 
-This is a draft to harden and mature, and so are the documents it draws on. Nothing here is in force until it is accepted under SCMP. It replaces the [first draft](pipeline-architecture-draft.md) and answers the [review of January 2027](../reviews/06-architecture.md).
+This file is in force once the accepted [Manifest](../scmp/config/manifest.jsonld) names it by its digest. Until then it is a draft. It describes services that are not built yet, and it gives no permission to build them. It replaces the [first draft](pipeline-architecture-draft.md) and answers the [review of January 2027](../reviews/06-architecture.md).
 
 ## The pipeline at a glance
 
@@ -212,7 +212,7 @@ The SDD repair is needed before step 2 can use a contract of version 1.1. That i
 
 **For publication.** SPW-PUB takes RDF and builds its own property graph today. For this pipeline it takes the finished one, with its evidence, its report of what was left out and the trace back to the source. Wrapping a bare RDF file does not make it a product of this pipeline.
 
-Next: Aaron's review of this set of drafts, and then one Change Set, CS-003. This project produces specifications, and nothing is being built.
+This set of specifications goes through SCMP as one Change Set, CS-003. This project produces specifications, and nothing is being built.
 
 ## Sources and limits
 

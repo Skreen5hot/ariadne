@@ -2,7 +2,7 @@
 
 Working directory of the project that designs a general, realist Semantic ETL pipeline. It produces specifications. Nothing is being built here.
 
-**Only the SCMP configuration below is accepted. Everything else is a draft or a proposal.** The original specifications stay in [`../03-specifications`](../03-specifications/) and in the repositories of each service. Drafts here do not replace them.
+**What is in force is what the accepted Manifest names, by digest.** [`scmp/config/CURRENT`](scmp/config/CURRENT) says which Manifest that is. Everything else here is a draft, a proposal or a record. The original specifications stay unchanged in [`../03-specifications`](../03-specifications/) and in the repositories of each service.
 
 | Directory | What it holds | State |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Earlier drafts stay beside the current ones.
 ## Working here
 
 - **SCMP records are bound by SHA-256.** Never edit the protocol, Constitution, Policy, Manifest, Validator or a Change Set in place. Changes go through a new Change Set. `.gitattributes` turns off line-ending conversion for this directory, so digests hold on every platform.
-- **The accepted Manifest lives in the project folder, and this directory holds a copy.** SCMP-01 §8.8 does not let a Manifest pin the repository that holds it, and ariadne is pinned. So a change goes into the project folder first and is copied here. CS-003 should state this.
+- **The accepted Manifest lives in the project folder, and this directory holds a copy.** SCMP-01 §8.8 does not let a Manifest pin the repository that holds it, and ariadne is pinned. So a change goes into the project folder first and is copied here.
 - **A commit here is not an approval.** Approval is a message from Aaron, as the Constitution states.
 - Keep the layout of `scmp/`: the Manifest refers to its files by relative path.
 - Some files say "the project folder". That is the shared folder where this work began. Its top-level files, such as the original evaluator and fixtures, are not all in this repository.

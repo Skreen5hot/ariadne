@@ -1,6 +1,8 @@
 # SHML v3.3: proposed changes
 
-Jan 1, 2027, revised Jan 2, 2027 after [the review](../reviews/02-relationship-rules.md#item-8--check-all-nine-shml-points) · Draft for Aaron's review
+Jan 1, 2027, revised Jan 2, 2027 after [the review](../reviews/02-relationship-rules.md#item-8--check-all-nine-shml-points)
+
+**State.** Once the accepted [Manifest](../scmp/config/manifest.jsonld) names this file by its digest, these changes apply to the Semantic ETL pipeline, and to nothing else. Until then they are proposals. They can later go into SHML itself, in its own next version.
 
 SHML v3.3 stays the pattern for keeping assertions apart from edges. This list is what it needs so that the pipeline's other specifications can conform to it. [The original](../../03-specifications/SHML-v3_3.md) is not edited. The comparison behind the list is in [the relationship layer alignment](../alignment/relationship-layer-alignment.md).
 

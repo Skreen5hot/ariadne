@@ -6,7 +6,7 @@ This is the one standard for turning source records into graphs. **Part A** writ
 
 It would replace the Graph Pattern Standard v0.3 and PROJECTION v0.2. [Annex 1](#annex-1-what-happened-to-every-earlier-rule) says what happened to every rule of both.
 
-**State.** A draft for review. It is not accepted, and nothing is built from it. MUST, MUST NOT, SHOULD and MAY have their BCP 14 meanings. Rules A1 to A18 and B1 to B11 keep their numbers and subjects from [draft 2](projection-standard-draft-2.md).
+**State.** This file is in force once the accepted [Manifest](../scmp/config/manifest.jsonld) names it by its digest. Until then it is a draft. Nothing is built from it yet. Rules that rest on the NSC revision (parts of A8, A27 and A28) have no effect until the nsc repository takes that revision in. MUST, MUST NOT, SHOULD and MAY have their BCP 14 meanings. Rules A1 to A18 and B1 to B11 keep their numbers and subjects from [draft 2](projection-standard-draft-2.md).
 
 **Changed from [draft 3](projection-standard-draft-3.md)**, after the [review of January 2027](../reviews/04-projection.md): A3, A8, A9, A11, A14, A17 to A19, A23, A24 and A28; B1, B2, B4 to B7, B9 and B14; C1, C4, C7 and C10. A29, A30 and B15 are new.
 

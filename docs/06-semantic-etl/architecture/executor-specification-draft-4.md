@@ -4,7 +4,7 @@ Jan 2, 2027 · Aaron Damiano
 
 The Executor applies a source contract (NSC) to an extract and reports exactly what the source says and where. It is general and open source, and it has no code for any particular source. NSC decides what a contract means. This document adds only what a program needs to run one.
 
-**State.** A draft for review. It replaces [draft 3](executor-specification-draft-3.md) and follows the [NSC revision, draft 2](../source-contract/NSC-revision-draft-2.md). Rules E1 to E23 keep their numbers. E24 to E28 are new, and answer the [review of January 2027](../reviews/03-source-contract-and-executor.md). Rules named N are in the NSC revision.
+**State.** This file is in force once the accepted [Manifest](../scmp/config/manifest.jsonld) names it by its digest. Until then it is a draft. Rules that rest on the NSC revision wait until the nsc repository takes that revision in ([below](#what-changed-from-draft-3)). It replaces [draft 3](executor-specification-draft-3.md) and follows the [NSC revision, draft 2](../source-contract/NSC-revision-draft-2.md). Rules E1 to E23 keep their numbers. E24 to E28 are new, and answer the [review of January 2027](../reviews/03-source-contract-and-executor.md). Rules named N are in the NSC revision.
 
 Trial code was written to test draft 2, and results marked “Done” below come from that trial. It does not implement drafts 3 or 4. It is not a deliverable and has not been independently reviewed.
 

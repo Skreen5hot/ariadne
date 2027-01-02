@@ -4,7 +4,7 @@ Jan 2, 2027 · Aaron Damiano
 
 NSC-VAL v0.4 says what a source contract means, but leaves parts of running one open. Two programs could follow it and give different results. This draft closes those gaps. It is written as changes to v0.4, section by section, so that they can go into NSC's next version.
 
-**State.** A draft for review. NSC v0.4 stays in force, and nothing in the NSC repository has changed. MUST, MUST NOT, SHOULD and MAY have their BCP 14 meanings. N1 to N36 are this draft's own numbers. N1 to N31 keep the subjects they had in [draft 1](NSC-revision-draft-1.md); N32 to N36 are new. NSC assigns its own when it takes a rule in.
+**State.** A proposal to the nsc repository, which is the authority for source contracts. It governs nothing until that repository takes it in. NSC v0.4 stays in force, and nothing in the NSC repository has changed. MUST, MUST NOT, SHOULD and MAY have their BCP 14 meanings. N1 to N36 are this draft's own numbers. N1 to N31 keep the subjects they had in [draft 1](NSC-revision-draft-1.md); N32 to N36 are new. NSC assigns its own when it takes a rule in.
 
 **Changed in draft 2**, after the [review of January 2027](../reviews/03-source-contract-and-executor.md): N2 to N4, N6, N9, N10, N18, N20, N21, N24, N28 and N31, and the severity of each report code.
 

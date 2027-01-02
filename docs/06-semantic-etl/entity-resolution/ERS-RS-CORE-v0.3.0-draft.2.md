@@ -9,7 +9,7 @@
 | --- | --- |
 | Document ID | ERS-RS-CORE |
 | Version | 0.3.0-draft.2 |
-| Status | Draft to harden and mature; requirements and design decisions proposed, not ratified or verified |
+| Status | The current version once the accepted [Manifest](../scmp/config/manifest.jsonld) names this file by its digest; a draft until then. Either way, its requirements stay PROPOSED until the owner ratifies them, and none is verified |
 | Base | 0.2.0, 2026-12-06 |
 | Merged in | Appendix A of 0.1.0-draft.2, 2026-12-15, which was written on 0.1.0 and not on 0.2.0 |
 | Change class | Minor version (pre-1.0). Adds requirements 60 to 80; every change is listed in Appendix D. What draft.2 changed after the [review of January 2027](../reviews/05-entity-resolution.md) is in D.6 |
