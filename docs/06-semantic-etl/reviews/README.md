@@ -1,6 +1,6 @@
 # Semantic ETL review status
 
-[Review plan](REVIEW-PLAN.md) · [Project scope](../README.md) · [CS-002](../scmp/config/changes/CS-002/README.md)
+[Decision register](DECISION-REGISTER.md) · [Review plan](REVIEW-PLAN.md) · [Project scope](../README.md) · [CS-002](../scmp/config/changes/CS-002/README.md)
 
 ## Progress · 2027-01-02 UTC
 
@@ -8,12 +8,12 @@ Full review in progress. Six repository snapshots retrieved at 00:43 UTC. Review
 
 | Session | State | Next check |
 |---|---|---|
-| 1 · [Scope](01-scope-and-small-edits.md) | Follow-up | SDD clauses and ontology pin. Aaron confirmed Slice 1 delivered. |
-| 2 · [Relationships](02-relationship-rules.md) | Preliminary | Original texts, model and counterexamples |
-| 3 · Contract and Executor | In progress | Unreadable values and publication policies |
-| 4 · Projection | Queued | RDF and graph reconstruction |
-| 5 · Entity resolution | In progress | Decision ledger and identity reversal |
-| 6 · Architecture | Queued | Cross-service handoffs |
-| 7 · Verification | In progress | Validator, existing service checks and readiness |
+| 1 · [Scope](01-scope-and-small-edits.md) | Reviewed | SDD refused both supplied 1.1 contracts. Tag and digest checked. Slice 1 delivered. |
+| 2 · [Relationships](02-relationship-rules.md) | Reviewed | 90 fixtures and nine handovers pass. Seven new cases need clarification or repair. |
+| 3 · Contract and Executor | In progress | [Contract probes](contract-probes.py) ran. Checking supplied data and failure policies. |
+| 4 · Projection | In progress | Reconstructing graph independently |
+| 5 · [Entity resolution](05-entity-resolution.md) | Reviewed | All 22 decision entries and 14 open items addressed. |
+| 6 · Architecture | In progress | Recurring source and cross-contract handoffs |
+| 7 · Verification | In progress | CS-002 replay matched. Service suites running. |
 
-Review decisions will be logged with the specifications they affect. Recommendations do not ratify drafts, change frozen texts or authorize unrelated implementation work.
+00:48 UTC · 3 of 7 session reports complete. Review recommendations do not ratify drafts, move pins or change any service.
