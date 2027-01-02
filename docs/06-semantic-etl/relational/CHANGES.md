@@ -7,7 +7,7 @@ The [review](../reviews/02-relationship-rules.md) tried seven new situations. Th
 | Case | Draft 2 | Draft 3 | Where |
 | --- | --- | --- | --- |
 | A. A manager's replacement ends | The former manager came back | Nobody, until someone says so | PDM-A27, T91 |
-| B. A second source reports in March that something began in January | Shown for February | Two questions, two answers: yes as known now, no as known in February. **This differs from the review** | PDM-A28, T92 |
+| B. A second source reports in March that something began in January | Shown for February | Two questions, two answers: yes as known now, no as known in February. This differs from the review. Aaron's decision | PDM-A28, T92 |
 | C. Two buyers on one day | Two owners | Both contested | RPM-A23, T93 |
 | D. Old claims, and a match put together from two untrusted sources | Shown | Not shown | RPM-A22, T94 |
 | E. Sources that share an origin through a third | Depended on the order of a list | One witness. Aaron's decision | PDM-A29, T95 |

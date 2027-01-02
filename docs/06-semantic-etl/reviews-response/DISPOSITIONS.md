@@ -7,28 +7,30 @@ The [review](../reviews/README.md) has 84 entries. Each one is answered here, an
 | Outcome | Entries | Meaning |
 | --- | --- | --- |
 | Done | 37 | The draft now has it |
-| Done differently | 1 | The problem is fixed in another way than proposed |
+| Done differently | 2 | The problem is fixed in another way than proposed |
 | Kept as it was | 17 | The review agreed with the draft, or asked for no change |
 | Edit written for its owner | 18 | The text is ready. It belongs to a specification outside our drafts, which was not changed |
-| Aaron decides | 2 | I see it differently from the review. Both sides are below |
+| Aaron decides | 1 | I see it differently from the review. Both sides are below |
 | For CS-003 | 6 | Belongs to the next Change Set |
 | Open | 3 | Nobody can close it with a text now |
 | **Total** | **84** | |
 
 ## Two places where I disagree with the review
 
-Both are written in the drafts the way I recommend. Either can be changed in a few paragraphs.
+Both are written in the drafts the way I recommend. Aaron has decided the first. The second is open.
 
 ### 1. Asking about a past date
+
+**Decided by Aaron on 2 January 2027: two answers.**
 
 REL-08. Lee's badge record is read on 5 January and says that Lee is on the Atlas team. One source is not enough here. On 10 March a second source is read, and it says that Lee has been on the team since January. Was Lee on the team on 1 February?
 
 | | What you get | What it costs |
 | --- | --- | --- |
-| **Two answers (recommended, in the draft)** | "As we know today": yes. "As we knew on 1 February": no. The caller chooses by giving a cut-off | Someone who forgets the cut-off gets today's knowledge, and could take it for what was known then. Every output states which one it is |
+| **Two answers (chosen, in the draft)** | "As we know today": yes. "As we knew on 1 February": no. The caller chooses by giving a cut-off | Someone who forgets the cut-off gets today's knowledge, and could take it for what was known then. Every output states which one it is |
 | **One answer (the review)** | No. Evidence counts only from the day it was read | A late report never corrects the past. Lee's January and February stay empty for good, although both sources now agree. A trusted source would still fill in the past and a confirming one would not |
 
-For a question about today, both give the same answer. For a moral person, this is the difference between "what was true" and "what could I have known when I acted". I think it needs both.
+For a question about today, both give the same answer. For a moral person, this is the difference between "what was true" and "what could I have known when I acted". It needs both.
 
 ### 2. Matching on a key that has no dates
 
@@ -67,7 +69,7 @@ You ruled on 31 December that shared keys are valid and may be proven false late
 | REL-05 | Done | A match put together only from untrusted sources is not enough. RPM-A22, T94 |
 | REL-06 | Done | Two buyers on one day are contested. RPM-A23, T93 |
 | REL-07 | For CS-003 | PRA-C1 names the date, the identity view and the cut-off. PRA-01 is frozen, so the paragraph waits for approval |
-| REL-08 | **Aaron decides** | Draft 3 gives two answers, as known now and as known then. The review wants only the second. See [below](#1-asking-about-a-past-date) |
+| REL-08 | Done differently | Aaron decided on 2 January 2027: two answers, as known now and as known then. The review proposed only the second. PDM-A28, T92. See [below](#1-asking-about-a-past-date) |
 | REL-09 | Done | Aaron decided on 2 January 2027: overlapping groups are one witness. PDM-A29, T95 |
 | REL-10 | Done | A departure before a start that is still to come leaves that start alone. PDM-A31, T96 |
 | REL-11 | Done | Aaron decided on 2 January 2027: a departure stands until corrected. PDM-A31, T97 |

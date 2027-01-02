@@ -539,7 +539,7 @@ PDM-A1 is also revised in its example: the `is about` elucidation now separates 
 | ID | Change | Kind | Before |
 | --- | --- | --- | --- |
 | PDM-A27 | A superseded answer does not return when its replacement ends | Correction (A) | Lou, Kai, and then Lou again with no new statement. T91 |
-| PDM-A28 | The date asked about and the cut-off are two dates | Substantive (B). Differs from the review, which would have the cut-off always equal the date | The text said "by that date" and the evaluator used everything on record. T92 |
+| PDM-A28 | The date asked about and the cut-off are two dates | Substantive (B). Differs from the review, which would have the cut-off always equal the date. Decided by Aaron on 2 January 2027 | The text said "by that date" and the evaluator used everything on record. T92 |
 | PDM-A29 | Overlapping groups of sources are one origin | Substantive (E). Decided by the author, 2 January 2027 | The first group in the list won, so the answer depended on its order. T95 |
 | PDM-A30 | The reading date and the source's own observation date are separate; places that disagree about a date give none | Correction | Section 5.1 let the source's date replace the reading date, and 5.8 forbade it. T98, T99 |
 | PDM-A31 | A recorded ending does not lapse; an ending before a stated start ends nothing; a repeat report after an ending is contested | Substantive (F, G). The first part decided by the author, 2 January 2027 | A departure expired after 180 days, and a March departure cancelled a membership starting in April. T96, T97 |
