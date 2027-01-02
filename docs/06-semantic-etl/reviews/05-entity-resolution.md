@@ -92,7 +92,7 @@ Use two independent systems with distinct nodes, an Agent and a Person, an admit
 | A second independent proof survives that retraction | Recompute against the remaining proof. Do not blindly split a still-supported match. |
 | A trusted immutable-value exclusion conflicts with an admitted key | Contest the match, suppress dependent joins, preserve both evidence paths and re-evaluate the edge. |
 
-These are predicted outcomes. No ERS service, real extract or browser implementation was run. Section 11.0 also limits which tiers current claims can exercise.
+These are predicted outcomes. No ERS service or real extract was run. The supplemental browser check below covers only the model. Section 11.0 also limits which tiers current claims can exercise.
 
 ## Open items to carry forward
 
@@ -103,3 +103,9 @@ These are predicted outcomes. No ERS service, real extract or browser implementa
 | OI-2, OI-5, OI-13 | Define sparse-cell treatment, blinded labels and stratified audit coverage. Calibrate thresholds before operational use. |
 | OI-3, OI-4, OI-14 | Prevent hints becoming determinations. Specify identifier protection, custody, access, disclosure of embedded source identifiers and retention. |
 | OI-10 | Extend the partial state checks to reason priority, dependency retraction, budget exhaustion, replayable certificates and P-5 through P-8. |
+
+## Supplemental cross-runtime check · ERS-09
+
+[identity-parity.mjs](identity-parity.mjs) ran the unmodified pair model on Node v24.22.3 and Chromium Headless Shell 151.0.7922.34 with Playwright 1.62.1. Use a clean copy with that package and browser installed and run `node identity-parity.mjs` from the reviews folder. The harness loads the local model as an offline module. No browser request was observed.
+
+The combined synthetic report, six mixed-triangle outcomes, three clean audit bounds and empty-sample check had identical JSON bytes across runtimes. SHA-256 was `56dee6c6acebd4ded98d4d3fbb596b6608654484d7c1efba8b156948d24114b9`. Both produced the HELD/CONTESTED issue in all six orderings. This reproduces a shared behavior. It does not establish service-level F-19 compliance. [Session 6](06-architecture.md) separately checks the effect of pair decisions on dated membership.
