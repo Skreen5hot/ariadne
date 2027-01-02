@@ -1,0 +1,1255 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:semantic-etl:relational-view:draft-1",
+ "$comment": "Each file is checked against the $defs entry of its name.",
+ "$defs": {
+  "text": {
+   "type": "string",
+   "minLength": 1
+  },
+  "iri": {
+   "type": "string",
+   "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s<>\"{}|\\\\^`]+$"
+  },
+  "sha": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "date": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "time": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+  },
+  "request": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "const": "relational-view-request"
+    },
+    "version": {
+     "const": "relational-view/draft-1"
+    },
+    "date": {
+     "$ref": "#/$defs/date"
+    },
+    "cutOff": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/date"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "namespace": {
+     "$ref": "#/$defs/iri"
+    },
+    "deciders": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/text"
+     }
+    }
+   },
+   "required": [
+    "cutOff",
+    "date",
+    "deciders",
+    "kind",
+    "namespace",
+    "version"
+   ],
+   "additionalProperties": false
+  },
+  "readings": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "const": "readings-in-use"
+    },
+    "version": {
+     "const": "relational-view/draft-1"
+    },
+    "readings": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "manifest": {
+        "$ref": "#/$defs/sha"
+       },
+       "addedAt": {
+        "$ref": "#/$defs/time"
+       }
+      },
+      "required": [
+       "addedAt",
+       "manifest"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 1
+    }
+   },
+   "required": [
+    "kind",
+    "readings",
+    "version"
+   ],
+   "additionalProperties": false
+  },
+  "name": {
+   "type": "string",
+   "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+  },
+  "binding": {
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "name": {
+       "$ref": "#/$defs/name"
+      },
+      "contract": {
+       "$ref": "#/$defs/text"
+      },
+      "mapping": {
+       "$ref": "#/$defs/text"
+      },
+      "from": {
+       "enum": [
+        "subject",
+        "object"
+       ]
+      }
+     },
+     "required": [
+      "contract",
+      "from",
+      "mapping",
+      "name"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "name": {
+       "$ref": "#/$defs/name"
+      },
+      "contract": {
+       "$ref": "#/$defs/text"
+      },
+      "field": {
+       "$ref": "#/$defs/text"
+      }
+     },
+     "required": [
+      "contract",
+      "field",
+      "name"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "name": {
+       "$ref": "#/$defs/name"
+      },
+      "predicate": {
+       "$ref": "#/$defs/iri"
+      }
+     },
+     "required": [
+      "name",
+      "predicate"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "test": {
+   "type": "object",
+   "properties": {
+    "facts": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "prefixItems": [
+       {
+        "$ref": "#/$defs/iri"
+       },
+       {
+        "$ref": "#/$defs/iri"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "items": false,
+      "minItems": 3
+     },
+     "minItems": 1
+    },
+    "date": {
+     "$ref": "#/$defs/date"
+    },
+    "subject": {
+     "$ref": "#/$defs/iri"
+    },
+    "object": {
+     "$ref": "#/$defs/iri"
+    },
+    "holds": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "date",
+    "facts",
+    "holds",
+    "object",
+    "subject"
+   ],
+   "additionalProperties": false
+  },
+  "rule": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/text"
+    },
+    "kind": {
+     "enum": [
+      "sufficient",
+      "candidate"
+     ]
+    },
+    "over": {
+     "enum": [
+      "facts",
+      "current-relations"
+     ]
+    },
+    "query": {
+     "$ref": "#/$defs/text"
+    },
+    "tests": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/test"
+     },
+     "minItems": 2
+    },
+    "type": {
+     "enum": [
+      "event",
+      "ongoing",
+      "consequence"
+     ]
+    },
+    "ending": {
+     "$ref": "#/$defs/text"
+    },
+    "conflict": {
+     "$ref": "#/$defs/text"
+    },
+    "unchecked": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/text"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "kind",
+    "over",
+    "query",
+    "tests"
+   ],
+   "additionalProperties": false
+  },
+  "declaration": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "const": "relation-declaration"
+    },
+    "format": {
+     "const": "relational-view/draft-1"
+    },
+    "predicate": {
+     "$ref": "#/$defs/iri"
+    },
+    "version": {
+     "$ref": "#/$defs/text"
+    },
+    "label": {
+     "$ref": "#/$defs/text"
+    },
+    "definition": {
+     "$ref": "#/$defs/text"
+    },
+    "definitionStatus": {
+     "enum": [
+      "primitive",
+      "defined",
+      "rule-defined"
+     ]
+    },
+    "domain": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/iri"
+     },
+     "minItems": 1
+    },
+    "range": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/iri"
+     },
+     "minItems": 1
+    },
+    "grounding": {
+     "$ref": "#/$defs/text"
+    },
+    "truthCondition": {
+     "$ref": "#/$defs/text"
+    },
+    "cardinality": {
+     "enum": [
+      "many",
+      "one-object"
+     ]
+    },
+    "strategy": {
+     "$ref": "#/$defs/text"
+    },
+    "persistence": {
+     "type": "object",
+     "properties": {
+      "presumes": {
+       "enum": [
+        "atemporal",
+        "holds-at-a-time",
+        "continues-until-terminated",
+        "while-process-occurs",
+        "while-subject-exists",
+        "permanent"
+       ]
+      },
+      "closedWorldFor": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/text"
+       }
+      },
+      "reconfirmDays": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "ending": {
+       "$ref": "#/$defs/text"
+      }
+     },
+     "required": [
+      "presumes"
+     ],
+     "additionalProperties": false
+    },
+    "admission": {
+     "type": "object",
+     "properties": {
+      "acceptOnRecord": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/text"
+       }
+      },
+      "sameOrigin": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/text"
+        },
+        "minItems": 2
+       }
+      }
+     },
+     "required": [
+      "acceptOnRecord",
+      "sameOrigin"
+     ],
+     "additionalProperties": false
+    },
+    "acceptance": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "by": {
+         "$ref": "#/$defs/text"
+        },
+        "at": {
+         "$ref": "#/$defs/time"
+        },
+        "sha256": {
+         "$ref": "#/$defs/sha"
+        }
+       },
+       "required": [
+        "at",
+        "by",
+        "sha256"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "sourceTemporalReading": {
+     "$ref": "#/$defs/text"
+    },
+    "rules": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/rule"
+     },
+     "minItems": 1
+    },
+    "bindings": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/binding"
+     },
+     "minItems": 1
+    },
+    "positions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "class": {
+        "$ref": "#/$defs/iri"
+       },
+       "required": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/name"
+        }
+       },
+       "optional": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/name"
+        }
+       },
+       "distinct": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/name"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        }
+       }
+      },
+      "required": [
+       "class",
+       "required"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 1
+    },
+    "times": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "contract": {
+        "$ref": "#/$defs/text"
+       },
+       "mapping": {
+        "$ref": "#/$defs/text"
+       },
+       "start": {
+        "$ref": "#/$defs/text"
+       },
+       "end": {
+        "$ref": "#/$defs/text"
+       },
+       "observed": {
+        "$ref": "#/$defs/text"
+       }
+      },
+      "required": [
+       "contract",
+       "mapping"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 1
+    },
+    "existence": {
+     "$ref": "#/$defs/name"
+    },
+    "entailed": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "key": {
+        "$ref": "#/$defs/name"
+       },
+       "class": {
+        "$ref": "#/$defs/iri"
+       },
+       "statements": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "prefixItems": [
+          {
+           "$ref": "#/$defs/text"
+          },
+          {
+           "$ref": "#/$defs/iri"
+          },
+          {
+           "$ref": "#/$defs/text"
+          }
+         ],
+         "items": false,
+         "minItems": 3
+        },
+        "minItems": 1
+       }
+      },
+      "required": [
+       "class",
+       "key",
+       "statements"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 1
+    },
+    "possibleGroundings": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/iri"
+     }
+    },
+    "projectionNote": {
+     "$ref": "#/$defs/text"
+    },
+    "exemplars": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "subject": {
+        "$ref": "#/$defs/text"
+       },
+       "object": {
+        "$ref": "#/$defs/text"
+       },
+       "holds": {
+        "type": "boolean"
+       },
+       "reason": {
+        "$ref": "#/$defs/text"
+       }
+      },
+      "required": [
+       "holds",
+       "object",
+       "reason",
+       "subject"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 2
+    }
+   },
+   "required": [
+    "acceptance",
+    "admission",
+    "cardinality",
+    "definition",
+    "definitionStatus",
+    "domain",
+    "format",
+    "grounding",
+    "kind",
+    "label",
+    "persistence",
+    "predicate",
+    "range",
+    "strategy",
+    "truthCondition",
+    "version"
+   ],
+   "additionalProperties": false
+  },
+  "decision": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/text"
+    },
+    "kind": {
+     "enum": [
+      "retract",
+      "reject",
+      "supersede",
+      "withdraw"
+     ]
+    },
+    "target": {
+     "oneOf": [
+      {
+       "type": "object",
+       "properties": {
+        "assertion": {
+         "$ref": "#/$defs/text"
+        }
+       },
+       "required": [
+        "assertion"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "$ref": "#/$defs/iri"
+        }
+       },
+       "required": [
+        "value"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "thing": {
+         "$ref": "#/$defs/iri"
+        },
+        "class": {
+         "$ref": "#/$defs/iri"
+        },
+        "manifest": {
+         "$ref": "#/$defs/sha"
+        }
+       },
+       "required": [
+        "class",
+        "manifest",
+        "thing"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "decision": {
+         "$ref": "#/$defs/text"
+        }
+       },
+       "required": [
+        "decision"
+       ],
+       "additionalProperties": false
+      }
+     ]
+    },
+    "reason": {
+     "$ref": "#/$defs/text"
+    },
+    "by": {
+     "$ref": "#/$defs/text"
+    },
+    "at": {
+     "$ref": "#/$defs/time"
+    },
+    "replacement": {
+     "$ref": "#/$defs/text"
+    }
+   },
+   "required": [
+    "at",
+    "by",
+    "id",
+    "kind",
+    "reason",
+    "target"
+   ],
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "withdraw"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "target": {
+        "required": [
+         "decision"
+        ]
+       }
+      }
+     },
+     "else": {
+      "properties": {
+       "target": {
+        "not": {
+         "required": [
+          "decision"
+         ]
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "enum": [
+         "reject",
+         "supersede"
+        ]
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "target": {
+        "required": [
+         "assertion"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "supersede"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "replacement"
+      ]
+     }
+    }
+   ]
+  },
+  "decisions": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "const": "decisions"
+    },
+    "version": {
+     "const": "relational-view/draft-1"
+    },
+    "decisions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/decision"
+     }
+    }
+   },
+   "required": [
+    "decisions",
+    "kind",
+    "version"
+   ],
+   "additionalProperties": false
+  },
+  "statements": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "const": "statements"
+    },
+    "version": {
+     "const": "relational-view/draft-1"
+    },
+    "statements": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "person": {
+        "$ref": "#/$defs/text"
+       },
+       "subject": {
+        "$ref": "#/$defs/iri"
+       },
+       "predicate": {
+        "$ref": "#/$defs/iri"
+       },
+       "object": {
+        "$ref": "#/$defs/iri"
+       },
+       "madeAt": {
+        "$ref": "#/$defs/time"
+       },
+       "start": {
+        "$ref": "#/$defs/date"
+       },
+       "end": {
+        "$ref": "#/$defs/date"
+       }
+      },
+      "required": [
+       "madeAt",
+       "object",
+       "person",
+       "predicate",
+       "subject"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "kind",
+    "statements",
+    "version"
+   ],
+   "additionalProperties": false
+  },
+  "assertions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/text"
+     },
+     "subject": {
+      "$ref": "#/$defs/iri"
+     },
+     "predicate": {
+      "$ref": "#/$defs/iri"
+     },
+     "object": {
+      "$ref": "#/$defs/iri"
+     },
+     "basis": {
+      "enum": [
+       "Asserted",
+       "Derived"
+      ]
+     },
+     "start": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/date"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "declaration": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/text"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "source": {
+      "$ref": "#/$defs/text"
+     },
+     "graph": {
+      "$ref": "#/$defs/iri"
+     },
+     "manifest": {
+      "$ref": "#/$defs/sha"
+     },
+     "extract": {
+      "$ref": "#/$defs/sha"
+     },
+     "places": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "at": {
+         "$ref": "#/$defs/text"
+        },
+        "position": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "at",
+        "position"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "observedAt": {
+      "$ref": "#/$defs/date"
+     },
+     "sourceObservedAt": {
+      "$ref": "#/$defs/date"
+     },
+     "recordedAt": {
+      "$ref": "#/$defs/time"
+     },
+     "statedEnd": {
+      "$ref": "#/$defs/date"
+     },
+     "rule": {
+      "$ref": "#/$defs/text"
+     },
+     "supports": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/iri"
+      },
+      "minItems": 1
+     }
+    },
+    "required": [
+     "basis",
+     "declaration",
+     "id",
+     "object",
+     "predicate",
+     "start",
+     "subject"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "evaluation": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "assertion": {
+      "$ref": "#/$defs/text"
+     },
+     "status": {
+      "enum": [
+       "Recorded",
+       "Accepted",
+       "Contested",
+       "Superseded",
+       "Rejected"
+      ]
+     },
+     "state": {
+      "anyOf": [
+       {
+        "enum": [
+         "Current",
+         "Terminated",
+         "Not yet",
+         "Lapsed",
+         "Unsupported",
+         "Undated"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "end": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/date"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "reasons": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/text"
+      }
+     },
+     "restsOn": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/text"
+      }
+     }
+    },
+    "required": [
+     "assertion",
+     "end",
+     "reasons",
+     "state",
+     "status"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "relations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "subject": {
+      "$ref": "#/$defs/iri"
+     },
+     "predicate": {
+      "$ref": "#/$defs/iri"
+     },
+     "object": {
+      "$ref": "#/$defs/iri"
+     },
+     "start": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/date"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "assertions": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/text"
+      },
+      "minItems": 1
+     },
+     "omits": {
+      "$ref": "#/$defs/text"
+     }
+    },
+    "required": [
+     "assertions",
+     "object",
+     "predicate",
+     "start",
+     "subject"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "entailed": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/iri"
+     },
+     "class": {
+      "$ref": "#/$defs/iri"
+     },
+     "entailedBy": {
+      "$ref": "#/$defs/text"
+     },
+     "statements": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/iri"
+       },
+       "minItems": 3,
+       "maxItems": 3
+      }
+     }
+    },
+    "required": [
+     "class",
+     "entailedBy",
+     "id",
+     "statements"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "manifest": {
+   "type": "object",
+   "properties": {
+    "layer": {
+     "const": "relations"
+    },
+    "version": {
+     "const": "relational-view/draft-1"
+    },
+    "date": {
+     "$ref": "#/$defs/date"
+    },
+    "cutOff": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/date"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "inputs": {
+     "type": "object",
+     "properties": {
+      "request": {
+       "$ref": "#/$defs/sha"
+      },
+      "readings": {
+       "$ref": "#/$defs/sha"
+      },
+      "declarations": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/sha"
+       },
+       "minItems": 1
+      },
+      "decisions": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/sha"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "statements": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/sha"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "identityView": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/sha"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "required": [
+      "decisions",
+      "declarations",
+      "identityView",
+      "readings",
+      "request",
+      "statements"
+     ],
+     "additionalProperties": false
+    },
+    "graphs": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/iri"
+     }
+    },
+    "files": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/sha"
+     }
+    },
+    "matched": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/iri"
+      },
+      "minItems": 2
+     }
+    },
+    "report": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "code": {
+        "enum": [
+         "no-declaration",
+         "not-accepted",
+         "defective",
+         "position-missing",
+         "position-ambiguous",
+         "positions-not-distinct",
+         "binding-empty",
+         "identity-undetermined",
+         "view-narrower",
+         "dates-disagree",
+         "starts-disagree",
+         "end-before-start",
+         "origins-joined",
+         "decision-not-applied",
+         "retracted-repeated",
+         "statement-unknown-thing"
+        ]
+       }
+      },
+      "required": [
+       "code"
+      ]
+     }
+    },
+    "engine": {
+     "$ref": "#/$defs/text"
+    }
+   },
+   "required": [
+    "cutOff",
+    "date",
+    "engine",
+    "files",
+    "graphs",
+    "inputs",
+    "layer",
+    "matched",
+    "report",
+    "version"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

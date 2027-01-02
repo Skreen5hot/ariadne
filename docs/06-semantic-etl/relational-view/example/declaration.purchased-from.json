@@ -1,0 +1,25 @@
+{"kind": "relation-declaration", "format": "relational-view/draft-1",
+ "predicate": "https://example.org/rel/purchasedFrom", "version": "1.0.0", "label": "purchased from",
+ "definition": "A buyer acquired something from a seller in a completed purchase.",
+ "definitionStatus": "rule-defined",
+ "domain": ["https://example.org/class/Organization"], "range": ["https://example.org/class/Organization"],
+ "grounding": "process", "strategy": "materialized",
+ "truthCondition": "There is a completed act of buying in which the subject is the buyer and the object, which is another party, is the seller.",
+ "cardinality": "many",
+ "persistence": {"presumes": "permanent"},
+ "admission": {"acceptOnRecord": ["shop", "person:Robin"], "sameOrigin": []},
+ "bindings": [
+  {"name": "buyer", "contract": "nsc:example:shop", "mapping": "att:order.buyer", "from": "subject"},
+  {"name": "seller", "contract": "nsc:example:shop", "mapping": "att:order.seller", "from": "subject"},
+  {"name": "completedOn", "contract": "nsc:example:shop", "field": "att:order.date"}],
+ "positions": [{"class": "https://example.org/class/ActOfBuying", "required": ["buyer"], "optional": ["seller"], "distinct": [["buyer", "seller"]]}],
+ "rules": [
+  {"id": "purchased-from-1", "kind": "sufficient", "over": "facts", "type": "event",
+   "query": "PREFIX bind: <urn:semantic-etl:bind:> SELECT ?s ?o ?support ?eff WHERE { ?support a <https://example.org/class/ActOfBuying> ; bind:buyer ?s ; bind:seller ?o . OPTIONAL { ?support bind:completedOn ?eff } }",
+   "tests": [
+    {"facts": [["urn:t:1", "http://www.w3.org/1999/02/22-rdf-syntax-ns#type", "https://example.org/class/ActOfBuying"], ["urn:t:1", "urn:semantic-etl:bind:buyer", "urn:t:a"], ["urn:t:1", "urn:semantic-etl:bind:seller", "urn:t:b"]],
+     "date": "2027-01-15", "subject": "urn:t:a", "object": "urn:t:b", "holds": true},
+    {"facts": [["urn:t:1", "http://www.w3.org/1999/02/22-rdf-syntax-ns#type", "https://example.org/class/ActOfBuying"], ["urn:t:1", "urn:semantic-etl:bind:buyer", "urn:t:a"], ["urn:t:1", "urn:semantic-etl:bind:seller", "urn:t:b"]],
+     "date": "2027-01-15", "subject": "urn:t:b", "object": "urn:t:a", "holds": false}]}],
+ "projectionNote": "Omits what was bought, and the price.",
+ "acceptance": null}
