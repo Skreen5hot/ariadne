@@ -29,7 +29,7 @@ I walked one source through the pipeline, then a second extract of it, then a se
 | 6 | Boundary matters | 26, 27 | The rules for erasure, one waiting edit |
 | First, and alongside all others | [Worked example](../worked-example/) | 28 | Source files and expected answers, which each piece has to meet |
 
-Drafts exist for pieces [1](../relational-view/relational-view-specification-draft-1.md), [2](../values-and-types/plain-values-and-types-draft-1.md) and [3](../intake/intake-and-repeat-extracts-draft-1.md).
+Drafts exist for pieces [1](../relational-view/relational-view-specification-draft-1.md), [2](../values-and-types/plain-values-and-types-draft-1.md), [3](../intake/intake-and-repeat-extracts-draft-1.md) and [4](../dictionary/SDD-revision-draft-1.md).
 
 ## 1. Relational view
 
