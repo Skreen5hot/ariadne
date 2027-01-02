@@ -26,7 +26,7 @@ I walked one source through the pipeline, then a second extract of it, then a se
 | 3 | Intake and repeat extracts | 12 to 16 | One short new text, and the Executor's result layout |
 | 4 | Dictionary revision | 17 to 21 | A proposal to the SDD project, as the NSC revision is to nsc |
 | 5 | Entity resolution, finished | 22 to 25 | The next draft of ERS-RS-CORE |
-| 6 | Boundary matters | 26, 27 | One decision for Aaron, one waiting edit |
+| 6 | Boundary matters | 26, 27 | The rules for erasure, one waiting edit |
 | First, and alongside all others | [Worked example](../worked-example/) | 28 | Source files and expected answers, which each piece has to meet |
 
 Drafts exist for pieces [1](../relational-view/relational-view-specification-draft-1.md), [2](../values-and-types/plain-values-and-types-draft-1.md) and [3](../intake/intake-and-repeat-extracts-draft-1.md).
@@ -95,13 +95,15 @@ The projection standard also names four things the dictionary cannot express: re
 | 27 | How the finished property graph reaches publication | On record. The edit is written and waits. Two documents it depends on are missing | The publication profile still builds its own graph | Later |
 | 28 | One case carried through every step | On record as untested. Now [written](../worked-example/), with stand-ins where a service is missing. Before:  No files exist for the relational, matching or repeat-extract steps starting from a source | Gaps between two texts show up only when one's output is given to the next. It would test the first five pieces | First, before the formats are fixed |
 
-### One decision for Aaron, not urgent
+### Decided by Aaron: erasure
+
+**A person's data may be erased where that is required.** Aaron chose this on 2 January 2027, as an exception to the ruling that no value is removed. The content goes, only the least the law allows stays as a trace, and the gap is marked. Everywhere else the ruling stands. The rules for it are still to be written, and no real personal data enters before they are. These were the options.
 
 You ruled that no value is removed and that history stays whole. A law or a promise may require that a person's data be erased. Nothing says which gives way.
 
 | | What you get | What it costs |
 | --- | --- | --- |
-| **Erase the content, keep the record that it existed (I recommend this)** | The values and keys go. Who removed them, when, why, and what kind of thing was there stay. Everything built from them is made again | It is an exception to your ruling. An earlier answer can no longer be fully reproduced, and the gap shows. A plain digest of a short value can be guessed, so digests and names made from it have to go too |
+| **Erase the content, keep as little as is allowed (chosen)** | The values and keys go. Who removed them, when, why, and what kind of thing was there stay, as far as that identifies nobody. Everything built from them is made again | It is an exception to your ruling. An earlier answer can no longer be fully reproduced, and the gap shows. A plain digest of a short value can be guessed, so digests and names made from it have to go too |
 | **Never erase** | The chain of custody is complete, and every past answer can be reproduced | The pipeline cannot be used where erasure can be required. Each deployment would have to keep such data out from the start |
 
 Nothing above waits for this. It matters beyond the pipeline: the same answer shapes what a synthetic moral person may forget, and whether it knows that it did.
