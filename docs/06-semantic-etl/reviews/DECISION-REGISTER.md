@@ -55,6 +55,20 @@ This log records review judgments and the scope of each change. Aaron's existing
 | EX-07 | Bind exact target dependencies and reference outcomes, including when an input is unavailable. | NSC I-17/20/22/23, N29, Executor steps 1–9, SDD R-S26, A5 | EX21–22. Target results must be usable under the pinned contract. | Block |
 | EX-08 | Define dialect, refusal order and resource limits before expanding numeric identifiers or serializing exceptional strings. | E1–9/E22/EXE-01–05, N6/N7/N28, I-7, A8/A24 | EX23 plus exponent, nested exact numbers, surrogate escape and dialect cases | Revise |
 
+## [4 · Projection](04-projection.md) · Item 10
+
+| ID | Recommendation and reason | Affected specifications and clauses | Evidence or acceptance test | Disposition |
+|---|---|---|---|---|
+| PR-01 | Distinguish canonical contract identity from byte integrity. | NSC §6.5, SDD R-S25, E23 and inputs, A14/A18 | Example 85838e30 vs 840fb57d. Reformat contract and repeat pairing. | Block |
+| PR-02 | Prove both endpoints were checked. Accept opaque field IDs and canonical compact terms. | SDD R-S8/26/27/35/37, A1–6/A19–22, C2/3 | Genuine format 4 dictionary, missing endpoint, external target and containment direction | Block |
+| PR-03 | Retain preserved empty text and distinguish terminal absence, supplied, normalized and raw-only outcomes. | NSC N5/N8/N20, E11/E19, A7–11/A24/A27, C4 | R-005 absent sensor, padded TBD, +007 parser and an unrepresentable token | Revise |
+| PR-04 | Prefer distinct V nodes for lists. Include position, role and record metadata. | A3/A23, Part A trace, B1/B4/B9/B11 | Equal values separated by a hole retain distinct positions. | Block list handling |
+| PR-05 | Keep extract-scoped names. Compare stable logical facts across snapshots. | A13–17/A26, C1/C7/C8 | One changed note renames 51 of 59 subjects. Only vocabulary may carry declaration axioms. | Revise C7 |
+| PR-06 | Compare latest eligible values by logical field, source and time. Prevent incompatible units appearing equivalent. | A28, B1–6/B12, PDM §5.6 | Future reading, equal time, 10 kg vs 10 lb, same-named unrelated fields | Block |
+| PR-07 | Apply record-order spelling, not lexical minimum. Label omission counts by unit. | B6/B8, left-out.json | Variation 2 should show 12.50. Count 32 values, 12 records and 4 roles as nodes. | Correct illustration |
+| PR-08 | Bind evidence to assertions and reading manifests, complete the envelope and use one identity view. | A26, B7/B9/B14, SHML C-17/18, PDM §5.8 | Re-reading identical bytes gives a second assertion. Reject stale identity digests. | Block |
+| PR-09 | Keep field-specific predicates and the ontology controls. Preserve prior versions until the broader suite passes. | A2/A12/A25, C1–10, Graph Pattern P-2a/V-2, PROJECTION v0.2 | C5 passed. Need real SDD, JSON, refusal, parity and replay cases. | Retain design, qualify evidence |
+
 ## [5 · Entity resolution](05-entity-resolution.md) · Item 9
 
 | ID | Recommendation and reason | Affected specifications and clauses | Evidence or acceptance test | Disposition |
@@ -83,3 +97,14 @@ This log records review judgments and the scope of each change. Aaron's existing
 | ERS-22 | D-22. Keep implementation sequencing out of the specification decision. | ERS §§11.1, 13.1 | Checkpoints describe future evaluation only. | Withdrawn |
 | ERS-23 | Define a claims manifest and deterministic N-Quads import. The supplied example lacks the layer declaration required by ERS. | Projection Part A outputs, A17, ERS §§1.3, 4.5, 7.2, R-71, F-32 and architecture | Register the worked projector output with a valid declaration. Reject an operational graph, unknown layer or mismatched digest. | Revise before integration |
 | ERS-24 | Specify split-node precedence, cluster encoding and representative selection. A split source could otherwise label two groups. | ERS §4.6, PDM §5.5, T85, Projection B2, B7, B14 | Assign two intervals on A to separate clusters with B and C. Keep A unjoined and use distinct eligible representatives. | Revise before integration |
+
+## [7 · Verification](07-verification.md) · Readiness and controls
+
+| ID | Recommendation and reason | Affected specifications and clauses | Evidence or acceptance test | Disposition |
+|---|---|---|---|---|
+| QA-01 | Identify the authoritative Manifest store. A repository holding the Manifest cannot also be pinned by it under §8.8. | SCMP-01 §§8.2, 8.8, 17.3 • Ariadne • CS-003 | Document a separate authoritative location if Ariadne is a mirror, or resolve the hosting conflict under the current controls before the next pin move. | Blocked for acceptance |
+| QA-02 | Keep CS-002 in force and account for the complete candidate inventory. | SCMP-01 §§8.8, 12.2, 16.5 • all six repositories | The historical replay matches. Replacing the exact Ariadne checkout with the later review snapshot fails three checks. Recompute after final edits. | Revise for CS-003 |
+| QA-03 | Reassess dependencies individually whenever a named digest changes. | SCMP-01 §§8.5–8.6, 16.2 • SDD, NSC, NSC-GEN, GPS, ERS, EPS | Thirteen dependency checks are UNKNOWN under twelve exceptions. Refresh each affected review and identify outstanding omitted dependencies. | Open |
+| QA-04 | Specify which checks cover moved Ariadne and EPS pins. Missing commands alone cannot establish N/A. | Policy service-suite and suite-na • SCMP-01 §16.2 | Establish applicability in the base policy or record a reasoned, authorized N/A. Include draft fixtures with command, revision and actual results. | Open |
+| QA-05 | Keep a separate record of all semantic passes against the final candidate, with adverse results preserved. | SCMP-01 §§15.3, 16.4–16.5, 21 • Constitution proofOfApproval | Verify intent, protected commitments, disclosure and scope on one frozen candidate. Only formal acceptance requires the specified approval record. | Blocked for acceptance |
+| QA-06 | Route the E-PC reproducibility defect separately and preserve frozen files. | Ariadne E-PC annotator and ValueNet SHA256SUMS • no ETL rule change | Same failed test on both revisions. CRLF-only local reproduction passes. Establish a portable byte policy in the owning project. | Separate follow-up |
