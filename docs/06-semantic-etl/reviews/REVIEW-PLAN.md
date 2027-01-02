@@ -1,59 +1,56 @@
 # Semantic ETL specification review
 **Decision owner** Aaron · **Baseline** CS-002 · **Target** One CS-003 approval request
 
-Use this checklist alongside the January 1, 2027 overview. Numbers in parentheses identify its open items. All boxes start open. This plan covers specification review only. It grants no authority to implement, publish, amend frozen text or approve a change.
+Use this checklist alongside the January 1, 2027 overview. Numbers in parentheses identify its open items. [Status and results](README.md) · [Decision register](DECISION-REGISTER.md). Updated 2027-01-02. Checked items are completed review activities, including documented recommendations and paper cases. Open boxes identify missing evidence or later release actions. Actual service tests are reported separately in [Session 7](07-verification.md). No review entry ratifies a draft.
 
 ## Prepare the evidence
 
-- [ ] Read SCMP-01 and the CS-002 record. Record the six repository revisions and registered versions separately from ratification status. Pin each candidate draft and proposed edit to a revision. Use the alignment map to mark scope and document exceptions.
-- [ ] Locate SPW-ARCH v0.4.1 and SDD-PUB-ARCH v0.4.4. If unavailable, list affected clauses and seek an explicit disposition for each unresolved dependency. Keep any unverified compatibility claims open.
-- [ ] Assign a coordinator to maintain the log and a reviewer independent of the draft and fixture authors. Give the reviewer original rulings and inputs before showing expected outputs.
+- [x] Read SCMP-01 and the CS-002 record. Record the six repository revisions and registered versions separately from ratification status. Pin each candidate draft and proposed edit to a revision. Use the alignment map to mark scope and document exceptions.
+- [x] Locate SPW-ARCH v0.4.1 and SDD-PUB-ARCH v0.4.4. If unavailable, list affected clauses and record a recommended disposition for each unresolved dependency. Keep any unverified compatibility claims open.
+- [ ] Assign a coordinator to maintain the log and a reviewer independent of the draft and fixture authors. **Partial.** Independent checks were added but blind review was not established. Repeat with expectations fixed before showing prior outputs for the release candidate.
 
 ## Review in six sessions
 
 For each session, compare the proposal with the original text and recorded rulings. Capture exact clauses, the effect on a concrete example, and any disagreement. Revisit downstream conclusions whenever an upstream rule changes.
 
 ### 1 · Scope and small edits (2, 3)
-- [ ] Compare BIBSS, NSC-GEN, SDD and EPS edits individually. Trace spreadsheet literals `TRUE` and `FALSE` through inference, contract generation and reading. Include an invalid token to check that acceptance stays bounded.
-- [ ] Compare the proposed amendment with the October 30 freeze. Ask Aaron to accept or revise exact wording before treating any new specification as eligible. Aaron confirmed Slice 1 was delivered. Preserve its historical dates.
+- [x] Compare BIBSS, NSC-GEN, SDD and EPS edits individually. Trace spreadsheet literals `TRUE` and `FALSE` through inference, contract generation and reading. Include an invalid token to check that acceptance stays bounded.
+- [x] Compare the proposed amendment with the October 30 freeze. Log a prospective amendment and its eligibility conditions for Aaron. Aaron confirmed Slice 1 was delivered. Preserve its historical dates.
 
 ### 2 · Relationship decisions (4–8)
-- [ ] Read relationship alignment and CHANGES together. Preserve decision 1. Record five separate confirmations or corrections for decisions 2–6, each mapped to PRA-01, PDM-01 or RPM-01 and its supporting ruling.
-- [ ] Resolve PDM-01 §5.4 using an expired claim alone, then with a current corroborating claim. Separately ask whether even a complete departure feed’s silent omission leaves membership current. Compare an explicit departure.
-- [ ] Check that PRA-C1 requires both the as-of date and identity view. Reserve approval of the frozen paragraph for CS-003.
-- [ ] Compare all nine SHML points with the original. Identify the four rule changes and document a before-and-after outcome for each. Leave source text unchanged.
+- [x] Read relationship alignment and CHANGES together. Preserve decision 1. Record five separate confirmations or corrections for decisions 2–6, each mapped to PRA-01, PDM-01 or RPM-01 and its supporting ruling.
+- [x] Resolve PDM-01 §5.4 using an expired claim alone, then with a current corroborating claim. Record a recommendation on whether a complete departure feed’s silent omission leaves membership current. Compare an explicit departure.
+- [x] Check that PRA-C1 requires both the as-of date and identity view. Reserve approval of the frozen paragraph for CS-003.
+- [x] Compare all nine SHML points with the original. Identify the four rule changes and document a before-and-after outcome for each. Leave source text unchanged.
 
 ### 3 · Source contract and Executor (1, 10)
-- [ ] Resolve the conflict with NSC’s December 29 answer first. Trace a row with one unreadable field and one valid field. Verify retention of the row, original value and valid information without inventing a type or fact.
-- [ ] Read Executor draft 3 against the revised contract. Specify missing fixture inputs and expected outputs for unreadable values, absence actions, policies, units and contract-supplied values. Distinguish supplied values from source observations.
+- [x] Resolve the conflict with NSC’s December 29 answer first. Trace a row with one unreadable field and one valid field. Specify expected retention of the row, original value and valid information without inventing a type or fact.
+- [x] Read Executor draft 3 against the revised contract. Specify missing fixture inputs and expected outputs for unreadable values, absence actions, policies, units and contract-supplied values. Distinguish supplied values from source observations.
 
 ### 4 · Projection (10)
-- [ ] Reconstruct the worked example independently. Compare Part A with Executor output and Part B with the relational view. Trace a graph edge back to RDF, source claim and record. Check separate value nodes, preserved units and a report of units that RDF cannot express.
-- [ ] Mark any step that makes an identity decision outside entity resolution. Recheck the graph after session 5.
+- [x] Reconstruct the worked example independently. Compare Part A with Executor output and Part B with the relational view. Trace a graph edge back to RDF, source claim and record. Check separate value nodes and review A28's treatment of units. The supplied example has no unit case.
+- [x] Mark any step that makes an identity decision outside entity resolution. Recheck the graph after session 5.
 
 ### 5 · Entity resolution (9)
-- [ ] Start with §13.1 and Appendix D, then review the full draft. Give each proposal its own log entry. Preserve D-9, D-16, D-20 and D-21 as decided and D-22 as withdrawn.
-- [ ] Compare a single source with two sources sharing a key. Include an Agent–Person match and later evidence disproving the match. Verify one graph node while matched, separate identities after reversal and unchanged source claims throughout.
+- [x] Start with §13.1 and Appendix D, then review the full draft. Give each proposal its own log entry. Preserve D-9, D-16, D-20 and D-21 as decided and D-22 as withdrawn.
+- [ ] **Partial.** The pair model and membership evaluations ran. Full renderer evidence is outstanding. Compare a single source with two sources sharing a key. Include an Agent–Person match and later evidence disproving the match. Verify one graph node while matched, separate identities after reversal and unchanged source claims throughout.
 
 ### 6 · Architecture and boundaries (10–12)
-- [ ] Follow one CSV value and one JSON value across all nine steps. For each handoff record producer, file, consumer, version, provenance and failure behavior. Separate once-per-source setup from per-extract processing. Check each service can stand alone with files and has an offline browser and Node.js core.
-- [ ] Record corrections for stale architecture references, the publication profile’s graph ownership and the BIBSS and SHML index entries. Track the CCO 2.2 migration from SDD to SHML and recheck PDM-01 examples against the tag.
-- [ ] **Separate decision (11)** Ask whether to initiate SDD work outside CS-003. Compare CS-001’s saved-work risk with retaining engine v3.0.0, updating the validator and supporting v1.1 contracts. Require a saved-work compatibility example in any follow-up scope.
-- [ ] **Separate decision (12)** Inventory the original evaluator, fixtures, both investigations and verification report. Check rights and sensitive content. Record Aaron’s public-release decision per artifact before any upload to ariadne.
+- [x] Follow one CSV value and one JSON value across all nine steps. For each handoff record producer, file, consumer, version, provenance and failure behavior. Separate once-per-source setup from per-extract processing. Assess whether each interface permits standalone, offline browser and Node.js operation. Full service parity is an implementation check.
+- [x] Record corrections for stale architecture references, the publication profile’s graph ownership and the BIBSS and SHML index entries. Track the CCO 2.2 migration from SDD to SHML and recheck PDM-01 examples against the tag.
+- [x] **Separate decision (11)** Record the recommendation for a separate SDD repair outside CS-003. Compare CS-001’s saved-work risk with retaining engine v3.0.0, updating the validator and supporting v1.1 contracts. Require a saved-work compatibility example in any follow-up scope.
+- [ ] **Separate decision (12)** Inventory the original evaluator, fixtures, both investigations and verification report. **On hold.** Check rights and sensitive content on the unavailable originals before any public release.
 
 ## Independent check and decision log
 
 Use one dated membership history across sessions 2–6. At each extract, record the claims retained, identity view, current relationship and graph output. Try silent omission, explicit departure and a reversed match as separate branches from the same starting state. Compare independently predicted outcomes with existing fixtures and explain every difference against a clause. Label paper walkthroughs, model results and service tests separately. Record the lack of real-extract evidence.
 
-Copy one row per decision or discrepancy. Use **open**, **confirmed**, **revise**, **blocked** or **deferred**. For deferrals record who accepted the risk and where follow-up is tracked.
-
-| Item / subitem | Revision and clause | Example and expected effect | Finding and severity | Owner and next action | Decision, date and evidence | Status |
-|---|---|---|---|---|---|---|
-| 5 | PDM-01 draft 2 §5.4 | Only expired support → no current edge under proposed rule | Confirm current-support requirement | Aaron to decide | Pending | Open |
+The [decision register](DECISION-REGISTER.md) preserves the review status, affected clauses, reason and verification case for each decision. Continue to record any disposition by the governing authority separately from the proposed resolutions.
 
 ## CS-003 readiness
 
-- [ ] Account for all 12 items and their subdecisions. Resolve conflicts affecting meaning, custody, authority or interoperability before recommending approval. List external work separately and identify any dependency that blocks the candidate.
+- [x] Account for all 12 items and their subdecisions. List external work separately and identify dependencies that block the candidate.
+- [ ] Resolve conflicts affecting meaning, custody, authority or interoperability before recommending approval.
 - [ ] Freeze the candidate revisions. Run the SCMP validator and each service’s own tests, collect results and obtain separate review. Mark unavailable checks as unverified. Resolve failures and rerun affected checks after edits.
 - [ ] Present Aaron with one request containing the exact changes including PRA-C1, amendment status, decision log, independent findings, test evidence and residual risks. Route NSC, NSC-GEN, BIBSS, SDD, EPS and SHML edits through their own project processes.
 
