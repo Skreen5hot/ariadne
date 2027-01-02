@@ -93,7 +93,7 @@ The projection's statements are in named graphs, and a rule names none. Run on t
 
 ## Decisions and statements by people
 
-- **RV14. A decision** has an identifier, a kind, a target, a reason, who took it and when. A *retract* also has a scope (RV16). To *supersede* also names the replacement. A decision is never changed.
+- **RV14. A decision** has an identifier, a kind, a target, a reason, who took it and when. A *retract* may also state a scope (RV16). To *supersede* also names the replacement. A decision is never changed.
 
 | Kind | Target | Effect |
 | --- | --- | --- |
@@ -103,7 +103,7 @@ The projection's statements are in named graphs, and a rule names none. Run on t
 | `withdraw` | An earlier decision | That decision no longer applies, from this date on |
 
 - **RV15. What a retraction does.** A retracted assertion supports no edge. A retracted value is not a start, an end, a binding, a name for matching or a property. A retracted type is not a label and does not complete a rule. A thing that loses its last type stays, without a label. Each stays on record, with the decision beside it. A retracted assertion has the status Rejected, and its reason names the decision. When the newest value is retracted, the one before it counts again, as PDM-A27 already has it for relations.
-- **RV16. How far a retraction reaches.** It MUST say one of two things. `this-reading`: what this one reading says. `this-source`: the same statement by the same source in every reading, earlier or later, until the retraction is withdrawn. Each later repeat is kept and reported. The same statement from another source counts in both cases. *Which of the two is meant when nobody says is open for Aaron: see [below](#one-decision-for-aaron). Until then, a file without a scope is refused.*
+- **RV16. How far a retraction reaches.** It can say one of two things, and means the first when it says neither. `this-reading`: what this one reading says. `this-source`: the same statement by the same source in every reading, earlier or later, until the retraction is withdrawn. Each later repeat is kept and reported. The same statement from another source counts in both cases. *Aaron decided the default on 2 January 2027: see [below](#decided-by-aaron).*
   - A value node alone does not name a reading, because identical bytes read twice give one node. So the target of a value or a type also names the manifest.
   - *This reading* is the contract ID, the extract and the reading time. A corrected mapping gives the same reading a new graph, a new manifest and new assertion identifiers. A retraction that hung on those would silently end with the next correction. It stays, as long as the corrected graph makes the same statement.
   - For a relation, the same statement means the same source, contract, mapping, subject and object. For a value, the same thing, field and value. For a type, the same thing and class. A described thing is compared by its values, as in PDM-A24.
@@ -181,13 +181,15 @@ Five files in canonical form (RFC 8785). Lists are sorted by the RFC 8785 text o
 
 They are checked in this order. The first that applies stops the run with nothing written, and names every fault of that kind.
 
-## One decision for Aaron
+## Decided by Aaron
+
+**A retraction that does not say how far it reaches covers only that one reading.** Aaron chose this on 2 January 2027. These were the options.
 
 Someone finds that HR has the wrong manager for Lee, and retracts the claim with a reason. Next month HR's file still says the same. Each retraction can say how far it reaches. What should it mean when it does not say?
 
 | | What you get | What it costs |
 | --- | --- | --- |
-| **That one reading (the [review](../reviews/08-completeness.md) recommends this, and I now agree)** | Nobody silences a source by accident. Whoever wants more says so once | A known error comes back with the next file when the person forgot to say more. Until someone notices, it shows as true |
+| **That one reading (chosen; the [review](../reviews/08-completeness.md) recommended it too)** | Nobody silences a source by accident. Whoever wants more says so once | A known error comes back with the next file when the person forgot to say more. Until someone notices, it shows as true |
 | **Every repeat by that source** | An error is corrected once | If HR turns out to be right, the relation stays hidden until someone withdraws the retraction |
 
 My first version had only the second. An explicit scope makes both available, so the default can be the one that hides less.

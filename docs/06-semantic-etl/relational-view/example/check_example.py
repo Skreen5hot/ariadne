@@ -165,7 +165,7 @@ def run(readings, decl, request, decisions=(), statements=(), same=(), engine="r
         if d["kind"] != "retract" or not stands(d["id"]): continue
         ks = claim.get(d["target"].get("assertion"), set()) | ({value[d["target"]["value"]]} if d["target"].get("value") in value else set())
         if not ks or not may(d, ks): ks = set(); report.append(dict(code="decision-not-applied", decision=d["id"]))
-        if d["scope"] == "this-reading":
+        if d.get("scope", "this-reading") == "this-reading":
             m = whole[d["target"]["manifest"]] if "manifest" in d["target"] else named[d["target"]["assertion"]]; ks = {k + (same_reading(m),) for k in ks}
         gone |= ks; why.update({k: d for k in ks})
     fault = usable(decl) or ("not-accepted" if request["asKnown"] == "then" and decl["acceptance"]["at"][:10] > cut else None); st = View(decl, engine, identity=same)
@@ -247,6 +247,8 @@ def main():
     check("As known on 4 January, it was not yet made", any(e[0] == "INITECH" for e in edges(run(both, decl, req("2027-01-04", "2027-01-04"), decisions=[wrong, undo]))))
     once = {**wrong, "id": "dec-4", "scope": "this-reading"}; v = run(both, decl, req(), decisions=[once])
     check("A retraction of one reading leaves the later reading to count (RV16)", edges(v) == edges(plain) and "retracted-repeated" not in codes(v) and sum(e["status"] == "Rejected" for e in json.loads(v["evaluation.json"])) == 1)
+    silent = {k: x for k, x in once.items() if k != "scope"}
+    check("One that does not state its scope means that reading (RV16)", edges(run(both, decl, req(), decisions=[silent])) == edges(plain))
     again = {**undo, "id": "dec-5", "target": dict(decision="dec-3"), "at": "2027-01-14T09:00:00Z"}
     check("A withdrawal can itself be withdrawn, in any order of the file (RV17)", all(edges(run(both, decl, req(), decisions=ds)) == edges(t) for ds in ([wrong, undo, again], [again, undo, wrong])))
     check("A person named for another source cannot retract this one's claim (RV17)", edges(run(both, decl, req(who=[dict(name="Robin", sources=["crm"])]), decisions=[wrong])) == edges(plain))

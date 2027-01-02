@@ -828,18 +828,15 @@
     },
     {
      "if": {
-      "properties": {
-       "kind": {
-        "const": "retract"
+      "not": {
+       "properties": {
+        "kind": {
+         "const": "retract"
+        }
        }
       }
      },
      "then": {
-      "required": [
-       "scope"
-      ]
-     },
-     "else": {
       "properties": {
        "scope": false
       }
