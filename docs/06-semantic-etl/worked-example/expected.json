@@ -11,7 +11,7 @@
   "the same file, when 'N/A' is not declared": {"things with code 'N/A'": 1, "things with code 'N/A '": 1}},
  "stage 3": {
   "identical bytes read twice": {"graphs": 1, "readings": 2, "assertions": 2, "edges": [["shop 1", "partOf", "shop 2", null]], "without an accepted source": []},
-  "one value changed": {"holds": [], "mail on 2027-04-01": ["sales@acme.example"], "mail on 2027-02-01": ["info@acme.example"], "mail on 2027-02-01, if the review's default is chosen": ["sales@acme.example"]},
+  "one value changed": {"holds": [], "mail on 2027-04-01": ["sales@acme.example"], "mail on 2027-02-01": ["info@acme.example"]},
   "a column renamed": {"holds": ["column-gone att:party.mail"], "unread": ["/parties/*/e-mail"], "claims made": false},
   "a mapping corrected": {"graphs for one extract": 2, "graphs that count": 1, "edges": [["shop 1", "partOf", "shop 2", null]], "without an accepted source": []}},
  "stage 4": {

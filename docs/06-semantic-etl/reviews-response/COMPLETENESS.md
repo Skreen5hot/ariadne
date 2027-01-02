@@ -37,7 +37,7 @@ Both can be changed later without touching the source files.
 
 | ID | State |
 | --- | --- |
-| D1, what a property means on a past date | **Open.** The draft shows what the source had said by then. The review shows the newest statement with its date. [Consequences](../values-and-types/plain-values-and-types-draft-1.md#one-decision-for-aaron). Its second half is settled: after a retraction the value before it counts again, as PDM-A27 already has it for relations |
+| D1, what a property means on a past date | **Decided by Aaron, 2 January 2027:** a past date shows what the source had said by then. The review had recommended the newest statement with its date. [Consequences](../values-and-types/plain-values-and-types-draft-1.md#decided-by-aaron). Its second half is settled: after a retraction the value before it counts again, as PDM-A27 already has it for relations |
 | D2, what belongs in "as known then" | **Follows from Aaron's decision of 2 January** (PDM-A28): "what did we have grounds to say on that day". A mapping or match made later was no ground then. The review comes to the same answer. Aaron can correct this reading |
 | D3, how far a withdrawal reaches | **Half open.** Scoped authority and an explicit scope are in the draft. Open is what applies when nobody states a scope. I now agree with the review: the one reading. [Consequences](../relational-view/relational-view-specification-draft-1.md#one-decision-for-aaron) |
 | D4, erasure | **Open.** The review and I recommend the same: remove what must be removed, keep as little as the law allows, and mark the loss. The review adds that a digest, a name or a date can itself identify someone, so "the record that it existed" may have to go too. No real personal data until this is settled |

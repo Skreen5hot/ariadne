@@ -10,7 +10,7 @@ Relations have rules for being believed, being current and being corrected. Plai
 
 | Question | Answer | It follows from |
 | --- | --- | --- |
-| Asked about 1 February, do I see a value first read in June? | No, unless the source says it applied by then, or the field never changes. *Open for Aaron, see [below](#one-decision-for-aaron)* | A relation is not carried back before it was known (PDM-A13) |
+| Asked about 1 February, do I see a value first read in June? | No, unless the source says it applied by then, or the field never changes. *Decided by Aaron, 2 January 2027, see [below](#decided-by-aaron)* | A relation is not carried back before it was known (PDM-A13) |
 | Does a value nobody repeats grow old? | Not by itself. It is always shown with its date. A person may set a period for a field | Aaron, 1 January: absence alone changes nothing |
 | Lee's record says `status: left`, with no date. Is the department still current? | No, from the day the source said so | The source's own words, read on a known day |
 | Does a type expire? | No. Only a corrected mapping or a retraction changes it | A type comes from an accepted mapping, not from the row |
@@ -50,16 +50,18 @@ The dates are read from the same record as the value, and only accepted values c
 
 **A rule reads fields in another way,** and that is right. RV10 gives a rule the latest answer whatever the date. The date of a purchase does not change with time, so a new one corrects the old. A rule that reads a state, such as a status, needs the answer for its date. Its binding then says `"asOf": true`, and PV1 to PV5 apply.
 
-## One decision for Aaron
+## Decided by Aaron
+
+**A past date shows what the source had said by then.** Aaron chose this on 2 January 2027. These were the options.
 
 HR is read in January and says *analyst*. It is read in June and says *manager*. Someone asks about 1 February, with everything known today.
 
 | | What you get | What it costs |
 | --- | --- | --- |
-| **Show what the source had said by then: *analyst* (in the draft, PV2)** | Values and relations of one answer follow one rule. Nothing from June looks like a fact about February | A thing first read in June has no values in February unless the source gives a start or the field is declared as never changing |
+| **Show what the source had said by then: *analyst* (chosen, PV2)** | Values and relations of one answer follow one rule. Nothing from June looks like a fact about February | A thing first read in June has no values in February unless the source gives a start or the field is declared as never changing |
 | **Show the newest statement, with its date: *manager, read in June* (the [review](../reviews/08-completeness.md), D1)** | Nothing has to be declared, and the text in force stays (B5) | Edges are February's and values are June's. A reader who misses the date takes *manager* for February's title |
 
-Neither claims to know what was true in February. I recommend the first. With a cut-off on 1 February, both show *analyst*. If you choose the second, PV2 and its checks fall away, and PV1 and PV3 to PV7 stay.
+Neither claims to know what was true in February. With a cut-off on 1 February, both show *analyst*.
 
 ## A record that says a relation is over
 

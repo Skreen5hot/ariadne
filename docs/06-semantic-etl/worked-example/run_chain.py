@@ -101,7 +101,7 @@ def view(readings, decls, req, decisions=(), match=None):
     return dict(relations=get("relations.json"), evaluation=get("evaluation.json"), assertions=get("assertions.json"), identity=sha(J(match)) if match else None, req=req, outs=outs)
 
 # ---- 5. property graph: labels (PT2), values (PV1 to PV7), edges ----
-def graph(readings, v, match=None, newest=False):
+def graph(readings, v, match=None):
     if (sha(J(match)) if match else None) != v["identity"]: raise Refused("nothing written")
     used = rv.in_use(readings, v["req"]); rep = {n: min(p) for p in (match["pairs"] if match else ()) for n in p}; r_ = lambda n: rep.get(n, n); said, types, names = {}, {}, {}
     for r in used:
@@ -113,7 +113,7 @@ def graph(readings, v, match=None, newest=False):
                 x = next(str(x) for role in project.ROLE.values() for x in r["g"].objects(s, URIRef(project.full(role)))); said.setdefault((x, f[str(p)]["key"]), set()).add(values.Val(str(o), r["man"]["readAt"][:10])); names[f[str(p)]["key"]] = f[str(p)]["name"]
     nodes = {}
     for (n, _), xs in sorted(types.items()): node = nodes.setdefault(r_(n), dict(id=r_(n), labels=set(), properties={})); node["labels"] |= set(values.types(xs))
-    for (n, k), vs in sorted(said.items()): got = values.show(vs, "9999-12-31" if newest else v["req"]["date"])[0]; nodes[r_(n)]["properties"][names[k]] = got if got else None
+    for (n, k), vs in sorted(said.items()): got = values.show(vs, v["req"]["date"])[0]; nodes[r_(n)]["properties"][names[k]] = got if got else None
     return dict(nodes=[{**n, "labels": sorted(n["labels"])} for n in nodes.values()], edges=[{"type": e["predicate"].rsplit("/", 1)[-1], "from": e["subject"], "to": e["object"], "start": e["start"], "evidence": e["assertions"]} for e in v["relations"]])
 
 # ---- the stages ----
@@ -143,10 +143,10 @@ def main():
     renew = lambda f: intake.renew(c, {"art:file": (f + ".json", src[f])}, "2027-03-10T07:00:00Z"); cm, ca = renew("shop-march"), renew("shop-april-renamed"); saved += [cm, ca]
     r1b = read(c, d, src["shop-january"], "2027-01-12"); r3 = read(cm, d, src["shop-march"], "2027-03-10"); res1, res3, res4 = execute(c, src["shop-january"]), execute(cm, src["shop-march"]), execute(ca, src["shop-april-renamed"])
     twice = view([r1, r1b], [P], now); mail = lambda g: next(n["properties"].get("mail") for n in g["nodes"] if n["id"] == thing("shop", "1")); label = lambda g, x="1": next(n["labels"] for n in g["nodes"] if n["id"] == thing("shop", x))
-    at = lambda day, **k: mail(graph([r1, r3], view([r1, r3], [P], request(day)), **k)); rep = intake.compare(res3, res4)
+    at = lambda day: mail(graph([r1, r3], view([r1, r3], [P], request(day)))); rep = intake.compare(res3, res4)
     d0 = dictionary(c, party="Person"); p1 = read(c, d0, src["shop-january"], "2027-01-05"); p2 = read(c, d, src["shop-january"], "2027-01-05", added="2027-03-15", received="2027-01-05"); hist = [p1, p2, r3]; fixed = view([p1, p2], [P], now)
     got["stage 3"] = {"identical bytes read twice": {"graphs": len({r["man"]["graph"] for r in (r1, r1b)}), "readings": len({r["id"] for r in (r1, r1b)}), "assertions": sum(x["predicate"] == P["predicate"] for x in twice["assertions"]), "edges": edges(twice), "without an accepted source": edges(view([r1, r1b], [part_of(())], now))},
-        "one value changed": {"holds": intake.compare(res1, res3)["holds"], "mail on 2027-04-01": at("2027-04-01"), "mail on 2027-02-01": at("2027-02-01"), "mail on 2027-02-01, if the review's default is chosen": at("2027-02-01", newest=True)},
+        "one value changed": {"holds": intake.compare(res1, res3)["holds"], "mail on 2027-04-01": at("2027-04-01"), "mail on 2027-02-01": at("2027-02-01")},
         "a column renamed": {"holds": [" ".join(h.values()) for h in rep["holds"]], "unread": rep["unread"], "claims made": intake.go_on(rep, res4)},
         "a mapping corrected": {"graphs for one extract": len({r["man"]["graph"] for r in (p1, p2)}), "graphs that count": len(rv.in_use([p1, p2], now)), "edges": edges(fixed), "without an accepted source": edges(view([p1, p2], [part_of(())], now))}}
 
