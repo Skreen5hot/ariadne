@@ -1409,6 +1409,6 @@ Its sections 1 to 14 describe themselves as 0.1.0 with only Appendix A added, an
 | 4.6, R-79 | Order of reading; split nodes leave before a representative is chosen; exact bytes of the cluster key | One split node could have stood for two clusters |
 | 5.6, 5.7, R-18, R-49, F-34 | DISTINCT waits for the required checks | An exclusion could be issued while a contest or hold was still unknown |
 | 5.7, R-50, F-33 | One primary reason for each component pair | Two pairs of one conflict were reported as HELD and CONTESTED |
-| A.4, A.6, R-80, F-35 | A key without dates counts only where the policy names it, and the match says so | The draft left open what a missing date implies |
+| A.4, A.6, R-80, F-35 | A key without dates counts only where the policy names it, and the match says so | The draft left open what a missing date implies. Decided by Aaron on 2 January 2027 |
 | A.6, R-68, D-18, F-36 | A key below the floor does not contest an exclusion | Two sections gave different answers |
 | A.2, A.3, A.6, A.7, L-14 | Unrounded comparison, 253 pairs for 0.985, and what to do with empty samples | 246 pairs were said to reach 0.985, and an empty audit gave no number |

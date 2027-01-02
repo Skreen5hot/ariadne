@@ -7,17 +7,16 @@ The [review](../reviews/README.md) has 84 entries. Each one is answered here, an
 | Outcome | Entries | Meaning |
 | --- | --- | --- |
 | Done | 37 | The draft now has it |
-| Done differently | 2 | The problem is fixed in another way than proposed |
+| Done differently | 3 | The problem is fixed in another way than proposed |
 | Kept as it was | 17 | The review agreed with the draft, or asked for no change |
 | Edit written for its owner | 18 | The text is ready. It belongs to a specification outside our drafts, which was not changed |
-| Aaron decides | 1 | I see it differently from the review. Both sides are below |
 | For CS-003 | 6 | Belongs to the next Change Set |
 | Open | 3 | Nobody can close it with a text now |
 | **Total** | **84** | |
 
-## Two places where I disagree with the review
+## Two places where the drafts differ from the review
 
-Both are written in the drafts the way I recommend. Aaron has decided the first. The second is open.
+Both are written in the drafts the way I recommend. Aaron decided both that way on 2 January 2027.
 
 ### 1. Asking about a past date
 
@@ -34,11 +33,13 @@ For a question about today, both give the same answer. For a moral person, this 
 
 ### 2. Matching on a key that has no dates
 
+**Decided by Aaron on 2 January 2027: allowed when a policy names the key.**
+
 ERS-16. Two systems both hold badge number 4471, and neither says from when to when it was valid. Is it one person?
 
 | | What you get | What it costs |
 | --- | --- | --- |
-| **Allowed when a policy names the key (recommended, in the draft)** | One person, and the match is marked "validity not checked". A later contradiction undoes it | If badge 4471 was given to someone new, two people are treated as one until something contradicts it |
+| **Allowed when a policy names the key (chosen, in the draft)** | One person, and the match is marked "validity not checked". A later contradiction undoes it | If badge 4471 was given to someone new, two people are treated as one until something contradicts it |
 | **Only when someone vouches that the key is never reassigned (the review)** | Two people until then. Hardly any false matches from reused keys | A source without dates cannot match on email or badge until a person has vouched for that key. Correct matches are missed, with nothing to show for it |
 
 You ruled on 31 December that shared keys are valid and may be proven false later. The draft follows that. The strict form is safer where a false match does harm, and a policy can still choose it for a given key.
@@ -131,7 +132,7 @@ You ruled on 31 December that shared keys are valid and may be proven false late
 | ERS-13 | Kept as it was | Closure still needs authority and complete checks |
 | ERS-14 | Done | Clusters are read first. Only a pair covered by none of the three lists was not evaluated. §4.6 |
 | ERS-15 | Kept as it was | Rules stay pinned by version. OI-1 stays open |
-| ERS-16 | **Aaron decides** | Draft.2 lets a policy admit a key without dates, with a mark on the match. The review wants more. See [below](#2-matching-on-a-key-that-has-no-dates) |
+| ERS-16 | Done differently | Aaron decided on 2 January 2027: a policy that names the key may admit it without dates, and the match is marked. R-80, F-35. See [below](#2-matching-on-a-key-that-has-no-dates) |
 | ERS-17 | Done | Unrounded comparison, 253 pairs for 0.985, and no score from an empty audit. A.2, A.6 |
 | ERS-18 | Done | A key below the floor does not contest an exclusion. R-68, F-36 |
 | ERS-19 | Kept as it was | Uniqueness alone is no ground for DISTINCT |
