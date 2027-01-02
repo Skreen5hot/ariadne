@@ -1,0 +1,27 @@
+ariadne, a6affffce2ab0b2080e991b17d4f2dbb7aff9eb2, copy of a clean clone, 2027-01-02, node v22.24.0, Python 3.13.18, rdflib 7.6.0
+These are the checks that come with the specifications. The Policy does not name them. They test the texts and examples, not a service.
+
+exit 0  relational                   python3 pra_semantic_fixtures.py
+        Counter({'pass': 99}) 99
+exit 0  relational                   python3 check_docs.py
+        documents and code agree
+exit 0  relational                   python3 check_handover.py
+        10 of 10 pass
+exit 0  source-contract              node check.mjs
+        125 checks passed
+exit 0  entity-resolution            node check.mjs
+        L-13 perfect key, 2.0% duplicate records in one source: uniqueness 0.9804, one-to-one 0.9800 (both need 0.995)
+exit 0  architecture/projector-example python3 project.py
+        manifest.json same
+exit 0  architecture/projector-example python3 lpg.py
+        view.json same
+exit 0  architecture/executor-fixtures python3 check.py
+        survey references same
+
+Tracked files changed by these checks: 0
+
+Repository's own tests, python3 -m pytest -q tests, each on a fresh copy
+base 37ac917:  1 failed, 486 passed, 4 skipped in 1.03s
+candidate:     1 failed, 486 passed, 4 skipped in 1.21s
+The one failure, on both: tests/e-pc/test_annotator_tool.py::test_generated_tool_is_current. The checkout's line endings differ from those the page was made with (E-PC experiment).
+The test rewrites that page, so a second run on the same copy passes. That second run does not count.

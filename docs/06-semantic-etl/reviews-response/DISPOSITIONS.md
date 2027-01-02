@@ -1,8 +1,8 @@
 # What was done about the review
 
-Jan 2, 2027 · Draft for Aaron's review
+Jan 2, 2027 · *The revised specifications came into force the same day with [CS-003](../scmp/config/changes/CS-003/README.md), which settles the six entries marked For CS-003.*
 
-The [review](../reviews/README.md) has 84 entries. Each one is answered here, and the review's own files are unchanged. "Done" means the text is written. It does not mean accepted, and no service has been built or tested.
+The [review](../reviews/README.md) has 84 entries. Each one is answered here, and the review's own files are unchanged. "Done" means the text is written. No service has been built or tested.
 
 | Outcome | Entries | Meaning |
 | --- | --- | --- |

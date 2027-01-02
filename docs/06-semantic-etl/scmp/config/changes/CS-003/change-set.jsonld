@@ -1,0 +1,1107 @@
+{
+  "@context": {
+    "@vocab": "https://w3id.org/semantic-etl/scmp#"
+  },
+  "@id": "urn:semantic-etl:change:CS-003",
+  "@type": "ChangeSet",
+  "baseConfiguration": "sha256:2e5373580199fec2832ef053a91c2978ceb015669b23ffe3f0aeab091de9069c",
+  "intent": "Put the revised specifications of the Semantic ETL pipeline in force, as the answer to the review of January 2027. Four registered specifications move to new versions, and eight artifacts are registered for the first time. The ariadne pin moves to the revision that holds them. No service changes, and nothing is authorized to be built.",
+  "affectedArtifacts": [
+    "urn:semantic-etl:pipeline-architecture",
+    "urn:semantic-etl:executor-spec",
+    "urn:semantic-etl:projection-standard",
+    "urn:semantic-etl:nsc-revision-proposal",
+    "urn:semantic-etl:shml-etl-profile",
+    "urn:semantic-etl:relational-reference-model",
+    "urn:semantic-etl:projection-example",
+    "urn:semantic-etl:executor-acceptance-cases",
+    "urn:semantic-etl:entity-resolution-spec",
+    "urn:semantic-etl:pra-01",
+    "urn:semantic-etl:pdm-01",
+    "urn:semantic-etl:rpm-01",
+    "urn:semantic-etl:sdd-projection-proposal",
+    "urn:semantic-etl:graph-pattern-standard",
+    "urn:semantic-etl:entity-resolution-appendix-a"
+  ],
+  "candidateManifest": {
+    "location": "candidate-manifest.jsonld",
+    "digest": "sha256:b8bbaf5c36ea394da4dd55d561e7e5ed06150ce6f9a2b575ab74f63a33d9befb"
+  },
+  "proposedModifications": {
+    "repositories": "ariadne moves from 37ac917ce04cb91488cc96a590f024c4043da79d to a6affffce2ab0b2080e991b17d4f2dbb7aff9eb2, branch claude/cs-003-candidate. No other pin moves.",
+    "newVersions": {
+      "urn:semantic-etl:entity-resolution-spec": {
+        "from": [
+          "docs/03-specifications/ERS-RS-CORE_v0.2.0.md"
+        ],
+        "to": [
+          "docs/06-semantic-etl/entity-resolution/ERS-RS-CORE-v0.3.0-draft.2.md",
+          "docs/06-semantic-etl/entity-resolution/check.mjs"
+        ]
+      },
+      "urn:semantic-etl:pra-01": {
+        "from": [
+          "docs/03-specifications/PRA-01-Principle-of-Relational-Accessibility.md"
+        ],
+        "to": [
+          "docs/06-semantic-etl/relational/PRA-01-draft-3.md"
+        ]
+      },
+      "urn:semantic-etl:pdm-01": {
+        "from": [
+          "docs/03-specifications/PDM-01-Predicate-Declaration-Model.md"
+        ],
+        "to": [
+          "docs/06-semantic-etl/relational/PDM-01-draft-3.md"
+        ]
+      },
+      "urn:semantic-etl:rpm-01": {
+        "from": [
+          "docs/03-specifications/RPM-01-Relational-Projection-Methodology.md"
+        ],
+        "to": [
+          "docs/06-semantic-etl/relational/RPM-01-draft-3.md"
+        ]
+      }
+    },
+    "registered": {
+      "urn:semantic-etl:pipeline-architecture": [
+        "docs/06-semantic-etl/architecture/pipeline-architecture-draft-2.md"
+      ],
+      "urn:semantic-etl:executor-spec": [
+        "docs/06-semantic-etl/architecture/executor-specification-draft-4.md"
+      ],
+      "urn:semantic-etl:projection-standard": [
+        "docs/06-semantic-etl/architecture/projection-standard-draft-4.md"
+      ],
+      "urn:semantic-etl:nsc-revision-proposal": [
+        "docs/06-semantic-etl/source-contract/NSC-revision-draft-2.md",
+        "docs/06-semantic-etl/source-contract/check.mjs"
+      ],
+      "urn:semantic-etl:shml-etl-profile": [
+        "docs/06-semantic-etl/relational/SHML-proposed-changes.md"
+      ],
+      "urn:semantic-etl:relational-reference-model": [
+        "docs/06-semantic-etl/relational/check_docs.py",
+        "docs/06-semantic-etl/relational/check_handover.py",
+        "docs/06-semantic-etl/relational/pra_reference_evaluator.py",
+        "docs/06-semantic-etl/relational/pra_semantic_fixtures.py"
+      ],
+      "urn:semantic-etl:projection-example": [
+        "docs/06-semantic-etl/architecture/projector-example/"
+      ],
+      "urn:semantic-etl:executor-acceptance-cases": [
+        "docs/06-semantic-etl/architecture/executor-fixtures/",
+        "docs/06-semantic-etl/reviews/03-source-contract-and-executor.md"
+      ]
+    },
+    "authorityReworded": [
+      "urn:semantic-etl:sdd-projection-proposal",
+      "urn:semantic-etl:graph-pattern-standard"
+    ],
+    "removed": {
+      "urn:semantic-etl:entity-resolution-appendix-a": "Merged into entity-resolution-spec as Appendix A. The file stays in ariadne."
+    },
+    "unregisteredPaths": "63 of the 102 changed paths belong to no registered artifact. They are the published copies of the SCMP records, the alignment documents, earlier drafts, the review and its answer, README files, and one .gitattributes rule. They have no standing in the configuration.",
+    "manifestHost": "The authoritative Manifest is in the project folder of this Claude project, scmp/config. ariadne holds a copy for reading. So ariadne can be pinned without conflict with SCMP-01 section 8.8 (review entry QA-01)."
+  },
+  "evidence": [
+    "docs/06-semantic-etl/reviews/ in ariadne: the review of January 2027, with 84 entries.",
+    "docs/06-semantic-etl/reviews-response/DISPOSITIONS.md: what was done about each entry, including two points where the drafts differ from the review by Aaron's decision.",
+    "Aaron's four decisions of 2027-01-02, by decision card in this project: messages cmsg_01SunxDFauAaTJExBcNKrrMdBrwvhJKakgiysCSiBNbbGs, cmsg_01SunxDFauAaTJExBcNKrrMd7vtTucmdormyLdzR1oySwu, cmsg_01SunxDFauAaTJExBcNKrrMdCYkqAZNPaXRS4B4w35PtyA and cmsg_01SunxDFauAaTJExBcNKrrMdL5s4vvNaYuMvW4X5YxAUqZ.",
+    "Aaron's direction to prepare CS-003: message cmsg_01SunxDFauAaTJExBcNKrrMdYWqvZZGMhjBnCBKLJAjF88."
+  ],
+  "exceptionsReassessed": "The 11 exceptions that stay name digests that do not change, so each still holds as approved. Their reasons were read again against the new texts. SDD's remain true: it does not read version 1.1 contracts. The Graph Pattern Standard's remain true, and it now governs nothing here. The exception for Appendix A goes with its artifact.",
+  "notApplicable": [
+    {
+      "check": "urn:semantic-etl:check:service-suite",
+      "rule": "urn:semantic-etl:rule:suite-na",
+      "repositories": [
+        "BIBS",
+        "nsc",
+        "cism2nsc",
+        "SemanticDataDictionary",
+        "edge-project-store"
+      ],
+      "reason": "Their inventory digests do not change."
+    },
+    {
+      "check": "urn:semantic-etl:check:service-suite",
+      "humanDetermined": true,
+      "outcomeUntilApproval": "UNKNOWN",
+      "repositories": [
+        "ariadne"
+      ],
+      "reason": "The pin moves, but the Policy names no command for ariadne, which holds documents and experiments and no service of this pipeline. The checks that come with the specifications were run instead, and so were ariadne's own tests, which give one failure on the base and the candidate alike, in an unrelated experiment (specification-checks.txt). Approving this request approves this outcome, for CS-003 only.",
+      "outcome": "N/A, approved by Aaron Damiano with this request"
+    }
+  ],
+  "changedPaths": [
+    {
+      "repository": "ariadne",
+      "path": ".gitattributes",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "README.md",
+      "change": "altered",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/README.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/alignment/CS-002-proposed/README.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/alignment/CS-002-proposed/approval-request.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/alignment/CS-002-proposed/candidate-manifest.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/alignment/CS-002-proposed/change-set.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/alignment/CS-002-proposed/service-suite.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/alignment/CS-002-proposed/validation.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/alignment/relationship-layer-alignment.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/alignment/small-edits.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/alignment/specification-alignment-map.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/executor-fixtures/README.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:executor-acceptance-cases"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/executor-fixtures/build.mjs",
+      "change": "added",
+      "artifact": "urn:semantic-etl:executor-acceptance-cases"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/executor-fixtures/check.py",
+      "change": "added",
+      "artifact": "urn:semantic-etl:executor-acceptance-cases"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/executor-fixtures/readings.contract.json",
+      "change": "added",
+      "artifact": "urn:semantic-etl:executor-acceptance-cases"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/executor-fixtures/readings.csv",
+      "change": "added",
+      "artifact": "urn:semantic-etl:executor-acceptance-cases"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/executor-fixtures/readings.expected.json",
+      "change": "added",
+      "artifact": "urn:semantic-etl:executor-acceptance-cases"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/executor-fixtures/survey.contract.json",
+      "change": "added",
+      "artifact": "urn:semantic-etl:executor-acceptance-cases"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/executor-fixtures/survey.expected.json",
+      "change": "added",
+      "artifact": "urn:semantic-etl:executor-acceptance-cases"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/executor-fixtures/survey.json",
+      "change": "added",
+      "artifact": "urn:semantic-etl:executor-acceptance-cases"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/executor-specification-draft-2.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/executor-specification-draft-3.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/executor-specification-draft-4.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:executor-spec"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/pipeline-architecture-draft-2.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:pipeline-architecture"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/pipeline-architecture-draft.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/projection-standard-draft-2.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/projection-standard-draft-3.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/projection-standard-draft-4.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:projection-standard"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/projector-example/README.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:projection-example"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/projector-example/assertions.json",
+      "change": "added",
+      "artifact": "urn:semantic-etl:projection-example"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/projector-example/edges.json",
+      "change": "added",
+      "artifact": "urn:semantic-etl:projection-example"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/projector-example/evidence.json",
+      "change": "added",
+      "artifact": "urn:semantic-etl:projection-example"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/projector-example/graph.nq",
+      "change": "added",
+      "artifact": "urn:semantic-etl:projection-example"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/projector-example/left-out.json",
+      "change": "added",
+      "artifact": "urn:semantic-etl:projection-example"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/projector-example/lpg.py",
+      "change": "added",
+      "artifact": "urn:semantic-etl:projection-example"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/projector-example/manifest.json",
+      "change": "added",
+      "artifact": "urn:semantic-etl:projection-example"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/projector-example/mapping.json",
+      "change": "added",
+      "artifact": "urn:semantic-etl:projection-example"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/projector-example/nodes.json",
+      "change": "added",
+      "artifact": "urn:semantic-etl:projection-example"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/projector-example/project.py",
+      "change": "added",
+      "artifact": "urn:semantic-etl:projection-example"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/projector-example/report.json",
+      "change": "added",
+      "artifact": "urn:semantic-etl:projection-example"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/projector-example/trace.json",
+      "change": "added",
+      "artifact": "urn:semantic-etl:projection-example"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/architecture/projector-example/view.json",
+      "change": "added",
+      "artifact": "urn:semantic-etl:projection-example"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/entity-resolution/ERS-RS-CORE-v0.3.0-draft.1.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/entity-resolution/ERS-RS-CORE-v0.3.0-draft.2.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:entity-resolution-spec"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/entity-resolution/check.mjs",
+      "change": "added",
+      "artifact": "urn:semantic-etl:entity-resolution-spec"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/relational/CHANGES.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/relational/PDM-01-draft-2.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/relational/PDM-01-draft-3.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:pdm-01"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/relational/PRA-01-draft-2.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/relational/PRA-01-draft-3.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:pra-01"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/relational/RPM-01-draft-2.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/relational/RPM-01-draft-3.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:rpm-01"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/relational/SHML-proposed-changes.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:shml-etl-profile"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/relational/check_docs.py",
+      "change": "added",
+      "artifact": "urn:semantic-etl:relational-reference-model"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/relational/check_handover.py",
+      "change": "added",
+      "artifact": "urn:semantic-etl:relational-reference-model"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/relational/pra_reference_evaluator.py",
+      "change": "added",
+      "artifact": "urn:semantic-etl:relational-reference-model"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/relational/pra_semantic_fixtures.py",
+      "change": "added",
+      "artifact": "urn:semantic-etl:relational-reference-model"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews-response/DISPOSITIONS.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/01-scope-and-small-edits.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/02-relationship-rules.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/03-source-contract-and-executor.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:executor-acceptance-cases"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/04-projection.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/05-entity-resolution.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/06-architecture.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/07-verification.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/DECISION-REGISTER.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/README.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/REVIEW-PLAN.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/contract-probes.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/history-probes.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/identity-parity.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/ontology.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/projection-probes.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/rel-probes.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/service-probes.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/reviews/variation-probes.py",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/SCMP-01-v0.4.0.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/SCMP-01-v0.4.0.md.sha256",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/CURRENT",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/README.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/accepted/2e5373580199.manifest.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/accepted/894f2289689e.manifest.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/changes/CS-000/approval-request.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/changes/CS-000/change-set.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/changes/CS-000/validation.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/changes/CS-001/candidate-manifest.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/changes/CS-001/change-set.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/changes/CS-001/validation.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/changes/CS-002/README.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/changes/CS-002/approval-request.json",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/changes/CS-002/candidate-manifest.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/changes/CS-002/change-set.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/changes/CS-002/service-suite.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/changes/CS-002/validation.txt",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/constitution.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/manifest.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/policy.jsonld",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/scmp/config/validators/scmp-check.mjs",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/source-contract/NSC-revision-draft-1.md",
+      "change": "added",
+      "artifact": null
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/source-contract/NSC-revision-draft-2.md",
+      "change": "added",
+      "artifact": "urn:semantic-etl:nsc-revision-proposal"
+    },
+    {
+      "repository": "ariadne",
+      "path": "docs/06-semantic-etl/source-contract/check.mjs",
+      "change": "added",
+      "artifact": "urn:semantic-etl:nsc-revision-proposal"
+    }
+  ],
+  "manifestChanges": [
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/@id",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/@type",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/authority",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/dependencyReview",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/dependsOn/urn:semantic-etl:entity-resolution-spec/@id",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/dependsOn/urn:semantic-etl:entity-resolution-spec/relationship",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/dependsOn/urn:semantic-etl:entity-resolution-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/digest",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/files/0",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/format",
+    "/artifacts/urn:semantic-etl:entity-resolution-appendix-a/repository/@id",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/authority",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/dependsOn/urn:semantic-etl:pdm-01/@id",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/dependsOn/urn:semantic-etl:pdm-01/relationship",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/dependsOn/urn:semantic-etl:pdm-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/dependsOn/urn:semantic-etl:pipeline-architecture/@id",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/dependsOn/urn:semantic-etl:pipeline-architecture/relationship",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/dependsOn/urn:semantic-etl:pipeline-architecture/reviewedDigest",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/dependsOn/urn:semantic-etl:projection-standard/@id",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/dependsOn/urn:semantic-etl:projection-standard/relationship",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/dependsOn/urn:semantic-etl:projection-standard/reviewedDigest",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/digest",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/files/0",
+    "/artifacts/urn:semantic-etl:entity-resolution-spec/files/1",
+    "/artifacts/urn:semantic-etl:executor-acceptance-cases/@id",
+    "/artifacts/urn:semantic-etl:executor-acceptance-cases/@type",
+    "/artifacts/urn:semantic-etl:executor-acceptance-cases/authority",
+    "/artifacts/urn:semantic-etl:executor-acceptance-cases/dependencyReview",
+    "/artifacts/urn:semantic-etl:executor-acceptance-cases/dependsOn/urn:semantic-etl:executor-spec/@id",
+    "/artifacts/urn:semantic-etl:executor-acceptance-cases/dependsOn/urn:semantic-etl:executor-spec/relationship",
+    "/artifacts/urn:semantic-etl:executor-acceptance-cases/dependsOn/urn:semantic-etl:executor-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:executor-acceptance-cases/dependsOn/urn:semantic-etl:nsc-revision-proposal/@id",
+    "/artifacts/urn:semantic-etl:executor-acceptance-cases/dependsOn/urn:semantic-etl:nsc-revision-proposal/relationship",
+    "/artifacts/urn:semantic-etl:executor-acceptance-cases/dependsOn/urn:semantic-etl:nsc-revision-proposal/reviewedDigest",
+    "/artifacts/urn:semantic-etl:executor-acceptance-cases/dependsOn/urn:semantic-etl:nsc-spec/@id",
+    "/artifacts/urn:semantic-etl:executor-acceptance-cases/dependsOn/urn:semantic-etl:nsc-spec/relationship",
+    "/artifacts/urn:semantic-etl:executor-acceptance-cases/dependsOn/urn:semantic-etl:nsc-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:executor-acceptance-cases/digest",
+    "/artifacts/urn:semantic-etl:executor-acceptance-cases/files/0",
+    "/artifacts/urn:semantic-etl:executor-acceptance-cases/files/1",
+    "/artifacts/urn:semantic-etl:executor-acceptance-cases/repository/@id",
+    "/artifacts/urn:semantic-etl:executor-spec/@id",
+    "/artifacts/urn:semantic-etl:executor-spec/@type",
+    "/artifacts/urn:semantic-etl:executor-spec/authority",
+    "/artifacts/urn:semantic-etl:executor-spec/dependencyReview",
+    "/artifacts/urn:semantic-etl:executor-spec/dependsOn/urn:semantic-etl:bibss-spec/@id",
+    "/artifacts/urn:semantic-etl:executor-spec/dependsOn/urn:semantic-etl:bibss-spec/relationship",
+    "/artifacts/urn:semantic-etl:executor-spec/dependsOn/urn:semantic-etl:bibss-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:executor-spec/dependsOn/urn:semantic-etl:executor-acceptance-cases/@id",
+    "/artifacts/urn:semantic-etl:executor-spec/dependsOn/urn:semantic-etl:executor-acceptance-cases/relationship",
+    "/artifacts/urn:semantic-etl:executor-spec/dependsOn/urn:semantic-etl:executor-acceptance-cases/reviewedDigest",
+    "/artifacts/urn:semantic-etl:executor-spec/dependsOn/urn:semantic-etl:nsc-revision-proposal/@id",
+    "/artifacts/urn:semantic-etl:executor-spec/dependsOn/urn:semantic-etl:nsc-revision-proposal/relationship",
+    "/artifacts/urn:semantic-etl:executor-spec/dependsOn/urn:semantic-etl:nsc-revision-proposal/reviewedDigest",
+    "/artifacts/urn:semantic-etl:executor-spec/dependsOn/urn:semantic-etl:nsc-spec/@id",
+    "/artifacts/urn:semantic-etl:executor-spec/dependsOn/urn:semantic-etl:nsc-spec/relationship",
+    "/artifacts/urn:semantic-etl:executor-spec/dependsOn/urn:semantic-etl:nsc-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:executor-spec/dependsOn/urn:semantic-etl:pipeline-architecture/@id",
+    "/artifacts/urn:semantic-etl:executor-spec/dependsOn/urn:semantic-etl:pipeline-architecture/relationship",
+    "/artifacts/urn:semantic-etl:executor-spec/dependsOn/urn:semantic-etl:pipeline-architecture/reviewedDigest",
+    "/artifacts/urn:semantic-etl:executor-spec/digest",
+    "/artifacts/urn:semantic-etl:executor-spec/files/0",
+    "/artifacts/urn:semantic-etl:executor-spec/format",
+    "/artifacts/urn:semantic-etl:executor-spec/repository/@id",
+    "/artifacts/urn:semantic-etl:graph-pattern-standard/authority",
+    "/artifacts/urn:semantic-etl:nsc-revision-proposal/@id",
+    "/artifacts/urn:semantic-etl:nsc-revision-proposal/@type",
+    "/artifacts/urn:semantic-etl:nsc-revision-proposal/authority",
+    "/artifacts/urn:semantic-etl:nsc-revision-proposal/dependencyReview",
+    "/artifacts/urn:semantic-etl:nsc-revision-proposal/dependsOn/urn:semantic-etl:nsc-spec/@id",
+    "/artifacts/urn:semantic-etl:nsc-revision-proposal/dependsOn/urn:semantic-etl:nsc-spec/relationship",
+    "/artifacts/urn:semantic-etl:nsc-revision-proposal/dependsOn/urn:semantic-etl:nsc-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:nsc-revision-proposal/digest",
+    "/artifacts/urn:semantic-etl:nsc-revision-proposal/files/0",
+    "/artifacts/urn:semantic-etl:nsc-revision-proposal/files/1",
+    "/artifacts/urn:semantic-etl:nsc-revision-proposal/format",
+    "/artifacts/urn:semantic-etl:nsc-revision-proposal/repository/@id",
+    "/artifacts/urn:semantic-etl:pdm-01/authority",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:entity-resolution-spec/@id",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:entity-resolution-spec/relationship",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:entity-resolution-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:pra-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:projection-standard/@id",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:projection-standard/relationship",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:projection-standard/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:relational-reference-model/@id",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:relational-reference-model/relationship",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:relational-reference-model/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:rpm-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:shml-etl-profile/@id",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:shml-etl-profile/relationship",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:shml-etl-profile/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:shml-spec/@id",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:shml-spec/relationship",
+    "/artifacts/urn:semantic-etl:pdm-01/dependsOn/urn:semantic-etl:shml-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pdm-01/digest",
+    "/artifacts/urn:semantic-etl:pdm-01/files/0",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/@id",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/@type",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/authority",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependencyReview",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:bibss-spec/@id",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:bibss-spec/relationship",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:bibss-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:entity-resolution-spec/@id",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:entity-resolution-spec/relationship",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:entity-resolution-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:executor-spec/@id",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:executor-spec/relationship",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:executor-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:graph-pattern-standard/@id",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:graph-pattern-standard/relationship",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:graph-pattern-standard/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:nsc-gen-spec/@id",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:nsc-gen-spec/relationship",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:nsc-gen-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:nsc-spec/@id",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:nsc-spec/relationship",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:nsc-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:pdm-01/@id",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:pdm-01/relationship",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:pdm-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:pra-01/@id",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:pra-01/relationship",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:pra-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:projection-standard/@id",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:projection-standard/relationship",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:projection-standard/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:rpm-01/@id",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:rpm-01/relationship",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:rpm-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:sdd-decisions/@id",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:sdd-decisions/relationship",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:sdd-decisions/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:sdd-projection-proposal/@id",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:sdd-projection-proposal/relationship",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:sdd-projection-proposal/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:sdd-spec/@id",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:sdd-spec/relationship",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/dependsOn/urn:semantic-etl:sdd-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/digest",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/files/0",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/format",
+    "/artifacts/urn:semantic-etl:pipeline-architecture/repository/@id",
+    "/artifacts/urn:semantic-etl:pra-01/authority",
+    "/artifacts/urn:semantic-etl:pra-01/dependsOn/urn:semantic-etl:relational-reference-model/@id",
+    "/artifacts/urn:semantic-etl:pra-01/dependsOn/urn:semantic-etl:relational-reference-model/relationship",
+    "/artifacts/urn:semantic-etl:pra-01/dependsOn/urn:semantic-etl:relational-reference-model/reviewedDigest",
+    "/artifacts/urn:semantic-etl:pra-01/digest",
+    "/artifacts/urn:semantic-etl:pra-01/files/0",
+    "/artifacts/urn:semantic-etl:projection-example/@id",
+    "/artifacts/urn:semantic-etl:projection-example/@type",
+    "/artifacts/urn:semantic-etl:projection-example/authority",
+    "/artifacts/urn:semantic-etl:projection-example/dependencyReview",
+    "/artifacts/urn:semantic-etl:projection-example/dependsOn/urn:semantic-etl:executor-acceptance-cases/@id",
+    "/artifacts/urn:semantic-etl:projection-example/dependsOn/urn:semantic-etl:executor-acceptance-cases/relationship",
+    "/artifacts/urn:semantic-etl:projection-example/dependsOn/urn:semantic-etl:executor-acceptance-cases/reviewedDigest",
+    "/artifacts/urn:semantic-etl:projection-example/dependsOn/urn:semantic-etl:projection-standard/@id",
+    "/artifacts/urn:semantic-etl:projection-example/dependsOn/urn:semantic-etl:projection-standard/relationship",
+    "/artifacts/urn:semantic-etl:projection-example/dependsOn/urn:semantic-etl:projection-standard/reviewedDigest",
+    "/artifacts/urn:semantic-etl:projection-example/digest",
+    "/artifacts/urn:semantic-etl:projection-example/files/0",
+    "/artifacts/urn:semantic-etl:projection-example/repository/@id",
+    "/artifacts/urn:semantic-etl:projection-standard/@id",
+    "/artifacts/urn:semantic-etl:projection-standard/@type",
+    "/artifacts/urn:semantic-etl:projection-standard/authority",
+    "/artifacts/urn:semantic-etl:projection-standard/dependencyReview",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:entity-resolution-spec/@id",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:entity-resolution-spec/relationship",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:entity-resolution-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:eps-contract/@id",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:eps-contract/relationship",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:eps-contract/reviewedDigest",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:executor-spec/@id",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:executor-spec/relationship",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:executor-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:graph-pattern-standard/@id",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:graph-pattern-standard/relationship",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:graph-pattern-standard/reviewedDigest",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:nsc-revision-proposal/@id",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:nsc-revision-proposal/relationship",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:nsc-revision-proposal/reviewedDigest",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:nsc-spec/@id",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:nsc-spec/relationship",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:nsc-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:pdm-01/@id",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:pdm-01/relationship",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:pdm-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:pra-01/@id",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:pra-01/relationship",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:pra-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:projection-example/@id",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:projection-example/relationship",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:projection-example/reviewedDigest",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:rpm-01/@id",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:rpm-01/relationship",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:rpm-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:sdd-decisions/@id",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:sdd-decisions/relationship",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:sdd-decisions/reviewedDigest",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:sdd-projection-proposal/@id",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:sdd-projection-proposal/relationship",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:sdd-projection-proposal/reviewedDigest",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:sdd-spec/@id",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:sdd-spec/relationship",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:sdd-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:shml-etl-profile/@id",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:shml-etl-profile/relationship",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:shml-etl-profile/reviewedDigest",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:shml-spec/@id",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:shml-spec/relationship",
+    "/artifacts/urn:semantic-etl:projection-standard/dependsOn/urn:semantic-etl:shml-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:projection-standard/digest",
+    "/artifacts/urn:semantic-etl:projection-standard/files/0",
+    "/artifacts/urn:semantic-etl:projection-standard/format",
+    "/artifacts/urn:semantic-etl:projection-standard/repository/@id",
+    "/artifacts/urn:semantic-etl:relational-reference-model/@id",
+    "/artifacts/urn:semantic-etl:relational-reference-model/@type",
+    "/artifacts/urn:semantic-etl:relational-reference-model/authority",
+    "/artifacts/urn:semantic-etl:relational-reference-model/dependencyReview",
+    "/artifacts/urn:semantic-etl:relational-reference-model/dependsOn/urn:semantic-etl:pdm-01/@id",
+    "/artifacts/urn:semantic-etl:relational-reference-model/dependsOn/urn:semantic-etl:pdm-01/relationship",
+    "/artifacts/urn:semantic-etl:relational-reference-model/dependsOn/urn:semantic-etl:pdm-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:relational-reference-model/dependsOn/urn:semantic-etl:projection-example/@id",
+    "/artifacts/urn:semantic-etl:relational-reference-model/dependsOn/urn:semantic-etl:projection-example/relationship",
+    "/artifacts/urn:semantic-etl:relational-reference-model/dependsOn/urn:semantic-etl:projection-example/reviewedDigest",
+    "/artifacts/urn:semantic-etl:relational-reference-model/dependsOn/urn:semantic-etl:rpm-01/@id",
+    "/artifacts/urn:semantic-etl:relational-reference-model/dependsOn/urn:semantic-etl:rpm-01/relationship",
+    "/artifacts/urn:semantic-etl:relational-reference-model/dependsOn/urn:semantic-etl:rpm-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:relational-reference-model/digest",
+    "/artifacts/urn:semantic-etl:relational-reference-model/files/0",
+    "/artifacts/urn:semantic-etl:relational-reference-model/files/1",
+    "/artifacts/urn:semantic-etl:relational-reference-model/files/2",
+    "/artifacts/urn:semantic-etl:relational-reference-model/files/3",
+    "/artifacts/urn:semantic-etl:relational-reference-model/repository/@id",
+    "/artifacts/urn:semantic-etl:rpm-01/authority",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:nsc-spec/@id",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:nsc-spec/relationship",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:nsc-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:pdm-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:pra-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:projection-standard/@id",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:projection-standard/relationship",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:projection-standard/reviewedDigest",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:relational-reference-model/@id",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:relational-reference-model/relationship",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:relational-reference-model/reviewedDigest",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:shml-etl-profile/@id",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:shml-etl-profile/relationship",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:shml-etl-profile/reviewedDigest",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:shml-spec/@id",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:shml-spec/relationship",
+    "/artifacts/urn:semantic-etl:rpm-01/dependsOn/urn:semantic-etl:shml-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:rpm-01/digest",
+    "/artifacts/urn:semantic-etl:rpm-01/files/0",
+    "/artifacts/urn:semantic-etl:sdd-projection-proposal/authority",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/@id",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/@type",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/authority",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/dependencyReview",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/dependsOn/urn:semantic-etl:entity-resolution-spec/@id",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/dependsOn/urn:semantic-etl:entity-resolution-spec/relationship",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/dependsOn/urn:semantic-etl:entity-resolution-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/dependsOn/urn:semantic-etl:pdm-01/@id",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/dependsOn/urn:semantic-etl:pdm-01/relationship",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/dependsOn/urn:semantic-etl:pdm-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/dependsOn/urn:semantic-etl:rpm-01/@id",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/dependsOn/urn:semantic-etl:rpm-01/relationship",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/dependsOn/urn:semantic-etl:rpm-01/reviewedDigest",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/dependsOn/urn:semantic-etl:shml-spec/@id",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/dependsOn/urn:semantic-etl:shml-spec/relationship",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/dependsOn/urn:semantic-etl:shml-spec/reviewedDigest",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/digest",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/files/0",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/format",
+    "/artifacts/urn:semantic-etl:shml-etl-profile/repository/@id",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/@id",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/approvingDecision/@id",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/check",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/dependent/@id",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/dependent/digest",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/dependsOn/@id",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/dependsOn/digest",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/expires",
+    "/exceptions/urn:semantic-etl:exception:ers-appendix-a/reason",
+    "/incompleteDependencyInformation/10",
+    "/incompleteDependencyInformation/11",
+    "/incompleteDependencyInformation/12",
+    "/incompleteDependencyInformation/13",
+    "/incompleteDependencyInformation/14",
+    "/incompleteDependencyInformation/15",
+    "/incompleteDependencyInformation/9",
+    "/repositories/urn:semantic-etl:repo:ariadne/inventoryDigest",
+    "/repositories/urn:semantic-etl:repo:ariadne/revision",
+    "/supersedes"
+  ],
+  "specificationChecks": {
+    "location": "specification-checks.txt",
+    "digest": "sha256:7b373e38eab267b0416200a0e6980a7001ddf826646ac7cda77224447211085a"
+  },
+  "validationResults": {
+    "location": "validation.txt",
+    "digest": "sha256:2f94225e460cc3aba878598cceb1d686e71ff2edf3d42b3c651c87aefc3d5b21",
+    "validator": "sha256:dec2bc9a16a076005b59f191a3127a35b38b5984f3e1bd3392c1a2c095f0cad6",
+    "policy": "sha256:ed6eff3577257abf0f9c649feec72014d1e80ac0bb1486a4f83702d37c0949c0"
+  },
+  "semanticEvaluation": {
+    "by": "LLM separate pass (Claude, a separate reviewer that did not draft the change)",
+    "outcome": "PASS",
+    "history": [
+      "First pass, on candidate Manifest sha256:311843607273, request 8af22d592337: FAIL on criteria 3 and 4, with five blocking and seven minor findings. The specifications, the Manifest and the request were corrected.",
+      "Second pass, on candidate Manifest sha256:f322645d7f44, request 4c34bad61077: FAIL on criterion 3, for three inaccurate sentences in the request, with four minor findings. The sentences were replaced as the reviewer proposed, and the minor findings were corrected.",
+      "Third pass, on candidate Manifest sha256:b8bbaf5c36ea, request 450b6b21bf11: PASS, with no blocking finding. The reviewer also ran the Validator and got the same output. Minor: the Validator's output does not name the Manifest it evaluated."
+    ],
+    "criteria": [
+      "Intent matches differences: PASS",
+      "Protected commitments unchanged: PASS",
+      "Noticeable behaviour stated: PASS",
+      "No undisclosed scope: PASS"
+    ],
+    "notChecked": [
+      "ERS Appendix A, most of SHML v3.3, BIBSS, NSC-GEN, EPS and most of the evaluator code were not read.",
+      "The specification checks and ariadne's tests were not rerun by the reviewer.",
+      "Statements attributed to Aaron, which the files cannot prove."
+    ]
+  },
+  "disposition": {
+    "value": "Authorized",
+    "reasons": [
+      "Aaron approved the exact approval request (approval, below).",
+      "It was Reserved until then, because the Policy has no delegation rules.",
+      "The Validator was run again after the approval, with the same output."
+    ]
+  },
+  "recommendation": "Approve, as the approval request says.",
+  "status": "Accepted",
+  "approval": {
+    "approver": "Aaron Damiano",
+    "date": "2027-01-02T01:59:23Z",
+    "changeSet": "urn:semantic-etl:change:CS-003",
+    "approvalRequestDigest": "sha256:450b6b21bf110b8e6afbc6ecd7fd30b9cca7badaa5ba455b9ccf908a5a85785f",
+    "baseManifestDigest": "sha256:2e5373580199fec2832ef053a91c2978ceb015669b23ffe3f0aeab091de9069c",
+    "method": "direct statement",
+    "proof": {
+      "channel": "Claude project chat for Semantic ETL",
+      "message": "cmsg_01SunxDFauAaTJExBcNKrrMd2rHJJrCxzqtPcms2nYsQrV",
+      "text": "I approve CS – 003, request 450b6b21bf11"
+    }
+  },
+  "approvalRequest": {
+    "location": "approval-request.json",
+    "digest": "sha256:450b6b21bf110b8e6afbc6ecd7fd30b9cca7badaa5ba455b9ccf908a5a85785f"
+  }
+}
