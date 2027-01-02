@@ -98,6 +98,18 @@ This log records review judgments and the scope of each change. Aaron's existing
 | ERS-23 | Define a claims manifest and deterministic N-Quads import. The supplied example lacks the layer declaration required by ERS. | Projection Part A outputs, A17, ERS §§1.3, 4.5, 7.2, R-71, F-32 and architecture | Register the worked projector output with a valid declaration. Reject an operational graph, unknown layer or mismatched digest. | Revise before integration |
 | ERS-24 | Specify split-node precedence, cluster encoding and representative selection. A split source could otherwise label two groups. | ERS §4.6, PDM §5.5, T85, Projection B2, B7, B14 | Assign two intervals on A to separate clusters with B and C. Keep A unjoined and use distinct eligible representatives. | Revise before integration |
 
+## [6 · Architecture and boundaries](06-architecture.md) · Items 10–12
+
+| ID | Recommendation and reason | Affected specifications and clauses | Evidence or acceptance test | Disposition |
+|---|---|---|---|---|
+| AR-01 | Rebind each extract. Reuse stable meaning only after validating carry eligibility. | Architecture cadence, NSC §§6.5/13.9, SDD R-S17/25 and rerun, Executor step 2, PRJ-02 | Same name and ID with one changed amount yielded two distinct digests. Never pair blindly. | Block |
+| AR-02 | Align the diagram, actual file inputs, stable errors and role ownership. Resolve the obsolete SDD identity attribution. | Architecture service descriptions, NSC §13.7, ERS §4.5, PDM §5.8, A18/B1 | Rebuild one service at a time from files. No dependency on an orchestrator or hidden state. | Revise |
+| AR-03 | Preserve separate observed, recorded and effective dates. Share the chosen identity view across the rebuild. | EPS, PRA-C1, PDM §§5.1–5.9, ERS §4.6, A26/B14 | 18 model evaluations passed. Actual view file round trip remains untested. | Recommend |
+| AR-04 | Consume the pipeline graph and retain provenance tiers at publication. | SPW-PUB §§2–4, SPW-ARCH §2.6, SDD-PUB-ARCH §9, Projection B | Obtain applicable missing texts or explicitly resolve supersession. Demonstrate explorer-to-source trace. | Block compatibility claim |
+| AR-05 | Correct active index and draft references while retaining historical versions. | spec-index, alignment map, architecture conflict table and decisions | Check BIBSS 1.7, SHML 3.3 and Projection draft 3 against governing status. | Recommend |
+| AR-06 | Keep the five original uploads out of the public repo pending individual checks. | Item 12, Ariadne documentation and source fixture provenance. No normative change. | Original files unavailable. Record rights, private-data review and version before release. | Defer publication |
+| AR-07 | Preserve offline execution and independent file access with pinned caller inputs. | Architecture rules 1–11, Executor E23, Projection A17, ERS core, RPM engine | Run unchanged fixtures on both runtimes without ambient clock or network. Pin size limits. | Open implementation evidence |
+
 ## [7 · Verification](07-verification.md) · Readiness and controls
 
 | ID | Recommendation and reason | Affected specifications and clauses | Evidence or acceptance test | Disposition |
