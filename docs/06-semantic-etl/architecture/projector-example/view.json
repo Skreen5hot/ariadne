@@ -1,15 +1,34 @@
 {
- "_contract": "projection-standard/draft-3",
+ "_contract": {
+  "standard": "projection-standard/draft-4",
+  "declarations": null,
+  "labels": "faba618ebf3fdf72a8515508d84f4dc75c40deb008a4dc525066842ccf815b5d"
+ },
  "_generated_at": "2026-12-31T00:00:00Z",
  "_evaluated_for": "2026-12-31",
+ "_known_by": null,
+ "_identity_view": null,
  "_derived_from": [
-  "https://example.org/semantic-etl/graph/c8f44068-e06b-5785-bb30-5a2123b25ab4"
+  {
+   "graph": "https://example.org/semantic-etl/graph/9c5a3d57-2121-5b58-871c-3ab296c2222c",
+   "manifests": [
+    "b0da2b24e846b8f42660a6185ca7568abd2cce31d3e035b7fd4b2523c1d8ea3b"
+   ]
+  }
  ],
+ "_assertion_index": "86fc7226530d89f2373234893d1ba73407965ad38f965bcab4b3b1f1307b6df4",
  "_scope_bounded_to": [
   {
    "source": "invented",
    "extract": "768e7d16e822ad29df0a31fb7e0aa537b3c7fb2a485e321af21366edc7fe0edd"
   }
  ],
- "_excluded_scopes": []
+ "_excluded_scopes": [],
+ "_conflicts": [
+  {
+   "node": "https://example.org/semantic-etl/id/3fdb906b-b6d0-55b6-98fb-779e178647d3",
+   "field": "value",
+   "reason": "places in one reading disagree"
+  }
+ ]
 }

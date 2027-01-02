@@ -1,4 +1,24 @@
-# Relational drafts, draft 2: what changed
+# Relational drafts: what changed
+
+## Draft 3, 2 January 2027
+
+The [review](../reviews/02-relationship-rules.md) tried seven new situations. The draft 2 evaluator gave an answer the review disagreed with in each. All seven are settled, with nine new fixtures (T91 to T99). Each new fixture was also run on the draft 2 evaluator: eight fail there. T93 passes there, because its fix is in a query that is kept with the fixtures.
+
+| Case | Draft 2 | Draft 3 | Where |
+| --- | --- | --- | --- |
+| A. A manager's replacement ends | The former manager came back | Nobody, until someone says so | PDM-A27, T91 |
+| B. A second source reports in March that something began in January | Shown for February | Two questions, two answers: yes as known now, no as known in February. **This differs from the review** | PDM-A28, T92 |
+| C. Two buyers on one day | Two owners | Both contested | RPM-A23, T93 |
+| D. Old claims, and a match put together from two untrusted sources | Shown | Not shown | RPM-A22, T94 |
+| E. Sources that share an origin through a third | Depended on the order of a list | One witness. Aaron's decision | PDM-A29, T95 |
+| F. A departure before a start that is still to come | Cancelled the start | Changes nothing | PDM-A31, T96 |
+| G. A departure recorded more than 180 days ago | Expired, and the person was back | Stands until corrected. Aaron's decision | PDM-A31, T97 |
+
+Also new: the source's own observation date is kept apart from the reading date (T98), places that disagree about a start give none (T99), and a source that lists someone again after a recorded departure, with no new start, makes the two contested (T97). PRA-C1, the one paragraph proposed for the frozen PRA-01, now names the cut-off as well.
+
+Checks on 2 January 2027: 99 of 99 fixtures, 10 of 10 in `check_handover.py`, `check_docs.py` clean, the original 45 fixtures pass unmodified, and the review's own 14 evaluations agree except the one in case B. Not run again: the second query engine, and removing one fix at a time.
+
+# Draft 2: what changed
 
 PRA-01, PDM-01 and RPM-01, with the reference evaluator and its fixtures · 31 December 2026, revised 1 January 2027 · Draft for Aaron's review
 

@@ -1,5 +1,14 @@
 {
- "value nodes": 94,
- "record nodes": 24,
- "role nodes": 16
+ "values": {
+  "nodes": 32,
+  "statements": 94
+ },
+ "records": {
+  "nodes": 12,
+  "statements": 24
+ },
+ "roles": {
+  "nodes": 4,
+  "statements": 16
+ }
 }

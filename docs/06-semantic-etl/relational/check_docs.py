@@ -2,10 +2,10 @@
 import re, sys, pathlib
 here = pathlib.Path(__file__).parent
 import pra_semantic_fixtures as F
-docs = {p.name: p.read_text() for p in sorted(here.glob("*-01-draft-2.md"))}
+docs = {p.name: p.read_text() for p in sorted(here.glob("*-01-draft-3.md"))}
 norm = lambda t: " ".join(t.split()); bad = []
 code = {norm(v) for k, v in vars(F).items() if isinstance(v, str) and k.isupper()}
-blocks = re.findall(r"```sparql\n#[^\n]*\n(.*?)```", docs["RPM-01-draft-2.md"], re.S)
+blocks = re.findall(r"```sparql\n#[^\n]*\n(.*?)```", docs["RPM-01-draft-3.md"], re.S)
 bad += ["printed query is not executed: " + norm(b)[:80] for b in blocks if norm(b) not in code]
 ids = {r[0] for r in F.RESULTS}; cited = set()
 for name, t in docs.items():

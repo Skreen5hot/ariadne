@@ -17,7 +17,12 @@ results come from the NSC specification v0.4, section 13. They are free to publi
 artifacts, contract defaults, the other normalization operations, the absence actions `error`, `normalize-to-null` and
 `not-applicable`, publication failure flags, and values that do not fit their declared kind.
 
-**Two questions NSC leaves open,** found while writing these:
+**The layout is not a complete result.** Rejected rows lack their values, collisions lack their outcomes, and the count of
+records in collision is missing. The review counted one each for the CSV reading and sensor and the JSON observer.
+The 23 acceptance cases in the [Executor specification, draft 4](../executor-specification-draft-4.md#acceptance-cases) have no files yet.
+
+**Two questions NSC leaves open,** found while writing these, and answered by N30 of the
+[NSC revision](../../source-contract/NSC-revision-draft-2.md) (it counts; and it is counted by itself):
 1. When a collision under `error` rejects every match, does it count as a "record in collision" (I-11)? No record
    remains. The fixtures list the collision and leave out that count.
 2. Is a reference with *no observation* reported as absent? I-23 says so only for references by several fields. The

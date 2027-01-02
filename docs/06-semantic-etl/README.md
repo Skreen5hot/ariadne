@@ -8,14 +8,19 @@ Working directory of the project that designs a general, realist Semantic ETL pi
 | --- | --- | --- |
 | [`scmp/`](scmp/) | SCMP-01 v0.4.0, the protocol for changing specifications, and its [configuration](scmp/config/README.md) for this pipeline | In force since 2026-12-31. `scmp/config/CURRENT` names the accepted Manifest |
 | [`alignment/`](alignment/) | The [alignment map](alignment/specification-alignment-map.md) of every specification involved, the [relationship layer alignment](alignment/relationship-layer-alignment.md), the [small edits](alignment/small-edits.md) other specifications need, and CS-002 as it was proposed | The map is a working document. CS-002 was accepted on 2027-01-01: see [`scmp/config/changes/CS-002`](scmp/config/changes/CS-002/) |
-| [`architecture/`](architecture/) | The [pipeline architecture](architecture/pipeline-architecture-draft.md), the [Executor specification](architecture/executor-specification-draft-3.md) and the [projection standard](architecture/projection-standard-draft-3.md) (draft 3), with their worked examples on invented data | Drafts |
-| [`source-contract/`](source-contract/) | [Revision of NSC](source-contract/NSC-revision-draft-1.md): what happens when a contract is run, unreadable values and units, with a small check | Draft |
-| [`entity-resolution/`](entity-resolution/) | ERS-RS-CORE 0.3.0-draft.1, which merges v0.2.0 with Appendix A | Draft |
-| [`relational/`](relational/) | Draft 2 of PRA-01, PDM-01 and RPM-01, with [what changed](relational/CHANGES.md), a reference evaluator, its fixtures, and [proposed changes to SHML](relational/SHML-proposed-changes.md) | Drafts |
+| [`architecture/`](architecture/) | The [pipeline architecture](architecture/pipeline-architecture-draft-2.md) (draft 2), the [Executor specification](architecture/executor-specification-draft-4.md) and the [projection standard](architecture/projection-standard-draft-4.md) (draft 4), with their worked examples on invented data | Drafts |
+| [`source-contract/`](source-contract/) | [Revision of NSC](source-contract/NSC-revision-draft-2.md) (draft 2): what happens when a contract is run, unreadable values and units, with a small check | Draft |
+| [`entity-resolution/`](entity-resolution/) | [ERS-RS-CORE 0.3.0-draft.2](entity-resolution/ERS-RS-CORE-v0.3.0-draft.2.md), which merges v0.2.0 with Appendix A | Draft |
+| [`relational/`](relational/) | Draft 3 of PRA-01, PDM-01 and RPM-01, with [what changed](relational/CHANGES.md), a reference evaluator, its fixtures, and [proposed changes to SHML](relational/SHML-proposed-changes.md) | Drafts |
+| [`reviews/`](reviews/) | The review of January 2027: seven sessions and a register of 84 entries, on commit `90370cf` | Complete |
+| [`reviews-response/`](reviews-response/) | [What was done about each entry](reviews-response/DISPOSITIONS.md) | For Aaron's review |
+
+Earlier drafts stay beside the current ones.
 
 ## Working here
 
 - **SCMP records are bound by SHA-256.** Never edit the protocol, Constitution, Policy, Manifest, Validator or a Change Set in place. Changes go through a new Change Set. `.gitattributes` turns off line-ending conversion for this directory, so digests hold on every platform.
+- **The accepted Manifest lives in the project folder, and this directory holds a copy.** SCMP-01 §8.8 does not let a Manifest pin the repository that holds it, and ariadne is pinned. So a change goes into the project folder first and is copied here. CS-003 should state this.
 - **A commit here is not an approval.** Approval is a message from Aaron, as the Constitution states.
 - Keep the layout of `scmp/`: the Manifest refers to its files by relative path.
 - Some files say "the project folder". That is the shared folder where this work began. Its top-level files, such as the original evaluator and fixtures, are not all in this repository.

@@ -2,6 +2,8 @@
 
 Jan 1, 2027 · Draft for Aaron's review
 
+*This comparison was written on 1 January 2027 against the drafts it names. Later drafts keep its results, except where the [dispositions of the review](../reviews-response/DISPOSITIONS.md) say otherwise.*
+
 This compares five sets of rules: SHML v3.3, PRA-01 with PDM-01 and RPM-01 (draft 2), the entity resolution draft (ERS 0.3.0-draft.1), and the projection standard (draft 3). Together they cover what happens after the RDF claims are written: which things are the same, which relationships hold now, and what a developer sees.
 
 **Result.** They fit. The principles agree. Ten detailed points did not, and all ten are settled from your specifications or rulings. The changes are made in our drafts. SHML is yours, so its changes are [a proposal](../relational/SHML-proposed-changes.md). The one question they left open is decided, at the end.

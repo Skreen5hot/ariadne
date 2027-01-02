@@ -1,4 +1,4 @@
-// A small model of NSC revision draft 1, sections 1, 3 and 7, with examples. A check on the text, not a processor.
+// A small model of NSC revision draft 2, sections 1, 3 and 7, with examples. A check on the text, not a processor.
 import assert from 'node:assert/strict';
 const FAIL = Symbol('fails');
 const FORM = { integer: /^(0|-?[1-9][0-9]*)$/, decimal: /^(0(\.[0-9]+)?|-?[1-9][0-9]*(\.[0-9]+)?|-?0\.[0-9]*[1-9][0-9]*)$/, boolean: /^(true|false)$/ };
@@ -19,9 +19,9 @@ function digits(t, keepZeros) {
 const PART = { YYYY: '(?<Y>[0-9]{4})', MM: '(?<M>[0-9]{2})', DD: '(?<D>[0-9]{2})', hh: '(?<h>[0-9]{2})', mm: '(?<m>[0-9]{2})', ss: '(?<s>[0-9]{2})', M: '(?<M>[0-9]{1,2})', D: '(?<D>[0-9]{1,2})', h: '(?<h>[0-9]{1,2})', f: '(?<f>[0-9]+)', Z: '(?<Z>Z|[+-][0-9]{2}:?[0-9]{2})' };
 function parseDate(t, format, withTime) {
   if (format === undefined) return (withTime ? isDateTime(t) : isDate(t)) ? t : FAIL;
-  let re = '', seen = new Set();
+  let re = '', seen = new Set(), open = false; // open: the last part may take more digits
   for (let r = format; r;) { const k = ['YYYY', 'MM', 'DD', 'hh', 'mm', 'ss', 'M', 'D', 'h', 'f', 'Z'].find(x => r.startsWith(x));
-    if (k) { if (seen.has(k[0])) return FAIL; seen.add(k[0]); re += PART[k]; r = r.slice(k.length); } else if (/^[A-SU-Za-z]/.test(r)) return FAIL; else { const c = String.fromCodePoint(r.codePointAt(0)); re += c.replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&'); r = r.slice(c.length); } }
+    if (k) { if (seen.has(k[0]) || (open && k !== 'Z')) return FAIL; open = k.length === 1 && k !== 'Z'; seen.add(k[0]); re += PART[k]; r = r.slice(k.length); } else if (/^[A-SU-Za-z]/.test(r)) return FAIL; else { if (open && /^[0-9]/.test(r)) return FAIL; open = false; const c = String.fromCodePoint(r.codePointAt(0)); re += c.replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&'); r = r.slice(c.length); } }
   const need = withTime ? ['Y', 'M', 'D', 'h', 'm', 'Z'] : ['Y', 'M', 'D']; if (need.some(k => !seen.has(k)) || (!withTime && seen.size > 3)) return FAIL;
   const g = new RegExp(`^${re}$`, 'u').exec(t)?.groups; if (!g) return FAIL; const p = x => x.padStart(2, '0');
   const d = `${g.Y}-${p(g.M)}-${p(g.D)}`; if (!withTime) return isDate(d) ? d : FAIL;
@@ -56,6 +56,14 @@ for (const [a, b] of [['1.50', '1.50'], ['1.50e1', '15.0'], ['1e3', '1000'], ['1
 // N18
 for (const [t, f, w, r] of [['01/03/2026', 'DD/MM/YYYY', 0, '2026-03-01'], ['1.3.2026', 'D.M.YYYY', 0, '2026-03-01'], ['31/02/2026', 'DD/MM/YYYY', 0, FAIL], ['TBD', undefined, 0, FAIL], ['01/03/2026', undefined, 0, FAIL], ['1 Mar 2026', 'D MMM YYYY', 0, FAIL], ['01/03/26', 'DD/MM/YY', 0, FAIL], ['20260301', 'YYYYMMDD', 0, '2026-03-01'],
   ['2026-03-01 10:30 +0100', 'YYYY-MM-DD hh:mm Z', 1, '2026-03-01T10:30:00+01:00'], ['2026-03-01 10:30', 'YYYY-MM-DD hh:mm', 1, FAIL], ['2026-03-01T10:30:00.25Z', 'YYYY-MM-DDThh:mm:ss.fZ', 1, '2026-03-01T10:30:00.25Z'], ['2026-03-01T10:30:00.25Z', undefined, 1, '2026-03-01T10:30:00.25Z'], ['2026-03-01 25:30 Z', 'YYYY-MM-DD hh:mm Z', 1, FAIL]]) eq(parseDate(t, f, w), r);
+eq(parseDate('1112026', 'MDYYYY', 0), FAIL); eq(parseDate('1/11/2026', 'M/D/YYYY', 0), '2026-01-11'); eq(parseDate('20261', 'YYYYM1', 0), FAIL); // N18: no digit after a part of open length
+eq(parseDate('2026-03-01T10:30:00.25Z', 'YYYY-MM-DDThh:mm:ss.f1Z', 1), FAIL);
+// N6: a JSON number fits only when its exponent is within 1,000
+for (const [v, k, yes] of [['1e3', 'integer', true], ['1.0', 'integer', true], ['1.5', 'integer', false], ['1e1000', 'decimal', true], ['1e1001', 'decimal', false], ['9007199254740993', 'integer', true]]) { const x = digits(v); eq(x !== FAIL && (k === 'decimal' || !x.includes('.')), yes); }
+// N32: an operation that turns an empty value into something supplies it, and the mark stays
+const run = (v, ops) => ops.reduce(([x, s], f) => { const y = f(x); return [y, s || ((x === '' || x === null) && y !== '' && y !== null)]; }, [v, false]);
+const coalesce = d => x => x === '' || x === null ? d : x;
+eq(run('', [coalesce('7'), x => x.trim()]), ['7', true]); eq(run('5', [coalesce('7')]), ['5', false]); eq(run('', [x => replace(x, '^$', 'US')]), ['US', true]); eq(run('-', [x => lookup(x, { '-': null }), coalesce('0')]), ['0', true]);
 // adf-to-text
 const T = t => ({ type: 'text', text: t }), P = (...c) => ({ type: 'paragraph', content: c });
 eq(adf({ type: 'doc', content: [P(T('Hi '), { type: 'mention', attrs: { text: '@Kai' } }, { type: 'hardBreak' }, T('ok')), { type: 'bulletList', content: [{ type: 'listItem', content: [P(T('one'))] }, { type: 'listItem', content: [P(T('two'))] }] }, { type: 'rule' }] }), ['Hi @Kai\nok\none\ntwo', [['rule', '/content/2']]]);

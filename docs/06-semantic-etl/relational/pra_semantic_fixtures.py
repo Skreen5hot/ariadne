@@ -80,6 +80,14 @@ ASK {
       { ?x bind:seller ?owner } UNION { ?x bind:donor ?owner }
       FILTER (?t3 > ?t0 && ?t3 <= ?t1)
     }
+  } UNION { # someone else bought the good on the same day, and no disposal by them that day is on record
+    $support pra:completedOn ?t1 .
+    ?e a cco:ActOfBuying ; bind:good $o ; bind:buyer ?owner ; pra:completedOn ?t1 .
+    FILTER (?owner != $s)
+    FILTER NOT EXISTS {
+      ?x bind:good $o ; pra:completedOn ?t1 .
+      { ?x bind:seller ?owner } UNION { ?x bind:donor ?owner }
+    }
   }
 }"""
 OWNS_BUY = Rule("owns_from_buying", OWNS_BUY_QUERY, rtype="consequence", conflict=OWNS_CONFLICT)
@@ -701,6 +709,75 @@ def _():
     st = Store([dc, top]); st.add(A("l1", E("p"), E("located_in"), E("b"), source="asset_survey", observedAt=D("2026-10-01"))); one = len(st.edges(NOW)); st.add(A("l2", E("p"), E("located_in"), E("c"), source="bfo_import", observedAt=D("2026-10-01"))); assert one == 2 and not st.edges(NOW)
     dc = loc_decl(); dc.cardinality = "functional"; s2 = Store([dc, top]); [s2.add(A(i, E(s), E("located_in"), E(o), source="asset_survey", observedAt=D("2026-10-01"))) for i, s, o in (("l1", "p", "b"), ("l2", "b", "c"))]
     assert s2.edges(NOW) == {("b", "located_in", "c"), ("b", "reachable", "c")}, s2.edges(NOW); return "2 edges, then 0; also when the contest comes from another derived relation"
+
+# ====================== draft 3, from the review of January 2027 ======================
+LEFT = lambda who, on: "ex:l_%s a ex:ActOfLeaving ; ex:has_agent ex:%s ; ex:leaves ex:team_atlas ; ex:occurred_on '%s'^^xsd:date ." % (who, who, on)
+@test("T91", "Superseded", "A replaced answer does not come back when its replacement ends")
+def _():
+    def run(day, again=False, reject=False):
+        st = Store([REPORTS()]); rep = lambda i, who, seen, **k: st.add(A(i, E("mia"), E("reports_to"), E(who), extract=HR(i, seen), **k))
+        rep("a", "lou", "2026-01-01"); b = rep("b", "kai", "2026-02-01", effectiveTo=D("2026-03-01"))
+        if again: rep("c", "lou", "2026-04-01")
+        if reject: b.status = "Rejected"
+        return {e[2] for e in st.edges(D(day))}
+    got = [run("2026-01-15"), run("2026-02-15"), run("2026-03-01"), run("2026-04-02"), run("2026-04-02", again=True), run("2026-03-01", reject=True)]
+    assert got == [{"lou"}, {"kai"}, set(), set(), {"lou"}, {"lou"}], got; return "lou, kai, nobody; lou again only when the source says so, or when the claim about kai is rejected"
+
+@test("T92", "Time", "A past date has two answers: what is known now about it, and what was known then")
+def _():
+    st = members(); st.add(mem("n", "mia", "note", "2026-01-01")); st.add(mem("w", "mia", "wire", "2026-03-01", effectiveFrom=D("2026-01-01"))); feb, mar = D("2026-02-01"), D("2026-03-01")
+    hr = members(); hr.add(mem("h", "mia", "hr_system", "2026-03-01", effectiveFrom=D("2026-01-01")))
+    late = members(); x = late.add(mem("h", "mia", "hr_system", "2026-01-01")); x.status = "Rejected"; x.decidedAt = mar
+    got = [bool(s.edges(feb, k)) for s in (st, hr) for k in (None, feb, mar)] + [bool(late.edges(feb, k)) for k in (None, feb)]
+    assert got == [True, False, True, True, False, True, False, True] and bool(st.edges(feb)), got; return "February as known now: edge; February as known in February: none; the same for one trusted source and for two that agree; a later rejection is not known earlier"
+
+@test("T93", "Contested", "Two unrelated buyers on one day contest each other, as on different days")
+def _():
+    two = lambda day, *more: owns(buy("x", "lou", None, "2026-02-01") + buy("y", "kai", None, day) + "".join(more)).edges(D("2026-02-10"))
+    resale = owns(buy("x", "lou", "zed", "2026-02-01") + buy("y", "kai", "lou", "2026-02-01")).edges(D("2026-02-10"))
+    assert not two("2026-02-01") and not two("2026-02-02") and resale == {("kai", "owns", "lathe_3")}; return "no owner shown in either case; a recorded resale on that day still gives the second buyer"
+
+@test("T94", "Admission of grounding", "Old claims do not vouch for a match that no one source states today")
+def _():
+    def run(whole):
+        st = members(); [st.add(mem(s, "mia", s, "2020-01-01")) for s in ("archive1", "archive2")]
+        half = "ex:mia ex:bearer_of ex:r .", "ex:r a ex:MembershipRole ; ex:within ex:team_atlas ."
+        st.load(Extract("p1", "note", D("2026-02-01")), " ".join(half) if whole else half[0]); st.load(Extract("p2", "wire", D("2026-02-01")), half[1]); return bool(st.edges(D("2026-02-01")))
+    assert (run(False), run(True)) == (False, True); return "half in each source: Recorded; whole in one source: confirmed by the old claims"
+
+@test("T95", "Admission", "Groups of sources that overlap count as one origin")
+def _():
+    def run(x, y, groups):
+        dc = member_decl(); dc.same_origin = tuple(map(frozenset, groups)); st = Store([dc]); st.add(mem("1", "mia", x, "2026-02-01")); st.add(mem("2", "mia", y, "2026-02-01")); return bool(st.edges(D("2026-02-01")))
+    for gs in itertools.permutations(["ab", "bc", "de"]): assert [run(x, y, gs) for x, y in ("ab", "ac", "bc", "ad", "de", "af")] == [False, False, False, True, False, True]
+    return "a and c, both linked to b, are one; the order of the list does not matter"
+
+@test("T96", "Genuine termination", "A departure before a known future start ends nothing")
+def _():
+    def run(start, left="2026-03-01"):
+        st = members(); a = st.add(mem("h", "mia", "hr_system", "2026-02-01", effectiveFrom=D(start))); st.load(HR("x", left), LEFT("mia", left)); return bool(st.edges(D("2026-04-02"))), a.effectiveTo
+    assert run("2026-04-01") == (True, None) and run("2026-01-10") == (False, D("2026-03-01")); return "start in April, departure in March: a member; start in January: ended"
+
+@test("T97", "Genuine termination", "A recorded departure stands until it is corrected")
+def _():
+    def run(day, more=None, wiki=True):
+        st = members(); st.add(mem("h", "mia", "hr_system", "2026-02-01"))
+        if wiki: st.load(Extract("x", "team_wiki", D("2026-03-01")), LEFT("mia", "2026-03-01"))
+        b = st.add(more()) if more else None; return bool(st.edges(D(day))), b and b.status
+    relisted = lambda: mem("h2", "mia", extract=HR("h2", "2026-05-01")); rejoined = lambda: mem("h2", "mia", extract=HR("h2", "2026-05-01"), effectiveFrom=D("2026-04-15"))
+    got = [run("2026-03-01")[0], run("2026-08-28")[0], run("2026-08-29")[0], run("2030-01-01")[0], run("2026-06-01", relisted), run("2026-06-01", rejoined), run("2026-08-29", wiki=False)[0]]
+    assert got == [False, False, False, False, (False, "Contested"), (True, "Accepted"), True], got; return "no return on day 181; listed again: Contested; a new start: a member; the departure retracted: a member"
+
+@test("T98", "Time", "The source's own observation date, where it gives one, decides how old a claim is")
+def _():
+    dc = loc_decl(); dc.rules = (); dc.cardinality = "functional"; at = lambda i, o, seen: A(i, E("p"), E("located_in"), E(o), source="asset_survey", observedAt=D("2026-11-01"), sourceObservedAt=D(seen))
+    def run(*xs): st = Store([dc]); [st.add(x) for x in xs]; return {e[2] for e in st.edges(NOW)}
+    got = [run(at("1", "a", "2001-05-01")), run(at("1", "a", "2026-10-01")), run(at("1", "a", "2026-09-01"), at("2", "b", "2026-10-01")), run(at("1", "a", "2026-10-01"), at("2", "b", "2026-10-01"))]
+    assert got == [set(), {"a"}, {"b"}, set()], got; return "seen in 2001 and read today: not current; two sightings in one file: the later; on one day: contested"
+
+@test("T99", "Time", "Places that state different starts for one claim give no start, and the difference is reported")
+def _():
+    a, b = D("2026-01-01"), D("2026-02-01"); assert one_date([a, a]) == (a, None) and one_date([a, b]) == (None, [a, b]) and one_date([]) == (None, None); return "agreed: the date; different: unknown, with both reported"
 
 if __name__ == "__main__":
     for r in RESULTS: print("%-4s %-5s %-24s %s\n       -> %s" % (r[0], r[3], r[1], r[2], r[4]))

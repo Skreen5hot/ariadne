@@ -1,6 +1,6 @@
 # Semantic ETL specification alignment map
 
-Dec 31, 2026 · Aaron Damiano
+Dec 31, 2026, drafts updated Jan 2, 2027 · Aaron Damiano
 
 The specifications agree on the principles that matter most. Their conflicts are settled by a precedence rule or by a decision Aaron has made. Aaron agreed on 1 January 2027 which specifications are in and out of this pipeline, and settled what absence means.
 
@@ -14,11 +14,11 @@ Five of the nine steps have an accepted or final specification, or a draft with 
 | 2. Write the contract | NSC-GEN v0.5.1 | Final | None |
 | 3. Contract meaning, record identity, cleaning | NSC-VAL v0.4 | Ratified | SNP, BIBSS §20 |
 | 4. Map to BFO and CCO | SDD Service v1.0 | Accepted | FSR, Binder, R2RML Workbench, SAS |
-| 5. Run the contract on data | None. Our Executor draft 2 is a proposal | Not accepted | Delivery plan (an existing RML engine) |
-| 6. Write RDF | Graph Pattern Standard v0.3 | Awaits ratification, written for an older dictionary format | PROJECTION v0.2, our merged draft 2 |
+| 5. Run the contract on data | None. Our [Executor draft 4](../architecture/executor-specification-draft-4.md) is a proposal | Not accepted | Delivery plan (an existing RML engine) |
+| 6. Write RDF | Graph Pattern Standard v0.3 | Awaits ratification, written for an older dictionary format | PROJECTION v0.2, our [merged draft 4](../architecture/projection-standard-draft-4.md) |
 | 7. Match the same real thing across sources | ERS-RS-CORE v0.2.0 plus Appendix A | Proposed | OERS v2.1.0, Semantic Data Platform v1.1 |
 | 8. Decide which relationships show as current | PRA-01, with PDM-01 and RPM-01 below it | PRA-01 frozen, the other two draft | SHML v3.3 |
-| 9. Build the property graph from the RDF | None. Part B of our merged draft 2 is a proposal | Not accepted | SPW-PUB v0.1, SHML Compiler v0.3.0 |
+| 9. Build the property graph from the RDF | None. Part B of our merged draft 4 is a proposal | Not accepted | SPW-PUB v0.1, SHML Compiler v0.3.0 |
 
 The project folder that holds all of this is governed by the Edge Project contract (EPS) v0.2. No document currently governs the pipeline as a whole. SPW-ARCH v0.4.1 is cited as doing so, but neither Aaron nor I could find it.
 
@@ -37,10 +37,10 @@ This replaces the earlier rule that a relationship missing from a newer complete
 | Document | Where the ruling applies | State |
 | --- | --- | --- |
 | Entity resolution draft 0.3.0 | §4.5, §5.7, R-27, R-74, D-21 | Updated |
-| PDM-01 draft 2 | §5.2, PDM-R12, PDM-A15 | Updated |
-| RPM-01 draft 2 | §3.6, RPM-A14, the Unsupported state | Updated |
+| PDM-01 draft 3 | §5.2, PDM-R12, PDM-A15 | Updated |
+| RPM-01 draft 3 | §3.6, RPM-A14, the Unsupported state | Updated |
 | PRA-01 | §4.1 already keeps the assertion history | No change |
-| Merged projection standard, draft 2 | Every claim keeps its source, extract and time | Updated. B5 had dropped values that a newer extract omits |
+| Merged projection standard, draft 4 | Every claim keeps its source, extract and time | Updated. B5 had dropped values that a newer extract omits |
 | NSC-VAL | I-4 and I-13 already keep every observation | No change |
 | Graph Pattern Standard v0.3 | G-1.2 leaves changed individuals out of a new release. Earlier releases must stay available | To carry into the merged standard |
 | EPS v0.2 | Earlier extracts and their claims must be kept | To add |
@@ -119,9 +119,9 @@ No specification answers these. Most can be filled by the owner named here witho
 | What NSC’s operations do when a contract runs | NSC-VAL checks contracts, and §13 says its definitions are “held here until it exists” (the NSC specification) | NSC’s next version, as Aaron agreed |
 | What to do with a date that cannot be read | NSC §13.8: “is not settled here” | NSC, applying Aaron’s rule that the value is kept |
 | Whether an extract needs to be declared complete | Closed by Aaron’s ruling on absence. The PDM and RPM drafts no longer use the declaration | Nobody |
-| Earlier extracts must stay available to entity resolution | Aaron’s ruling needs them. PDM-01 draft 2 now says so, and EPS does not | EPS |
+| Earlier extracts must stay available to entity resolution | Aaron’s ruling needs them. PDM-01 draft 3 says so, and EPS does not | EPS |
 | Units | NSC states none. Graph Pattern Standard X-2 is “blocked on an upstream defect” | NSC carries the unit, and SDD maps it |
-| From an accepted mapping to an exposed relationship | PDM-01 needs a declaration for every predicate, and SDD does not produce one | Closed in PDM-01 draft 2, §5.8: a person still writes the declaration, and without one the claim is kept and no edge shows |
+| From an accepted mapping to an exposed relationship | PDM-01 needs a declaration for every predicate, and SDD does not produce one | Closed in PDM-01 draft 3, §5.8: a person still writes the declaration, and without one the claim is kept and no edge shows |
 | `is affiliated with` | SDD and the graph standard allow it. PDM-01 §4.3 lists it as defective because it has no negative case | PDM-01 decides whether it can become an edge |
 | Folder stages for new outputs | EPS §3 has no stage for contract results, matches or current relationships | EPS |
 | Rules in SNP’s code that its text lacks | The code cites an “SNP v1.4 addendum” that I could not find | SNP, outside this pipeline |
