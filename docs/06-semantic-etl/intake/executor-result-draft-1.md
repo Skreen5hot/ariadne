@@ -1,6 +1,6 @@
 # The Executor's result (draft 1)
 
-Jan 2, 2027 · For Aaron's review
+Jan 2, 2027 · For Aaron's review · Corrected after the [completeness review](../reviews/08-completeness.md)
 
 [Executor specification, draft 4](../architecture/executor-specification-draft-4.md) says what the result contains and leaves its layout "still to be written". This is the layout, as a [JSON Schema](executor-result.schema.json), and the files for its [acceptance cases](acceptance-cases.json). It closes gaps 15 and 16 of the [completeness pass](../alignment/completeness-pass.md).
 
@@ -63,6 +63,7 @@ The Executor specification adopts 23 cases and asks for three more. [`acceptance
 
 - Cases have one or more runs. `EX24` to `EX26` are the three that were added.
 - [`check_result.py`](check_result.py) is a second, small derivation. It gives a complete result for each run it covers, checks it against the schema, and compares it with what was expected. It is not the Executor.
+- **EX23 is corrected.** The Executor specification gives `value.unit` under NSC v0.4 as its example for `EXE-04`. NSC v0.4 refuses that member as invalid (`NSC-S01`), so it is `EXE-01` by the order of E28. The [review](../reviews/08-completeness.md) found this (C7). The case for `EXE-04` is now a contract with the separator `||`: valid for NSC, and outside E6.
 - It does not run `EX21` and `EX22`. They state their input and expectation, and need parts of lists and a second contract.
 - The contracts of all the runs pass the NSC validator, except four. Two use a unit, which waits for the NSC revision. Two are broken on purpose, to test a refusal.
 - Both files have one author. That is no independent check.
@@ -73,5 +74,6 @@ The Executor specification adopts 23 cases and asks for three more. [`acceptance
 | --- | --- | --- |
 | Executor | The result | "The layout is the schema `executor-result/draft-1`" in place of "which is still to be written" |
 | Executor | When it is done, 2 | The cases have files. Running them on an Executor is still to do |
+| Executor | Acceptance cases, EX23 | "`EXE-04` is reached by a contract that is valid and asks for something E6 or the named NSC text has no rule for, such as a separator of two characters. `value.unit` under NSC v0.4 is `EXE-01`" |
 | Executor fixtures | Layout | The two expected files are to be rewritten in this layout before they are used for acceptance |
 | Projection standard | Inputs | The Executor's result is of this version. Any other is `PRJ-01` |

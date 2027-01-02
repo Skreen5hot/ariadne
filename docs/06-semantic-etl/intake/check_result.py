@@ -32,6 +32,7 @@ def contract(r):
         provenance=dict(generator="semantic-etl-cases", generatedAt="2027-01-02T00:00:00Z"))
     if "failurePolicy" in r: c["normalization"] = dict(deterministic=True, closedOperationVocabulary=True, failurePolicy=r["failurePolicy"])
     if r.get("broken") == "contract": del c["entities"]
+    if "dialect" in r: c["source"]["artifacts"][0]["dialect"] = r["dialect"]
     return c
 
 # ---- reading, forms and operations ----
@@ -66,8 +67,8 @@ empty = lambda v: "missing" if v is MISSING else "null" if v is None else "empty
 def execute(r):
     c = contract(r); raw = r["source"]; nsc = r.get("nsc", "0.4 with revision draft 2")
     if "limit" in r and len(raw.encode()) > r["limit"]: raise Refused("EXE-05")
-    if "entities" not in c: raise Refused("EXE-01")
-    if c["contractVersion"] == "1.2" and nsc == "0.4": raise Refused("EXE-04")
+    if "entities" not in c or c["contractVersion"] == "1.2" and nsc == "0.4": raise Refused("EXE-01")      # NSC v0.4 itself refuses value.unit (NSC-S01)
+    if len(c["source"]["artifacts"][0].get("dialect", {}).get("delimiter", ",")) != 1: raise Refused("EXE-04")   # valid for NSC, and E6 has no rule for it
     if sha(raw) != c["source"]["artifacts"][0]["sha256"]: raise Refused("EXE-02")
     if r.get("csv"): got = [(f"row {i}", x) for i, x in enumerate(csv.DictReader(io.StringIO(raw, newline="")), 1)]
     else: got = [(f"/items/{i}", x) for i, x in enumerate(json.loads(raw, parse_int=Num, parse_float=Num, object_pairs_hook=once)["items"])]

@@ -1,0 +1,2 @@
+{"parties":[{"code":"1","name":"Acme","e-mail":"sales@acme.example","group":"2"},{"code":"2","name":"Globex","e-mail":"hello@globex.example"},{"code":"01","name":"Initech"}],
+"orders":[{"no":"O1","buyer":"1","seller":"2","on":"2026-11-02"}]}

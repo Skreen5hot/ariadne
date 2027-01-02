@@ -1,0 +1,33 @@
+{"note": "Written by hand from the specifications, before the chain was run. Two entries changed afterwards: one in stage 5 had guessed which identifier stands for a matched pair, and now names the pair; the last of stage 4 was added when this example showed the fault. Things are named by source and code. An edge is [subject, relation, object, start].",
+ "stage 1": {
+  "one asserted relation": {"edges": [["shop 1", "partOf", "shop 2", null]]},
+  "its evidence": {"assertions": 1, "source": "shop", "places": ["/parties/0"]},
+  "nobody is accepted on record": {"edges": [], "statuses": ["Recorded"], "refused": null},
+  "a dictionary for another contract": {"refused": "PRJ-02"}},
+ "stage 2": {
+  "buyer and seller have one label": {"edges": [["shop 1", "purchasedFrom", "shop 2", "2026-11-02"]]},
+  "their labels are swapped": {"edges": [["shop 1", "purchasedFrom", "shop 2", "2026-11-02"]]},
+  "'N/A' means no value, and was used as a key": {"refused": "PRJ-06", "where": ["N/A"]},
+  "the same file, when 'N/A' is not declared": {"things with code 'N/A'": 1, "things with code 'N/A '": 1}},
+ "stage 3": {
+  "identical bytes read twice": {"graphs": 1, "readings": 2, "assertions": 2, "edges": [["shop 1", "partOf", "shop 2", null]], "without an accepted source": []},
+  "one value changed": {"holds": [], "mail on 2027-04-01": ["sales@acme.example"], "mail on 2027-02-01": ["info@acme.example"], "mail on 2027-02-01, if the review's default is chosen": ["sales@acme.example"]},
+  "a column renamed": {"holds": ["column-gone att:party.mail"], "unread": ["/parties/*/e-mail"], "claims made": false},
+  "a mapping corrected": {"graphs for one extract": 2, "graphs that count": 1, "edges": [["shop 1", "partOf", "shop 2", null]], "without an accepted source": []}},
+ "stage 4": {
+  "1 February, as we could say then": {"label of shop 1": ["Person"], "mail": ["info@acme.example"], "edges": [["shop 1", "partOf", "shop 2", null]]},
+  "1 February, reprocessed": {"label of shop 1": ["Organization"], "mail": ["info@acme.example"], "edges": [["shop 1", "partOf", "shop 2", null]]},
+  "1 February, with all we know now": {"label of shop 1": ["Organization"], "mail": ["info@acme.example"], "edges": [["shop 1", "partOf", "shop 2", null]]},
+  "a match made in March, for February then": {"refused": "RVW-04"},
+  "a match made in March, with all we know now": {"nodes for shop 1 and shop 01": 1},
+  "one of two readings withdrawn": {"edges": [["shop 1", "partOf", "shop 2", null]]},
+  "both withdrawn": {"edges": [], "statuses": ["Rejected", "Rejected"]},
+  "one withdrawal withdrawn": {"edges": [["shop 1", "partOf", "shop 2", null]], "statuses": ["Accepted", "Rejected"]},
+  "the same decisions in the other order": {"edges": [["shop 1", "partOf", "shop 2", null]], "statuses": ["Accepted", "Rejected"]},
+  "a withdrawal, and then a corrected mapping": {"edges": [], "statuses": ["Rejected"]}},
+ "stage 5": {
+  "registry and its mirror agree": {"edges": [], "statuses": ["Recorded", "Recorded"]},
+  "shop and registry agree": {"edges": [["registry A-9 = shop 1", "registry G-1 = shop 2"]], "statuses": ["Accepted", "Accepted"]},
+  "shop and registry, with no match": {"edges": []},
+  "another identity view for the property graph": {"refused": "nothing written"},
+  "a corrected dictionary of a target contract": {"graph names": 2, "graph names with the targets in another order": 1}}}

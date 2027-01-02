@@ -51,11 +51,40 @@
     "deciders": {
      "type": "array",
      "items": {
-      "$ref": "#/$defs/text"
+      "type": "object",
+      "properties": {
+       "name": {
+        "$ref": "#/$defs/text"
+       },
+       "sources": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/text"
+        }
+       },
+       "predicates": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/iri"
+        }
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "additionalProperties": false
      }
+    },
+    "asKnown": {
+     "enum": [
+      "then",
+      "reprocessed",
+      null
+     ]
     }
    },
    "required": [
+    "asKnown",
     "cutOff",
     "date",
     "deciders",
@@ -63,7 +92,28 @@
     "namespace",
     "version"
    ],
-   "additionalProperties": false
+   "additionalProperties": false,
+   "if": {
+    "properties": {
+     "cutOff": {
+      "type": "null"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "asKnown": {
+      "type": "null"
+     }
+    }
+   },
+   "else": {
+    "properties": {
+     "asKnown": {
+      "type": "string"
+     }
+    }
+   }
   },
   "readings": {
    "type": "object",
@@ -638,9 +688,13 @@
        "properties": {
         "value": {
          "$ref": "#/$defs/iri"
+        },
+        "manifest": {
+         "$ref": "#/$defs/sha"
         }
        },
        "required": [
+        "manifest",
         "value"
        ],
        "additionalProperties": false
@@ -690,6 +744,12 @@
     },
     "replacement": {
      "$ref": "#/$defs/text"
+    },
+    "scope": {
+     "enum": [
+      "this-reading",
+      "this-source"
+     ]
     }
    },
    "required": [
@@ -764,6 +824,25 @@
       "required": [
        "replacement"
       ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "retract"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "scope"
+      ]
+     },
+     "else": {
+      "properties": {
+       "scope": false
+      }
      }
     }
    ]
@@ -1235,9 +1314,17 @@
     },
     "engine": {
      "$ref": "#/$defs/text"
+    },
+    "asKnown": {
+     "enum": [
+      "then",
+      "reprocessed",
+      null
+     ]
     }
    },
    "required": [
+    "asKnown",
     "cutOff",
     "date",
     "engine",

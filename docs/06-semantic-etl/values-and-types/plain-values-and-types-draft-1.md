@@ -1,6 +1,6 @@
 # Plain values and types (draft 1)
 
-Jan 2, 2027 · For Aaron's review
+Jan 2, 2027 · For Aaron's review · Corrected after the [completeness review](../reviews/08-completeness.md)
 
 Relations have rules for being believed, being current and being corrected. Plain values, such as a job title, and types, such as *Person*, have almost none. This draft says which value a date shows, when a value is old, what a field like `status: left` does, and when a type counts.
 
@@ -10,7 +10,7 @@ Relations have rules for being believed, being current and being corrected. Plai
 
 | Question | Answer | It follows from |
 | --- | --- | --- |
-| Asked about 1 February, do I see a value first read in June? | No, unless the source says it applied by then, or the field never changes | A relation is not carried back before it was known (PDM-A13) |
+| Asked about 1 February, do I see a value first read in June? | No, unless the source says it applied by then, or the field never changes. *Open for Aaron, see [below](#one-decision-for-aaron)* | A relation is not carried back before it was known (PDM-A13) |
 | Does a value nobody repeats grow old? | Not by itself. It is always shown with its date. A person may set a period for a field | Aaron, 1 January: absence alone changes nothing |
 | Lee's record says `status: left`, with no date. Is the department still current? | No, from the day the source said so | The source's own words, read on a known day |
 | Does a type expire? | No. Only a corrected mapping or a retraction changes it | A type comes from an accepted mapping, not from the row |
@@ -19,7 +19,9 @@ With no new file at all, the first and last answers hold, and values show their 
 
 ## Values
 
-**What a property means does not change.** It says "this source says so", not "this is so" (projection B5). So there is no rule for believing values. None is needed for choosing between systems either: fields of two contracts are never the same field (B4), so both are shown, each under its own name.
+**What a property means does not change.** It says "this source says so", not "this is so" (projection B5). So there is no rule for believing values. None is needed for choosing between systems either: fields of two contracts are never the same field (B4), so both are shown, each under its own name. Two unrelated fields called `status` are therefore never a conflict, and two fields that do mean the same are not compared unless a person says so. No text offers a way to say it yet, and this draft does not add one.
+
+**Names stay unique.** NSC allows two fields of one entity with the same name, and a field called `_x` beside one called `field__x`. Both break B4's steps (the review's C3). So uniqueness is checked last, after every other step. Names that still collide get the field's key behind them, as in `value (att:reading.value)`. `view.json` lists for every property name its contract and key, so a name can always be traced back.
 
 ### What a person may declare about a field
 
@@ -48,6 +50,17 @@ The dates are read from the same record as the value, and only accepted values c
 
 **A rule reads fields in another way,** and that is right. RV10 gives a rule the latest answer whatever the date. The date of a purchase does not change with time, so a new one corrects the old. A rule that reads a state, such as a status, needs the answer for its date. Its binding then says `"asOf": true`, and PV1 to PV5 apply.
 
+## One decision for Aaron
+
+HR is read in January and says *analyst*. It is read in June and says *manager*. Someone asks about 1 February, with everything known today.
+
+| | What you get | What it costs |
+| --- | --- | --- |
+| **Show what the source had said by then: *analyst* (in the draft, PV2)** | Values and relations of one answer follow one rule. Nothing from June looks like a fact about February | A thing first read in June has no values in February unless the source gives a start or the field is declared as never changing |
+| **Show the newest statement, with its date: *manager, read in June* (the [review](../reviews/08-completeness.md), D1)** | Nothing has to be declared, and the text in force stays (B5) | Edges are February's and values are June's. A reader who misses the date takes *manager* for February's title |
+
+Neither claims to know what was true in February. I recommend the first. With a cut-off on 1 February, both show *analyst*. If you choose the second, PV2 and its checks fall away, and PV1 and PV3 to PV7 stay.
+
 ## A record that says a relation is over
 
 The projection writes the department of every record, also when the record says `left`. That stays: the source did say both. What the two mean together is for the relation's declaration to say. It MAY have `flags`:
@@ -67,6 +80,8 @@ The projection writes the department of every record, also when the record says 
 
 If the source states a date, `times` is used and not a flag. When both are there, the date decides.
 
+**Why not suppress the claim?** The review suggests a condition in the dictionary, so that no relation is written for a record marked `left`. I keep the claim and read the flag later. The source did state the department, and a claim that was never written cannot end January's. So one step would be needed here in any case. The review's three tests (active, left, unknown) pass, and no end date is invented.
+
 **Values are not touched by a flag.** Lee's phone number is still what HR says it is. The status is a property of its own and stands beside it.
 
 ## Types
@@ -76,6 +91,7 @@ If the source states a date, `times` is used and not a flag. When both are there
 - **PT3. Types from several sources all count.** *Agent* from one and *Person* from another are both labels on a matched node. Whether two types can belong to one thing is checked where things are matched, in entity resolution.
 - **PT4. In a rule,** a type is admitted with the data it came with (PDM-01 §5.7). That is unchanged.
 - **PT5. A state is not a type.** *Employee*, *active* and *left* can stop being true while the thing goes on. A mapping SHOULD give them as a relation, a role or a value. A type would never end.
+- **PT6. The last type.** When the only type of a thing is retracted, the thing stays as a node without a label, with its values and relations. A rule that needs the type no longer matches.
 
 ## Amendments
 
@@ -89,6 +105,8 @@ These take effect only through a Change Set.
 | Projection standard | B1 | Add to the inputs: field declarations, optional |
 | Projection standard | B2 | Labels follow PT2 |
 | Projection standard | B5 | PV1 to PV6 replace "the values of the latest reading that stated any accepted value count". The rest stays |
+| Projection standard | B4 | The last check for unique names, as above |
+| Projection standard | B6 | "Sources disagree" applies to one contract ID and field key. Different fields are never in conflict |
 | Projection standard | B4, B14, B15 | Add the names `_asOf`, `_ended` and `_lapsed`. `_contract` has the digests of the field declarations. Add the categories *not yet* and *replaced* |
 | Relational view, draft 1 | RV4, RV7, evaluation, report | Add `flags`, `asOf` on a field binding, `endedBy`, and the codes `flag-disagrees`, `flag-unknown` and `types-replaced`. RV9 takes types by PT2. To be written into its next draft |
 
