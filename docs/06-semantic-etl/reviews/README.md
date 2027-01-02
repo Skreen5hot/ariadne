@@ -10,10 +10,11 @@ Full review in progress. Six repository snapshots retrieved at 00:43 UTC. Review
 |---|---|---|
 | 1 · [Scope](01-scope-and-small-edits.md) | Reviewed | SDD refused both supplied 1.1 contracts. Tag and digest checked. Slice 1 delivered. |
 | 2 · [Relationships](02-relationship-rules.md) | Reviewed | 90 fixtures and nine handovers pass. Seven new cases need clarification or repair. |
-| 3 · Contract and Executor | In progress | [Contract probes](contract-probes.py) ran. Checking supplied data and failure policies. |
-| 4 · Projection | In progress | Reconstructing graph independently |
+| 3 · [Contract and Executor](03-source-contract-and-executor.md) | Reviewed | 23 acceptance vectors and [contract probes](contract-probes.py) |
+| 4 · [Projection](04-projection.md) | Reviewed | All example triples reconstructed. C7 needs revision. |
 | 5 · [Entity resolution](05-entity-resolution.md) | Reviewed | All 22 decision entries and 14 open items addressed. |
 | 6 · Architecture | In progress | Recurring source and cross-contract handoffs |
-| 7 · Verification | In progress | CS-002 replay matched. Service suites running. |
+| 7 · [Verification](07-verification.md) | Evidence collected | CS-002 matched. All SDD commands passed on rerun. Candidate absent. |
 
-00:48 UTC · 3 of 7 session reports complete. Review recommendations do not ratify drafts, move pins or change any service.
+00:58 UTC · 6 of 7 session reports published. Review recommendations do not ratify drafts, move pins or change any service.
+
