@@ -76,7 +76,7 @@ ERS resolves referents, not records. A particular is not an IRI, a profile, a co
 | Statistics | Optional supplied model and generic model evaluator | Training, labeling, model estimation |
 | Human or AI assistance | Consume attributed, authorized observations or adjudications | Review UI, LLM calls, external searches |
 
-A deployment MAY use any compatible graph store or transport. Core computation SHALL be executable against local JSON-LD snapshots in a browser or local Node.js runtime with no required external service. The service is Edge Canonical: the same input files give the same output bytes in a browser and in Node.js. A deployment MAY extend the service, and the core SHALL still work with every extension removed. The implementation language and interface details remain open (D-9).
+A deployment MAY use any compatible graph store or transport. Core computation SHALL be executable against local JSON-LD snapshots in a browser or local Node.js runtime with no required external service. The service is Edge Canonical, as the project's Constitution defines it. This document adds one requirement: the same input files SHALL give the same output bytes in a browser and in Node.js. A deployment MAY extend the service, and the core SHALL still work with every extension removed. The implementation language and interface details remain open (D-9).
 
 ## 2. Terms and non-implications
 

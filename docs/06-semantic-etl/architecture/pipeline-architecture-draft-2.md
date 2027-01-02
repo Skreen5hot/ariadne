@@ -125,7 +125,7 @@ If nobody reads Jira again, the edge is withdrawn after 90 days. The claim stays
 
 ## Rules every service meets
 
-1. **Edge Canonical core.** The same code gives the same bytes in a browser and in Node.js, with no server, database or network. A deployment may add to it, and the core still works without the addition.
+1. **Edge Canonical core,** as the project's Constitution defines it. This architecture adds one requirement: the same inputs give the same bytes in a browser and in Node.js. The one exception is letter case for characters that only the newer of two Unicode versions knows. A result names its Unicode version, and results from different versions are never mixed.
 2. **Pure function of its files.** The caller supplies the time. Results never depend on the order of the input.
 3. **Original bytes.** Cleaning is declared in the contract, never done beforehand.
 4. **Exact numbers.** Large integers and decimals are kept as written, so the Executor cannot rely on `JSON.parse`.

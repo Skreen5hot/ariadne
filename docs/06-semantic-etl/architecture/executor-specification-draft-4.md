@@ -116,7 +116,7 @@ Numbers from the source are written as text with their kind. When the result may
 | `EXE-01` | The contract is invalid or not ready |
 | `EXE-02` | A file is missing, has no digest in the contract, or does not match it |
 | `EXE-03` | A file cannot be read by the rules above |
-| `EXE-04` | The contract uses an operation, option or member that the NSC text named in E23 does not define |
+| `EXE-04` | The contract uses an operation, option or member that the NSC text named in E23 does not define, or a value needs a rule that this text does not have |
 | `EXE-05` | A file is larger than the limit: 16 MB, unless the caller sets another. Or the result would be: the caller sets that limit too |
 
 The Executor refuses before writing any result. The checks run in this order (E28):
@@ -141,7 +141,7 @@ The digest is checked before the content, so a wrong file is called wrong and no
 | Collisions and rejections could be reported by name alone | They carry every outcome and value |
 | CSV quoting was assumed | It is stated (E6) |
 
-**It depends on a draft.** NSC v0.4 is in force and the revision is not accepted. An Executor that follows only v0.4 must still refuse what v0.4 leaves open, which is what [draft 2](executor-specification-draft-2.md) describes.
+**It depends on a proposal.** NSC v0.4 is in force, and the nsc repository has not taken the revision in. Until it does, every rule here that rests on an N rule is inactive. When a contract or a value needs such a rule, the run MUST stop with `EXE-04`. It MUST NOT guess, and it MUST NOT follow the N rule early. [Draft 2](executor-specification-draft-2.md) answered some of these cases differently. It is history and has no standing.
 
 ## When it is done
 
