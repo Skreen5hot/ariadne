@@ -13,6 +13,7 @@ Working directory of the project that designs a general, realist Semantic ETL pi
 | [`entity-resolution/`](entity-resolution/) | [ERS-RS-CORE 0.3.0-draft.2](entity-resolution/ERS-RS-CORE-v0.3.0-draft.2.md), which merges v0.2.0 with Appendix A | In force since 2027-01-02 (CS-003). Its requirements stay PROPOSED |
 | [`relational/`](relational/) | Draft 3 of PRA-01, PDM-01 and RPM-01, with [what changed](relational/CHANGES.md), a reference evaluator, its fixtures, and [adaptations of SHML](relational/SHML-proposed-changes.md) for this pipeline | In force since 2027-01-02 (CS-003) |
 | [`relational-view/`](relational-view/) | [Relational view specification](relational-view/relational-view-specification-draft-1.md) (draft 1): files, declarations, decisions and codes for the service that applies PRA, PDM and RPM, with a schema and an example | Draft. Governs nothing |
+| [`values-and-types/`](values-and-types/) | [Plain values and types](values-and-types/plain-values-and-types-draft-1.md) (draft 1): which value a date shows, when it is old, what a status such as *left* does, and when a type counts, with a small check | Draft. Governs nothing |
 | [`reviews/`](reviews/) | The review of January 2027: seven sessions and a register of 84 entries, on commit `90370cf` | Complete |
 | [`reviews-response/`](reviews-response/) | [What was done about each entry](reviews-response/DISPOSITIONS.md) | Answered |
 
