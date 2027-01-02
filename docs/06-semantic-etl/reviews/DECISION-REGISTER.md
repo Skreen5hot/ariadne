@@ -2,6 +2,20 @@
 
 This log records review judgments and the scope of each change. Aaron's existing rulings remain in force. **Block** means resolve before claiming the affected behavior conforms. **Recommend** is proposed wording or behavior, **retain** preserves an existing decision, and **defer** separates work outside this review. These entries do not amend a specification. Originating clauses and reproductions are in the linked sessions.
 
+**Review date** 2027-01-02 UTC · **84 entries** · [Status, evidence and next work](README.md)
+
+Read the disposition together with the affected boundary. A block on operating a future service need not block a different standalone specification. The owner of the first affected text should lead each proposed correction, with the other named consumers checking the handoff. This is a routing recommendation. No approval or exception is inferred from a reviewer's decision. Preserve the ID in later revisions and append dated evidence when closing a finding.
+
+### Start here by consequence
+
+| What could go wrong | Entries to read together | Recommended first action |
+|---|---|---|
+| A result looks current without adequate support | REL-03, 05, 06, 08–11 and PR-06 | Reconcile the time and corroboration rules with the seven scenario differences. |
+| Two things become one without warranted evidence | EX-03, ERS-02, 13–19, 23–24 and PR-08 | Decide what counts as supplied, admitted and contested. Propagate withdrawals into both consumers. |
+| A valid contract cannot be used or a stale mapping carries over | S-02–06, EX-07, PR-01–02, AR-01 | Separate stable source IDs, versioned contract digests and byte hashes. Preserve saved SDD work. |
+| The graph hides a loss or gives a value the source did not supply | EX-01–06, PR-03–07, REL-13–20 | Give absence and provenance explicit precedence and resolve report units. |
+| A green baseline is mistaken for release approval | QA-01–05, S-01, AR-04 | Reconcile configuration custody, freeze exact differences and validate the new candidate independently. |
+
 ## [1 · Scope and small edits](01-scope-and-small-edits.md) · Items 2, 3 and 11
 
 | ID | Recommendation and reason | Affected specifications and clauses | Evidence or acceptance test | Disposition |
@@ -81,7 +95,7 @@ This log records review judgments and the scope of each change. Aaron's existing
 | ERS-06 | D-6. Permit shortcuts inside one view with live determination pointers. Bind both graph consumers to that view. | ERS R-02–03, §4.6, PDM §5.5, Projection B1, B7, B14 | Reject a stale or missing identity view when the operational edges depend on one. | Revise |
 | ERS-07 | D-7. Retain whole-component quarantine to prevent arbitrary partial merges. | ERS §5.7, R-20–22 and PDM §5.5 | F-10 and F-29 prevent SAME. An unopposed exclusion survives F-10. | Recommend |
 | ERS-08 | D-8. Keep the draft namespace illustrative. Assign an owner and stable identifiers before exchanging production files. | ERS §§4.3–4.6, 7.3, OI-6 | Validate two versions without dereferencing a remote context. | Defer permanent namespace |
-| ERS-09 | D-9. Preserve the offline browser and Node.js requirement. Strengthen F-19 to compare bytes. | ERS §§1.3, 7.3, R-33, R-53, F-19 and Projection A17 | Compare all output files on identical inputs, including timestamps and budgets. | Decided · parity untested |
+| ERS-09 | D-9. Preserve the offline browser and Node.js requirement. Strengthen F-19 to compare bytes. | ERS §§1.3, 7.3, R-33, R-53, F-19 and Projection A17 | Compare all output files on identical inputs, including timestamps and budgets. | Decided · model parity passed, service untested |
 | ERS-10 | D-10. Keep three peer tiers. Show which evidence is unavailable so missing history carries no weight. | ERS §§5.1–5.5, 11.0 and Projection Part A | Without physical presence or interval data, no G-04 conclusion. | Recommend |
 | ERS-11 | D-11. Disable qualitative acceptance by default. Copied evidence can imitate corroboration. | ERS §5.6, R-47, R-51 and OI-9 | F-22 fails with duplicated roots. A synthetic opt-in remains separately labelled. | Defer production use |
 | ERS-12 | D-12. Keep source-specific mapping outside identity inference to preserve portability. | ERS §§1.3, 7.1, R-58 and SDD field roles | F-13 permutes labels while preserving semantic contracts and coverage. | Recommend |
